@@ -5,6 +5,10 @@ description: Recent updates to ProxyLink.
 
 ## November 2026
 
+**LAN scan finds more, and links explain themselves**
+- A scan you start now also checks about 30 well-known management ports (8443, 5000, 5001, 8006 and others) on each device it found. Services on those ports are listed unticked. See [LAN Auto-Discovery](/monitoring/lan-discovery#what-the-scan-checks).
+- A web link set to the wrong scheme or port now says so: for example "This device expects HTTPS here", with a button to the link's settings, instead of the device's own error or a redirect to an address you cannot open.
+
 **Extra networks need the gateway agent**
 - A VLAN can now be added only on a MikroTik or Linux gateway that runs the ProxyLink agent, where each network gets its own isolated range. A gateway without the agent carries its main network only. Networks added earlier keep working. See [Multiple VLANs](/tunnels/multi-vlan).
 

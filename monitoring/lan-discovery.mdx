@@ -15,6 +15,20 @@ LAN discovery scans the client network through the WireGuard tunnel using fping 
    - Open ports
    - Device type guess (Windows PC, router, NAS, camera, printer)
 
+## What the scan checks
+
+A scan checks ports 22, 80, 443, 3389, 5900 and 8080 on every address of the network.
+
+On each device that answered, it then checks these management ports, a few at a time: 81, 444, 554, 2222, 3000, 4443, 4444, 5000, 5001, 5480, 5901, 7080, 7443, 8000, 8001, 8006, 8008, 8043, 8081, 8088, 8090, 8096, 8123, 8181, 8291, 8443, 8888, 9000, 9090, 9443, 10000 and 10443. To learn whether an open web port speaks HTTP or HTTPS, it sends that port one TLS handshake or one plain web request.
+
+Things to know:
+
+- A firewall on that network may log the scan as a port scan coming from the ProxyLink gateway. Behind a Docker gateway it comes from the Docker host's own address.
+- Services found on the extra management ports are listed unticked. Tick the ones you want.
+- A device that ignores ping and has none of the six common ports open is not found. Add its link by hand.
+- On a large network the scan may stop before the last management ports, and says so. Add those links by hand.
+- Scheduled night scans check the six common ports only.
+
 ## Bulk create proxy links
 
 Select the devices you want to expose and click **Create Proxy Links**. ProxyLink creates a proxy link for each selected service in one step.
