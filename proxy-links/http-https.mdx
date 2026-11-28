@@ -31,6 +31,27 @@ ProxyLink preserves upstream cookies unchanged, including multi-cookie headers. 
 
 Web interfaces that update live (dashboards, management consoles, camera viewers) work through HTTP and HTTPS links with nothing to configure. A WebSocket connection is checked against the same access policy as every other request, and it is re-checked while it is open, so it is closed within about a minute if access is withdrawn (the link is paused, or your access to the device ends).
 
+## Apps behind a reverse proxy
+
+Some sites run a reverse proxy (Traefik, Caddy, nginx proxy manager) at one address, with several apps behind it. The reverse proxy chooses the app by the host name in the request. A proxy link normally sends the device's address, so the reverse proxy does not know which app you mean and answers with its own "404 page not found".
+
+For this, a link that goes through a gateway has one more field, **Host name the device expects**:
+
+1. Create an HTTP or HTTPS link on the gateway. Use the reverse proxy's address and port (for example `192.168.1.3`, port `443`).
+2. In **Host name the device expects**, enter the name you use for that app inside the network, for example `grafana.home.lan`.
+3. Make one link per app. Every link points at the same address and port; only the name differs.
+
+Each app then has its own link, with its own access policy and request log.
+
+Things to know:
+
+- ProxyLink only sends the name to your reverse proxy. It never looks the name up, and the link still connects to the address you entered.
+- Leave the field empty for ordinary devices. A link without a name works exactly as before.
+- The field is offered only on HTTP and HTTPS links that go through a gateway.
+- If an app writes links with its local name in full (`https://grafana.home.lan/...`), those links will not open from outside your network. Most apps use relative links and are not affected.
+- The name is not sent in the TLS handshake (no SNI). A reverse proxy that requires it, such as Traefik with `sniStrict` or Caddy, will refuse the connection and the link shows a 502.
+- Changing the name signs out people who have that link open.
+
 ## File uploads and size limits
 
 Uploading a file through a web link works like on the device's own address: the request is passed to the device exactly as the browser sent it.
