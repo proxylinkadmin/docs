@@ -32,7 +32,7 @@ title: Frequently Asked Questions
   </Accordion>
 
   <Accordion title="Can two clients have the same LAN subnet?">
-    Yes. On gateways running the ProxyLink management agent (MikroTik or Linux), every NETMAP'd VLAN - the primary LAN **and** each additional VLAN - gets its own unique assigned range in the `10.128.0.0/9` range, so two clients both using `192.168.1.0/24` stay distinct with no reconfiguration on either site. On agentless routers the primary LAN is still NETMAP-isolated; additional VLANs route directly and are collision-checked - if you declare an additional VLAN that overlaps a subnet already in use by another account, the save is rejected and you give that VLAN a unique range.
+    Yes. On gateways running the ProxyLink management agent (MikroTik or Linux), every NETMAP'd VLAN - the primary LAN **and** each additional VLAN - gets its own unique assigned range in the `10.128.0.0/9` range, so two clients both using `192.168.1.0/24` stay distinct with no reconfiguration on either site. A gateway without the agent carries its main network only, and that network is still mapped to its own unique range, so two clients on `192.168.1.0/24` never collide. Additional VLANs are available on MikroTik and Linux gateways that run the agent.
   </Accordion>
 
   <Accordion title="Is ProxyLink NIS2 compliant?">

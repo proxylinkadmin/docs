@@ -58,7 +58,7 @@ A Router / Gateway tunnel is ProxyLink's most powerful setup. One WireGuard peer
 
 ## Multi-VLAN support
 
-Add extra subnets from the tunnel detail page under **Additional Subnets**. ProxyLink updates the WireGuard AllowedIPs and routing immediately - no reconnection needed.
+On a MikroTik or Linux gateway that runs the ProxyLink agent, add extra subnets from the gateway's page under **VLAN subnets**. ProxyLink updates the routing and sends the gateway its rule within about a minute, with no reconnection needed. A gateway without the agent carries its main network only.
 
 **Example - Hotel Anna setup:**
 
