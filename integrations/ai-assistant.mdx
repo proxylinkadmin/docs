@@ -1,0 +1,68 @@
+---
+title: Connect your AI assistant
+description: Let your own AI assistant (Claude) read your ProxyLink account and answer questions about your devices, links and sessions.
+---
+
+ProxyLink has an MCP connector. You connect it once, and your AI assistant can answer questions like "which devices are offline?" or "who connected to the hotel's server yesterday?" from your real ProxyLink data.
+
+The assistant **only reads**. It cannot open a session, connect to a device, or change, add or delete anything.
+
+## What you need
+
+- A ProxyLink account with two-factor sign-in set up
+- Claude (claude.ai, the desktop app or the mobile app)
+- For a team's devices: the team's owner or a manager must allow it first (see below)
+
+## Connect Claude
+
+1. In Claude, open **Connectors** and choose **Add custom connector**
+2. Name: `ProxyLink`. Address: `https://app.proxylink.dev/mcp`
+3. Leave the detected settings as they are and click **Add**
+4. Claude sends you to ProxyLink. Sign in, then press **Allow** on the page that asks "Let an AI app read your ProxyLink account?"
+
+That is all. Nothing is pasted and no key is created by hand.
+
+<Note>
+Only press Allow if you started this yourself, a moment ago, in your own AI app. If somebody sent you a link to that page, press Cancel.
+</Note>
+
+## Allow it for a team
+
+What a team holds (client names, internal addresses, who connects where) belongs to the company, so each team decides for itself. It is off until somebody switches it on.
+
+1. Go to **Teams** and open the team
+2. Find the **AI assistants** card
+3. Tick **Members may let their AI assistant read this team** and click **Save**
+
+Only the team's owner and managers see this card. Switching it off again stops every connected assistant reading the team at its next question.
+
+Your own devices outside any team need no switch: they are yours.
+
+## What you can ask
+
+- "Which of my devices are offline?"
+- "What does client Hotel Anna have?"
+- "Which links are public?"
+- "Who connected with RDP in the last three days?"
+- "What is offline in my other team?" (name the team; you do not have to switch teams in ProxyLink)
+
+The assistant sees exactly what you see. An engineer assigned to two clients gets answers about those two clients, and nothing about the rest of the team.
+
+## What it reads, and what it never gets
+
+| It can read | It never receives |
+|---|---|
+| Your teams and your role in each | Passwords and stored sign-ins |
+| Client sites, devices and gateways, online or offline | Share (access) links |
+| Links: kind, target, who can reach them | WireGuard keys and agent credentials |
+| Recent sessions from the audit log you can read | The contents of a session or a recording |
+
+Devices another company shared with you are not shown to the assistant.
+
+What the AI app does with what it reads is governed by that app's own terms, not ours.
+
+## Disconnect
+
+Go to **Profile** and find **Connected AI apps**. Each connected app has a **Disconnect** button, and it stops at once.
+
+Changing your password disconnects every app. You get an email each time an app is connected, and each connection is written in the audit log of your teams.
