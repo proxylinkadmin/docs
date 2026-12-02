@@ -1,0 +1,30 @@
+---
+title: Remote Support sessions
+description: Help somebody on a PC that is not in ProxyLink yet. You send a link, they run one small tool, and their screen opens in your browser for the length of the session.
+---
+
+**Remote Support** is for a PC you have never set up: a customer on the phone who needs help now. Nothing is installed in advance, and when the session ends the connection is gone.
+
+For PCs you look after all the time, add them as [devices](/quickstart-windows) instead.
+
+## Start a session
+
+1. Open **Remote Support** in the top menu and press **Create support session**
+2. Choose how long the session may last: 15 or 30 minutes, 1, 2, 4 or 8 hours
+3. You get a link and a 6-character code. Send the link to your customer (chat, email, or read it out)
+4. Your customer opens the link, downloads the **ProxyLink Support Tool** and runs it. Windows may ask "More info" → "Run anyway"
+5. Your session card changes from **Waiting for customer** to **Customer connected**. Press **Connect to customer's desktop**: their screen opens in your browser
+
+Press **End session** when you are done.
+
+## What the tool does on the customer's PC
+
+- Creates a temporary, encrypted connection to you, and only for this session
+- Switches screen sharing on for the session, then removes it again, or puts the customer's own screen-sharing software back exactly as it was
+- Creates no user account and adds nothing that starts by itself
+- Installs WireGuard if the PC does not have it. WireGuard stays on the PC afterwards; everything else is removed
+- The connection closes the moment you end the session, or when the time you chose runs out
+
+## Who sees a session
+
+A support session belongs to the person who created it. Only that person can connect to it or end it.

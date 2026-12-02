@@ -69,6 +69,12 @@ A web link cannot carry them, and the limit cannot be raised per link. Web links
 
 Use a [TCP link](/proxy-links/tcp-udp) to the device's web port instead, with the [VPN-only](/proxy-links/access-policies#vpn-only) access policy. A TCP link does not pass through Cloudflare and has no size limit. Connect your VPN and open the address shown on the link's row: the device's `.internal` name or its VPN address, with the device's own port. You are then talking to the device directly, so the certificate the browser shows is the device's own.
 
+## Web apps that reject the proxy (Preserve original domain)
+
+ProxyLink tells the device that a request comes from the device's own address. Network devices (Synology, UniFi, pfSense and similar) expect exactly that, and it is the default.
+
+A modern web application (built with Django, Rails, FastAPI, Node and the like) often expects the public address instead, and answers its own sign-in or API calls with an error when it sees anything else. If an app loads through its link but signing in or saving fails, edit the link and switch on **Preserve original domain (for web apps)**. Leave it off for network devices.
+
 ## Request logging
 
 Each request through an HTTP/HTTPS proxy link is logged with its timestamp, source IP, method, path, query string, response code and response time, plus a fixed set of ordinary browser headers (for example `User-Agent`, `Accept`, `Content-Type`, `Referer`). Open the log from the proxy link's detail page.
