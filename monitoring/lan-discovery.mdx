@@ -8,7 +8,7 @@ LAN discovery scans the client network through the WireGuard tunnel using fping 
 ## Run a scan
 
 1. Open the tunnel detail page for a router/gateway tunnel
-2. Click **LAN Scan**
+2. Click **Scan LAN** (the same button is on the gateway's row on the Devices page)
 3. ProxyLink scans the subnet and lists discovered devices with:
    - IP address
    - Hostname (if resolvable)
@@ -31,7 +31,12 @@ Things to know:
 
 ## Bulk create proxy links
 
-Select the devices you want to expose and click **Create Proxy Links**. ProxyLink creates a proxy link for each selected service in one step.
+Select the devices you want to expose and click **Create N Links** (the button shows how many). ProxyLink creates a proxy link for each selected service in one step.
+
+## Limits and what is kept
+
+- A network larger than a /22 (1024 addresses) is not scanned: scan it in smaller ranges.
+- If your team has **device history** switched on, what a scan finds (addresses, open ports, names) is recorded for that team. With it off, a scan's results are only shown to you.
 
 ## Requirements
 
