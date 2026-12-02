@@ -1,6 +1,6 @@
 ---
 title: Connect your AI assistant
-description: Let your own AI assistant (Claude) read your ProxyLink account and answer questions about your devices, links and sessions.
+description: Let your own AI assistant (Claude) read your ProxyLink account and answer questions about your devices, links, sessions, share links, network changes and more.
 ---
 
 ProxyLink has an MCP connector. You connect it once, and your AI assistant can answer questions like "which devices are offline?" or "who connected to the hotel's server yesterday?" from your real ProxyLink data.
@@ -44,6 +44,12 @@ Your own devices outside any team need no switch: they are yours.
 - "What does client Seaside Hotel have?"
 - "Which links are public?"
 - "Who connected with RDP in the last three days?"
+- "What needs attention right now?"
+- "What changed on the hotel's network last night?"
+- "Which share links are still open, and which have no password?"
+- "Which PCs are waiting for the UltraVNC security update?"
+- "Did any router's configuration change this week?"
+- "Who holds an engineer VPN configuration?"
 - "What is offline in my other team?" (name the team; you do not have to switch teams in ProxyLink)
 
 The assistant sees exactly what you see. An engineer assigned to two clients gets answers about those two clients, and nothing about the rest of the team.
@@ -56,6 +62,11 @@ The assistant sees exactly what you see. An engineer assigned to two clients get
 | Client sites, devices and gateways, online or offline | Share (access) links |
 | Links: kind, target, who can reach them | WireGuard keys and agent credentials |
 | Recent sessions from the audit log you can read | The contents of a session or a recording |
+| Which share links exist, when they expire and how they are locked | The address of a share link |
+| Which devices need attention, and the software versions Windows PCs reported | Anything from the device itself: it reads what ProxyLink last recorded |
+| What the nightly network scans found changed (owner, managers and engineers) | Device fingerprints |
+| When a device's configuration changed | The configuration |
+| Engineer VPN configurations: whose, since when, still valid (a member sees only their own) | VPN keys and config files |
 
 Devices another company shared with you are not shown to the assistant.
 
