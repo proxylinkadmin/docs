@@ -53,13 +53,13 @@ The command works with any RMM tool that can run PowerShell:
 irm https://app.proxylink.dev/deploy/{token} | iex
 ```
 
-Each token is single-use and expires after 30 minutes. Generate a new one from the Devices page for each machine.
+Each command is for one machine and works for 30 minutes; within that time it can be run again on the same machine. Generate a new one from the Devices page for each machine.
 
 ## After deploy
 
-- VNC and RDP ports are **only accessible through the WireGuard tunnel** - not exposed to the internet
+- Where ProxyLink installs UltraVNC or switches RDP on, those ports are **only reachable through the WireGuard tunnel**, not from the LAN or the internet. If VNC or RDP was already in use on the PC, its existing exposure is left as you had it
 - The ProxyLink Agent runs as a Windows scheduled task (SYSTEM account) - no window visible to users
-- To push a config change (VNC password, settings), use the **Update Config** button on the tunnel row - it keeps the device's existing WireGuard key, so the tunnel stays up and you can even run it from inside a ProxyLink session. To issue a brand-new key, use **Re-key this device** in that dialog; for a device that is down but whose Agent is still checking in, use **Fix WireGuard**.
+- To change settings later (VNC password, config), press **Update config** on the device and run the command it shows on the PC; it keeps the existing WireGuard key, so the tunnel stays up. See [Windows PC](/tunnels/windows-pc#update-config) for re-keying and for updating through the Agent.
 
 ## Supported Windows versions
 

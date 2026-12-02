@@ -12,7 +12,7 @@ For the full quickstart guide, see [Windows PC - 30 Second Deploy](/quickstart-w
 | Component | Details |
 |-----------|---------|
 | WireGuard | Installed from official MSI. Config written to `C:\ProgramData\WireGuard\` |
-| UltraVNC | VNC server for browser access. Port 5900 bound to WireGuard only |
+| UltraVNC | VNC server for browser access. Where ProxyLink installs it, the Windows firewall admits port 5900 only from the ProxyLink VPN range. If UltraVNC was already on the PC, ProxyLink joins it and leaves its settings and exposure as they were |
 | ProxyLink Agent | Scheduled task (SYSTEM), polls every 60s for remote commands |
 | ProxyLink WireGuard Watchdog | Scheduled task, checks every 5 minutes if the WireGuard service has stopped and restarts it automatically |
 
@@ -29,8 +29,16 @@ Results appear in the dashboard within 60 seconds.
 
 ## Update config
 
-To push a settings change (VNC password, config), click **Update Config** on the tunnel row. It keeps the device's existing WireGuard key, so the tunnel stays up - the change is delivered via the Agent with no manual steps and no dropped connection. To issue a new key, use **Re-key this device** in that dialog; for a device that is offline but whose Agent is still checking in, use **Fix WireGuard**, which re-keys only once the Agent picks it up.
+To change a device's settings (its VNC password, its WireGuard config), press **Update config** on the device. ProxyLink shows a one-time command, valid for 30 minutes, to run in PowerShell as Administrator on that PC. It keeps the device's existing WireGuard key, so the tunnel stays up and you can run it from inside a ProxyLink session.
+
+To have the PC's own Agent apply the update with nobody at the keyboard, use **Push command** → **Update Config** instead.
+
+To issue a brand-new key, choose **Get a re-keying command instead** in that dialog: the tunnel goes down at once and comes back only when the command has run on the machine. For a device whose tunnel is down while its Agent still answers, **Fix WireGuard** re-keys it through the Agent.
 
 ## Uninstall
 
-Click **Uninstall** on the tunnel row. A PowerShell script runs on the PC that removes WireGuard, UltraVNC, and the ProxyLink Agent, and cleans up firewall rules.
+Press **Uninstall** on the device. ProxyLink shows a one-time command, valid for 30 minutes, to run in PowerShell as Administrator on that PC. Nothing is removed until you run it.
+
+The command removes the ProxyLink Agent, the watchdog, the ProxyLink tunnel and the firewall rules ProxyLink added. WireGuard and UltraVNC themselves are removed only where ProxyLink installed them: software that was on the PC before is left in place.
+
+After it has run, delete the device in ProxyLink.
