@@ -50,6 +50,10 @@ Your own devices outside any team need no switch: they are yours.
 - "Which PCs are waiting for the UltraVNC security update?"
 - "Did any router's configuration change this week?"
 - "Who holds an engineer VPN configuration?"
+- "Who in the team can reach Seaside Hotel?" (the team's owner and managers)
+- "Who took the password off that share, and when?"
+- "What is at 192.168.1.50 on the hotel's network?"
+- "How do I add a Windows PC?" (it answers from this documentation)
 - "What is offline in my other team?" (name the team; you do not have to switch teams in ProxyLink)
 
 The assistant sees exactly what you see. An engineer assigned to two clients gets answers about those two clients, and nothing about the rest of the team.
@@ -63,12 +67,18 @@ The assistant sees exactly what you see. An engineer assigned to two clients get
 | Links: kind, target, who can reach them | WireGuard keys and agent credentials |
 | Recent sessions from the audit log you can read | The contents of a session or a recording |
 | Which share links exist, when they expire and how they are locked | The address of a share link |
-| Which devices need attention, and the software versions Windows PCs reported | Anything from the device itself: it reads what ProxyLink last recorded |
+| Which devices need attention, and the software versions Windows PCs reported | It never contacts a device: it reads what ProxyLink last recorded |
 | What the nightly network scans found changed (owner, managers and engineers) | Device fingerprints |
 | When a device's configuration changed | The configuration |
 | Engineer VPN configurations: whose, since when, still valid (a member sees only their own) | VPN keys and config files |
+| The audit log you can read: what was changed, by whom and when | The values that changed, addresses people connected from |
+| What the network scans last saw at each address: the name a device reports, a guess at its maker, open ports (owner, managers and engineers; only where device history is kept) | Banners, page titles and device fingerprints |
+| Who in the team reaches which client and device (owner and managers) | Anybody's email address |
+| This documentation, for how-to questions | Your question is answered on our own server: it is not sent to anybody else |
 
 Devices another company shared with you are not shown to the assistant.
+
+The audit log does not record everything. It holds sessions, changes to a share's expiry or lock, scripts pushed to PCs, actions on gateways and a few switches. It does not hold who created or deleted a link or a share, who changed a link's access policy, or who changed a team member's role or assignments. For those the assistant will tell you that ProxyLink keeps no record.
 
 What the AI app does with what it reads is governed by that app's own terms, not ours.
 
