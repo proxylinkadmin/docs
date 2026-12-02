@@ -27,6 +27,7 @@ The peer reaches what the person's role allows, worked out live from the team's 
 | Owner, manager | Every client site of the team |
 | Engineer | The client groups assigned to them |
 | Employee | Only the devices assigned to them |
+| Anyone with **Full access** ticked | Every client site of the team |
 
 - Change someone's role or assignments and their peer's reach follows. When reach shrinks, connections that are already open to the sites they lost are closed too.
 - A peer authorised for a client's gateway reaches every address on that site's LAN and VLANs, whether or not you have added it to ProxyLink as a service. The unit you hand out is a site.
@@ -63,4 +64,4 @@ Owners and managers can revoke any peer from the **VPN** page; a member can revo
 ## Worth knowing
 
 - A VPN session is your own tooling talking to a device. ProxyLink can show that the tunnel was up, not what was done through it. Use browser sessions when you need recordings and a session log.
-- A proxy link with the **VPN-only** policy accepts any engineer of the team on the VPN, and the devices of the link's own client site. A device at another client site of the same team is refused. See [Access policies](/proxy-links/access-policies).
+- A proxy link with the **VPN-only** policy accepts any member of the team who is connected with a team VPN configuration, whatever their role or assignment, and the devices of the link's own client site. A device at another client site of the same team is refused. See [Access policies](/proxy-links/access-policies).

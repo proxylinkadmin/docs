@@ -12,9 +12,9 @@ Access links let you share access to a specific device with anyone - no ProxyLin
 ## Create an access link
 
 1. Open the proxy link detail page for the device you want to share
-2. Click **Share** → **Create Access Link**
+2. Under **Access Links** click **+ New Access Link**
 3. Optionally set:
-   - **Expiry date** - the link stops working after this date
+   - **Expiry** - 1 hour, 24 hours, 7 days or never; the link stops working when it runs out
    - **Link password** - asked on our own page before the link shows anything. Send it by a different channel than the URL.
    - **Allowed IPs** - addresses or ranges the link may be opened from. From anywhere else it answers as if it did not exist.
    - **Device password and username** (stored credentials) - pre-filled so the recipient connects automatically (RDP/SSH/HTTP). A **VNC** share needs nothing here: it authenticates with the device's own VNC password automatically, and the form does not ask for a VNC username.
@@ -57,7 +57,7 @@ A link is a URL: by default whoever holds it gets in. Two optional locks change 
 ## Security
 
 - **Single-device scope** - the recipient can only access the specific device the link was created for. They cannot navigate to other devices or see anything else in your ProxyLink account.
-- **Expiry** - set an expiry date for time-limited access (e.g. for a contractor working on-site for a week). After expiry the link stops working, and any session still open through it is disconnected within a minute.
+- **Expiry** - choose 1 hour, 24 hours or 7 days for time-limited access (e.g. for a contractor working on-site for a week). After expiry the link stops working, and any session still open through it is disconnected within a minute.
 - **Revoke at any time** - delete the access link from the proxy link detail page. The URL stops working immediately and sessions already open through that link are disconnected. If one of them cannot be closed straight away you are told so on screen, and it is retried every minute until it is.
 - **Pausing the device link also ends the share** - a paused proxy link is not connectable by anyone, the share page stops offering it, and sessions already open on it are disconnected.
 - **Audit log** - every session initiated via an access link is logged in the audit log with the access link identifier, timestamp, and source IP.
