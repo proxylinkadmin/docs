@@ -74,11 +74,12 @@ The assistant sees exactly what you see. An engineer assigned to two clients get
 | The audit log you can read: what was changed, by whom and when | The values that changed, addresses people connected from |
 | What the network scans last saw at each address: the name a device reports, a guess at its maker, open ports (owner, managers and engineers; only where device history is kept) | Banners, page titles and device fingerprints |
 | Who in the team reaches which client and device (owner and managers) | Anybody's email address |
+| When a gateway, or a link with an Up/Down monitor, was unreachable and when it came back, from 2 December 2026 | Outages shorter than about six minutes, PCs, links without a monitor, and the times ProxyLink itself could not see (it lists those) |
 | This documentation, for how-to questions | Your question is answered on our own server: it is not sent to anybody else |
 
 Devices another company shared with you are not shown to the assistant.
 
-The audit log does not record everything. It holds sessions, changes to a share's expiry or lock, scripts pushed to PCs, actions on gateways and a few switches. It does not hold who created or deleted a link or a share, who changed a link's access policy, or who changed a team member's role or assignments. For those the assistant will tell you that ProxyLink keeps no record.
+From 3 December 2026 the audit log also records who gave or took away access: a link or an access link created or deleted, who may open a link, people invited or removed and their roles, assignments, sharing with another company and VPN configurations. Changes made before that date are not in it, and the assistant will say so rather than guess. See [Audit Log](/msp/audit-log) for what is still not recorded.
 
 What the AI app does with what it reads is governed by that app's own terms, not ours.
 
