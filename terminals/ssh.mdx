@@ -26,12 +26,15 @@ Enable session recording on the proxy link to capture every SSH session as an as
 ## Supported auth methods
 
 - Username + password
-- Username + private key (paste the key in the connection dialog)
+
+## Files
+
+An SSH link also has a **Files** button on its row: browse, upload and download over SFTP with the same sign-in, without opening a terminal.
 
 ## TCP proxy SSH
 
-For devices accessible only via a TCP tunnel link (not a browser terminal), connect using a standard SSH client:
+An SSH link has no public port: it is opened in the browser. To use a standard SSH client instead, either connect over the [Engineer VPN](/msp/engineer-vpn) to the device's own address, or set the link's access policy to **IP allowlist**. With an allowlist, the listed addresses (and nobody else) can connect to the link's port:
 
 ```bash
-ssh admin@tcp.proxylink.dev -p 17050
+ssh admin@tcp.proxylink.dev -p <the link's port>
 ```
