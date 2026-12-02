@@ -16,12 +16,12 @@ Edit a proxy link and toggle **Monitoring** on. Choose the check method:
 
 ## Alert channels
 
-Configure alert destinations on the proxy link:
+Monitoring is switched on per link (the **Up/down monitoring** toggle on the link's edit page). Where the alerts go is set once for your account, not per link:
 
 - **Email** - sent to your account email
-- **Slack** - paste a Slack webhook URL
-- **Microsoft Teams** - paste a Teams webhook URL
-- **Custom webhook** - any URL that accepts POST requests
+- **Webhook** - one address for the account, under **Profile** → **Webhook Alerts**. Paste a Slack webhook URL, a Microsoft Teams workflow URL, or any URL that accepts POST requests; ProxyLink recognises Slack and Teams from the address and sends them their own format
+
+Alerts for a link go to the link's owner.
 
 ## Alert format (webhook)
 
@@ -36,7 +36,9 @@ Configure alert destinations on the proxy link:
 
 ## Spam prevention
 
-A 30-minute cooldown prevents repeated alerts for the same service. You get one alert when it goes down, and one when it recovers.
+A service is checked every minute. A down alert is sent only after it has been down for 5 minutes in a row, and at most once every 60 minutes for the same service. A recovery alert follows only when a down alert was sent, so a short blip sends nothing. An account receives at most 50 alerts a day.
+
+When a whole gateway is offline, the alerts of the devices behind it are held: you get the gateway's alert, not one for every device.
 
 ## NOC dashboard
 

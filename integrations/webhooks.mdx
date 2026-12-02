@@ -41,9 +41,10 @@ The automation runs immediately and returns the output.
 
 ## Request headers
 
-All incoming webhooks from ProxyLink include:
+Webhooks from ProxyLink are sent with:
 
 ```
 Content-Type: application/json
-X-ProxyLink-Event: down|up
 ```
+
+There is no event header: read the `status` field of the body. Besides `down` and `up` it can be `test` (the **Test** button on your profile) or `alert` (an automation's output matched its alert text). The body also carries a `text` field with the same message as one line. Slack and Microsoft Teams addresses receive those services' own message formats instead of this JSON.
