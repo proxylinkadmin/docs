@@ -31,21 +31,22 @@ A Router / Gateway tunnel is ProxyLink's most powerful setup. One WireGuard peer
 
     <Tabs>
       <Tab title="MikroTik">
-        Use **Auto-Config Router** for fully automatic setup via SSH. Or download the `.rsc` script and run it manually in the MikroTik terminal:
+        Download the `.rsc` script, upload it to the router (Winbox → Files) and import it in the terminal. The file is named after your device:
         ```
-        /import file=proxylink-config.rsc
+        /import file-name=<device-name>-proxylink.rsc
         ```
+        For a fully automatic setup over SSH, start instead from **Devices** → **+ Add device** → **MikroTik - auto-configure** (see [MikroTik Auto-Config](/integrations/mikrotik-autoconfig)); it creates the device and configures the router in one go.
       </Tab>
       <Tab title="pfSense / OPNsense">
         Install the WireGuard package, add a new tunnel, and import the peer config. Add a gateway route for `10.100.0.0/16` via the WireGuard interface.
       </Tab>
       <Tab title="OpenWRT">
-        Run the downloaded `.sh` script as root. It installs the WireGuard package and sets up the interface automatically.
+        Install the WireGuard package on the router and import the downloaded `.conf` file. There is no install script for OpenWRT.
       </Tab>
       <Tab title="Linux Gateway">
-        Run the install script as root:
+        Run the downloaded install script as root. The file is named after your device:
         ```bash
-        sudo bash proxylink-gateway-setup.sh
+        sudo bash <device-name>-gateway-setup.sh
         ```
         Works on Ubuntu, Debian, Raspberry Pi OS. The script enables IP forwarding and sets up routing.
       </Tab>
@@ -68,7 +69,7 @@ On a MikroTik or Linux gateway that runs the ProxyLink agent, add extra subnets 
 | PBX VLAN | `192.168.40.0/24` | PBX admin panel, VoIP phones |
 | Camera VLAN | `192.168.20.0/24` | NVR, IP cameras |
 
-One tunnel. All three VLANs accessible through the browser. For each additional VLAN, add matching mangle rules on the router to exempt ProxyLink traffic from load balancing.
+One tunnel. All three VLANs accessible through the browser. Additional networks need a gateway that runs the ProxyLink agent (a MikroTik or a Linux gateway): see [Multi-VLAN Support](/tunnels/multi-vlan).
 
 ## Overlapping subnets
 
@@ -76,20 +77,24 @@ If two client sites use the same subnet (e.g. both use `192.168.1.0/24`), ProxyL
 
 ## MikroTik firewall rules
 
-If configuring MikroTik manually, add these rules. Repeat the mangle rules for each additional VLAN subnet:
+The downloaded `.rsc` script already contains everything the router needs: the WireGuard interface and peer, its address, the route to ProxyLink, the address translation and the two firewall rules below. Use the script rather than typing rules by hand.
+
+For reference, these are the two forward rules it adds. They name only the ProxyLink interface, so they are the same on every router:
 
 ```routeros
-# Forward chain
-/ip firewall filter add chain=forward action=accept in-interface=proxylink out-interface=Local comment="ProxyLink to LAN"
-/ip firewall filter add chain=forward action=accept connection-state=established,related in-interface=Local out-interface=proxylink comment="ProxyLink return traffic"
+/ip firewall filter add chain=forward action=accept in-interface=proxylink comment="ProxyLink forward in"
+/ip firewall filter add chain=forward action=accept connection-state=established,related out-interface=proxylink comment="ProxyLink forward return"
+```
 
-# Mangle - exempt from load-balancing (must be before load-balance rules)
-/ip firewall mangle add chain=prerouting action=accept src-address=192.168.1.0/24 dst-address=10.100.0.0/16 comment="ProxyLink"
-/ip firewall mangle add chain=prerouting action=accept src-address=10.100.0.0/16 dst-address=192.168.1.0/24 comment="ProxyLink"
+**Routers that balance traffic over more than one internet line** also need two mangle rules per network, placed before the load-balancing rules, so that ProxyLink's traffic is left out of the balancing. ProxyLink does not add these for you. Replace `<LAN subnet>` with your own network, and repeat for every VLAN:
+
+```routeros
+/ip firewall mangle add chain=prerouting action=accept src-address=<LAN subnet> dst-address=10.100.0.0/16 comment="ProxyLink"
+/ip firewall mangle add chain=prerouting action=accept src-address=10.100.0.0/16 dst-address=<LAN subnet> comment="ProxyLink"
 ```
 
 <Warning>
-Do not add `srcnat masquerade` rules for ProxyLink traffic. Masquerade breaks return routing in RouterOS because mangle runs before NAT de-masquerade. ProxyLink uses NETMAP for overlapping subnet translation, not masquerade.
+Do not add `srcnat masquerade` rules for ProxyLink traffic yourself. On a MikroTik that is the network's router, masquerade breaks return routing. The one case that needs it is a MikroTik that is NOT the network's router (bridge mode): ProxyLink detects that and its own script adds the rule, labelled "ProxyLink bridge-mode masquerade". Leave that one in place.
 </Warning>
 
 ## Wake-on-LAN
@@ -102,4 +107,4 @@ Wake-on-LAN is **not currently supported when the tunnel terminates directly on 
 
 ## LAN scan
 
-From the tunnel detail page, click **LAN Scan** to discover devices on the network automatically. ProxyLink probes the subnet and fingerprints devices, then lets you create proxy links for all of them in one click.
+From the tunnel detail page, click **Scan LAN** to discover devices on the network automatically. ProxyLink probes the subnet and fingerprints devices, then lets you create proxy links for all of them in one click.

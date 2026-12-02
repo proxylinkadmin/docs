@@ -30,18 +30,18 @@ The router establishes a WireGuard tunnel to ProxyLink. ProxyLink routes traffic
 
     <Tabs>
       <Tab title="MikroTik">
-        Use **Auto-Config Router** for automatic setup via SSH, or download the `.rsc` script and run it manually in the terminal.
+        Download the `.rsc` script and import it in the router's terminal (`/import file-name=<device-name>-proxylink.rsc`). For a fully automatic setup over SSH, start instead from **+ Add device** → **MikroTik - auto-configure** (below).
       </Tab>
       <Tab title="pfSense / OPNsense">
         Install the WireGuard package, import the `.conf` file, and add the peer.
       </Tab>
       <Tab title="OpenWRT">
-        Run the downloaded `.sh` script as root. It installs WireGuard and sets up the interface.
+        Install the WireGuard package and import the downloaded `.conf` file. There is no install script for OpenWRT.
       </Tab>
       <Tab title="Linux Gateway">
         Download and run the `.sh` install script. Works on Ubuntu, Debian, Raspberry Pi OS.
         ```bash
-        sudo bash proxylink-gateway-setup.sh
+        sudo bash <device-name>-gateway-setup.sh
         ```
       </Tab>
     </Tabs>
@@ -68,25 +68,29 @@ All three are reachable through the same tunnel - no additional configuration on
 ProxyLink can configure MikroTik routers automatically via SSH:
 
 1. Go to **Devices** → **+ Add device** → **MikroTik - auto-configure**
-2. Enter the router's IP, SSH credentials, and LAN interface name
-3. ProxyLink connects via SSH and applies the WireGuard config, firewall rules, and mangle rules in one step
+2. Enter a name for the site, the router's public address, its SSH port, user name and password, and the LAN subnet
+3. ProxyLink connects over SSH and sets up the WireGuard interface, the route, the address translation and the two firewall rules in one step. It does not add mangle rules: a router that balances traffic over several internet lines needs those added by hand (see below)
+
+In a team, a gateway is added by the owner or a manager.
 
 <Warning>
-Do not add srcnat masquerade rules in RouterOS for ProxyLink traffic - this breaks return routing. ProxyLink uses NETMAP (not masquerade) for overlapping subnet translation.
+Do not add `srcnat masquerade` rules for ProxyLink traffic yourself. On a MikroTik that is the network's router, masquerade breaks return routing. The one case that needs it is a MikroTik that is NOT the network's router (bridge mode): ProxyLink detects that and its own script adds the rule, labelled "ProxyLink bridge-mode masquerade". Leave that one in place.
 </Warning>
 
 ## Required MikroTik firewall rules
 
-If configuring manually, add these rules to RouterOS:
+The downloaded `.rsc` script already contains everything the router needs: the WireGuard interface and peer, its address, the route to ProxyLink, the address translation and the two firewall rules below. Use the script rather than typing rules by hand.
+
+For reference, these are the two forward rules it adds. They name only the ProxyLink interface, so they are the same on every router:
 
 ```routeros
-# Allow ProxyLink to reach LAN
-/ip firewall filter add chain=forward action=accept in-interface=proxylink out-interface=Local
+/ip firewall filter add chain=forward action=accept in-interface=proxylink comment="ProxyLink forward in"
+/ip firewall filter add chain=forward action=accept connection-state=established,related out-interface=proxylink comment="ProxyLink forward return"
+```
 
-# Allow return traffic
-/ip firewall filter add chain=forward action=accept connection-state=established,related in-interface=Local out-interface=proxylink
+**Routers that balance traffic over more than one internet line** also need two mangle rules per network, placed before the load-balancing rules, so that ProxyLink's traffic is left out of the balancing. ProxyLink does not add these for you. Replace `<LAN subnet>` with your own network, and repeat for every VLAN:
 
-# Mangle - exempt from load-balancing (add before load-balance rules)
-/ip firewall mangle add chain=prerouting action=accept src-address=192.168.100.0/24 dst-address=10.100.0.0/16
-/ip firewall mangle add chain=prerouting action=accept src-address=10.100.0.0/16 dst-address=192.168.100.0/24
+```routeros
+/ip firewall mangle add chain=prerouting action=accept src-address=<LAN subnet> dst-address=10.100.0.0/16 comment="ProxyLink"
+/ip firewall mangle add chain=prerouting action=accept src-address=10.100.0.0/16 dst-address=<LAN subnet> comment="ProxyLink"
 ```

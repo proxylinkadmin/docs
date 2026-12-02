@@ -14,21 +14,30 @@ For MikroTik routers, ProxyLink can apply the full WireGuard configuration, fire
 ## Run auto-config
 
 1. Go to **Devices** → **+ Add device** → **MikroTik - auto-configure**
-2. Enter the router's IP, SSH port, username, and password
-3. Click **Test Connection** to verify access
-4. Click **Configure** - ProxyLink applies the WireGuard config and firewall rules
+2. Enter a name for the site, the router's public address, its SSH port, user name and password, and the LAN subnet
+3. Click **Test connection** to verify access
+4. Click **Configure router & activate tunnel**
+
+In a team, only the owner or a manager can run auto-config, and it needs a paid plan.
 
 ## What gets applied
 
-- WireGuard interface and peer configuration
-- Firewall forward rules for tunnel traffic
-- Mangle rules to exempt ProxyLink traffic from load balancing
-- IP routes for all subnets
+ProxyLink signs in to the router over SSH and changes its configuration. It first **removes** anything left by an earlier ProxyLink setup on that router (a WireGuard interface named `proxylink`, its peer and address, and the rules and route it had added, each found by its `ProxyLink` comment). It touches nothing else. Then it adds:
+
+- A WireGuard interface named `proxylink` (listen port 13231), its peer and its address
+- A route to `10.100.0.0/16` through that interface
+- Two address-translation (netmap) rules, so that two sites with the same LAN range never clash
+- Two firewall forward rules: accept traffic arriving on `proxylink`, and its return traffic
+- A masquerade rule, only when the MikroTik is not the network's router (bridge mode, detected automatically)
+- IP forwarding switched on
+- The ProxyLink management agent, unless you untick **Install ProxyLink management agent**: a certificate and a scheduler that asks ProxyLink once a minute for work (diagnostics, configuration backup, extra VLANs)
+
+It does **not** add mangle rules. A router that balances traffic over several internet lines needs those added by hand: see [MikroTik firewall rules](/tunnels/router-gateway#mikrotik-firewall-rules).
 
 ## Manual alternative
 
 Download the `.rsc` script from the tunnel detail page and run it in the MikroTik terminal:
 
 ```
-/import file=proxylink-config.rsc
+/import file-name=<device-name>-proxylink.rsc
 ```
