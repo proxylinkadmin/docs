@@ -111,6 +111,7 @@
       "pages": [
         "reference/faq",
         "reference/security",
+        "reference/two-factor",
         "reference/changelog"
       ]
     }
