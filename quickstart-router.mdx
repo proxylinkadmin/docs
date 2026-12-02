@@ -23,7 +23,7 @@ The router establishes a WireGuard tunnel to ProxyLink. ProxyLink routes traffic
 
 <Steps>
   <Step title="Create a Router / Gateway tunnel">
-    In ProxyLink, go to **Devices** → **+ Add** → **Router / LAN site** → select **Router / Gateway**. Enter a name and your LAN subnet (e.g. `192.168.1.0/24`).
+    In ProxyLink, go to **Devices** → **+ Add device** → **Router / LAN site** → select **Router / Gateway**. Enter a name and your LAN subnet (e.g. `192.168.1.0/24`).
   </Step>
   <Step title="Download and install the config">
     Click **Activate & Download**. Select your platform - MikroTik, pfSense/OpenWRT, or Linux. ProxyLink generates the WireGuard config and install script.
@@ -67,7 +67,7 @@ All three are reachable through the same tunnel - no additional configuration on
 
 ProxyLink can configure MikroTik routers automatically via SSH:
 
-1. Go to **Devices** → **+ Add** → **MikroTik - auto-configure**
+1. Go to **Devices** → **+ Add device** → **MikroTik - auto-configure**
 2. Enter the router's IP, SSH credentials, and LAN interface name
 3. ProxyLink connects via SSH and applies the WireGuard config, firewall rules, and mangle rules in one step
 

@@ -31,6 +31,12 @@ Each tunnel gets a unique IP in the `10.100.0.0/16` range (up to 65,534 peers). 
 | **Offline** | No handshake - device unreachable or WireGuard stopped |
 | **Pending activation** | Tunnel created but WireGuard not yet connected |
 
+## The Devices page
+
+**Devices** opens as a map: each gateway heads its own networks, with the devices and their services drawn beneath it. Click a gateway, a device or a service and everything about it, with every action, shows in the panel on the right. The same buttons the guides name (**+ Add device**, **+ Add service**) are on the map.
+
+If you prefer the previous table, press **Classic list** beside the page title. **Map view** on the list brings the map back.
+
 ## Peer isolation
 
 Devices on the VPN cannot reach each other unless they belong together: a team device reaches only the devices of its own client site, a device in a shared group is reachable from every site of the team, a team device in no group reaches none, and a personal device reaches only the same account's personal devices. Proxy links with the VPN-only policy follow the same boundary: devices of the link's own client site, plus the team's engineers connected to the VPN. Details in [Security](/reference/security#wireguard-peer-isolation).

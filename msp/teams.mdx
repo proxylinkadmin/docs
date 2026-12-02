@@ -12,11 +12,11 @@ ProxyLink teams allow MSPs to give engineers access to specific client groups an
 | **Owner** | Full admin access - manage team members, all clients, all devices. Only the owner can delete the team |
 | **Manager** | Full access: create, edit and delete devices and links, manage clients and team members |
 | **Engineer** | Connect to devices in assigned client groups, or to every device with **Full access** ticked. Cannot edit or delete. Cannot push commands to a gateway, back it up, uninstall its agent or view its config history |
-| **Employee** | Connect to individually assigned devices only |
+| **Employee** | Connect to individually assigned devices only. Cannot add a device to the team |
 
 ## Inviting team members
 
-1. Go to **Teams** → your team → **Invite Member**
+1. Go to **Teams** → your team → **Invite** (the team's owner sees this button)
 2. Enter their email address and select a role
 3. They receive an invitation email - no ProxyLink account required, they create one during acceptance
 
@@ -27,7 +27,9 @@ ProxyLink teams allow MSPs to give engineers access to specific client groups an
 
 An engineer without Full access, and an employee, cannot see clients or devices outside their assignment. An engineer with **Full access** can connect to every device of the team, still without editing rights.
 
-## Placing devices
+## Adding and placing devices
+
+A device is added to a team by the owner, a manager or an engineer. An employee does not add devices to the team; in their own Personal workspace they add their own as anyone does. A gateway (a router that brings a whole network) is added by the owner or a manager only.
 
 A device can be placed in a client group by the owner, a manager, an engineer with Full access, or an engineer assigned to that group. Only the owner and managers open a new client group.
 
