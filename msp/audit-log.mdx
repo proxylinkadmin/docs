@@ -7,6 +7,28 @@ description: Every remote session and every change that matters, with who did it
 
 Nobody can edit or delete an entry, and entries stay when the link, the team or the person they concern is deleted.
 
+## Who gave or took away access
+
+From 3 December 2026 the log also records every change to who can reach what, with who made it:
+
+| About | Recorded |
+|------|------|
+| Links | created, deleted, switched on or off, moved to another team, and a change to who may open it (the policy, a password set or removed, the allowed addresses, the expiry) |
+| Access links | created and deleted, as well as renewed or locked |
+| People | invited, joined, removed or left, a role changed, Full access switched on or off |
+| Clients | created and deleted, a device placed in or taken out of a client, an engineer assigned to a client, a member assigned to a device |
+| Sharing with another company | offered, accepted, ended, and an invitation sent or withdrawn |
+| VPN configurations | issued, revoked and expired |
+| Devices | added (also by an install command, in the name of the person who made it) and moved |
+
+An entry says the change in words: `role: employee → engineer`, `who may open it: private → public`, `password set`. It never holds a password, a key, an address list or a link's URL.
+
+When a device or a link moves from one team to another, each team sees its own entry: its own name and its own clients. The other side reads only as "another team".
+
+Changes made before that date are not in the log.
+
+Not recorded: view-only RDP screen shares, remote support sessions, the networks added to or removed from a gateway, custom domains, and a rename.
+
 ## Finding something
 
 - Search by a person's or a device's name
@@ -22,6 +44,6 @@ Nobody can edit or delete an entry, and entries stay when the link, the team or 
 | Engineer, employee | Their own actions, and what anybody did on the devices they are assigned |
 | An account outside a team | Its own actions |
 
-An engineer or employee does not see what happened on devices that are not theirs, and does not see who read a gateway's stored configuration.
+An engineer or employee does not see what happened on devices that are not theirs, does not see who read a gateway's stored configuration, and does not see entries about other people: who was invited, removed or assigned, what was shared with another company, or somebody else's VPN configuration.
 
 See [NIS2 compliance](/msp/nis2-compliance) for how the log is used in an audit.
