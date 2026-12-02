@@ -14,13 +14,14 @@ A random port in the range 10000–20000 is assigned automatically. Connect usin
 tcp.proxylink.dev:17050
 ```
 
-**Example - SSH access to a network device:**
-- Target: `192.168.1.1:22` (MikroTik SSH)
-- ProxyLink URL: `tcp.proxylink.dev:17050`
-- Connect: `ssh admin@tcp.proxylink.dev -p 17050`
+**Example - a database on a server behind the gateway:**
+- Target: `192.168.1.20:5432`
+- ProxyLink address: `tcp.proxylink.dev:17050`
+
+Who can reach that port is the link's [access policy](/proxy-links/access-policies). A new TCP/UDP link is **VPN only**. Set it to **Public** only when the service is meant for the internet: the port is then open to anyone who finds it.
 
 <Note>
-**RDP (3389) and VNC (5900) are intentionally not exposed as raw TCP links.** Those protocols are served through ProxyLink's authenticated browser terminals instead, so raw TCP can't bypass the ProxyLink login gate. Use the in-browser [RDP](/terminals/rdp) and [VNC](/terminals/vnc) instead of a TCP link for those ports.
+**SSH, RDP and VNC never get a public port.** A link to port 22 or 2222 (SSH), 3389 or 3388 (RDP), 5900, 5901 or 5899 (VNC) is opened in the browser, behind the ProxyLink sign-in: [SSH](/terminals/ssh), [RDP](/terminals/rdp), [VNC](/terminals/vnc). The one exception is SSH with the **IP allowlist** policy: the listed addresses, and nobody else, can then use a standard SSH client on the link's port.
 </Note>
 
 ## UDP tunnels (VoIP / SIP)

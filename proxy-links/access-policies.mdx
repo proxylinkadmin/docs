@@ -21,7 +21,7 @@ site as the link's device, or an engineer of the link's team. For a personal acc
 your own devices. The proxy rejects all other requests.
 
 ### IP allowlist
-Only requests from the exact IP addresses you list are allowed (one IP per entry - CIDR ranges are not currently supported).
+Only requests from the IP addresses you list are allowed, one per entry. An entry is an address or an IPv4 range such as `198.51.100.0/24`.
 
 ```
 198.51.100.24
@@ -34,8 +34,7 @@ A password prompt appears before the proxied service is accessible.
 ## Default policy
 
 New web links (HTTP/HTTPS) default to **ProxyLink sign-in** - they are not reachable by anyone
-who is not signed in and entitled to the device. Change the policy from the link's edit page or
-directly from the proxy link list.
+who is not signed in and entitled to the device. Change the policy from the link's edit page.
 
 TCP and UDP links are different: they never pass through a sign-in page, so they offer
 **VPN-only**, **IP allowlist** and **Public** only, and default to VPN-only.

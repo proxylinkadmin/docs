@@ -40,7 +40,7 @@ Both work on **any DNS provider on a free plan**, including free Cloudflare. We 
     ```
     _proxylink-verify.nas.yourcompany.com        TXT   <verification-token>
     ```
-    (For a wildcard domain the name is `_proxylink-verify.preview.yourcompany.com`.) This is required, without it the domain stays unverified.
+    (For a wildcard domain the name is `_proxylink-verify.preview.yourcompany.com`.) ProxyLink verifies the domain when it finds this TXT record, or when the CNAME already points at ProxyLink. Adding the TXT record is the way that always works. A single subdomain must sit under a domain you own (`nas.yourcompany.com`); the bare domain itself (`yourcompany.com`) cannot be attached.
   </Step>
   <Step title="Verify">
     Back on the domain's setup page, click **Verify Now**. Once your records have propagated (usually a few minutes, occasionally up to 24 hours) the domain flips to **Verified**.

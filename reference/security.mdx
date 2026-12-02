@@ -8,11 +8,11 @@ description: How ProxyLink secures your infrastructure.
 Devices on the ProxyLink VPN cannot reach each other unless they belong together. A DROP rule on the WireGuard interface blocks device-to-device traffic, and Linux ipsets allow only these pairs:
 
 - **Team devices, per client site.** A device reaches only the other devices of its own client site (client group). Two client sites of the same MSP cannot reach each other.
-- **Shared groups.** A device in a group marked as shared (a file server used by every site, for example) can be reached from every client site of that team. The sites still cannot reach each other through it.
+- **Shared groups.** A device in a group marked as shared (a file server used by every site, for example) can be reached from every client site of that team, and can itself open connections to the devices of every site. The sites still cannot reach each other through it. Put only a machine you would trust at every client in a shared group.
 - **A team device in no client group** reaches no other device.
 - **Personal devices** (not in a team) reach only the other personal devices of the same account.
 
-Team members connected to the VPN reach what their role allows: owners and managers every client site of the team, an engineer only the client sites assigned to them.
+Team members connected to the VPN reach what their role allows: owners and managers every client site of the team, an engineer only the client sites assigned to them, and anyone with **Full access** ticked every client site.
 
 <Note>
 A proxy link with the **VPN-only** policy follows the same boundary. It accepts a device only when that device belongs to the same client site as the device the link leads to (a device in a shared group counts at every site of its team), and it accepts the team's engineers connected to the VPN. A device at another client site of the same team is refused.
@@ -24,7 +24,9 @@ WireGuard initiates outbound from the client device. No ports need to be open on
 
 ## VNC/RDP not internet-exposed
 
-VNC (port 5900) and RDP (port 3389) on Windows PCs deployed by ProxyLink are bound to the WireGuard interface only. The firewall on each PC blocks these ports from LAN and internet. They are only accessible through the ProxyLink tunnel.
+Where ProxyLink installed UltraVNC on a Windows PC, or switched RDP on, the Windows firewall admits those ports (5900, 3389) only from the ProxyLink VPN range: they are not reachable from the LAN or the internet.
+
+If VNC or RDP was already in use on the PC before ProxyLink, its existing exposure is your decision and is left exactly as it was. ProxyLink only adds its own VPN path beside it.
 
 ## SSRF protection
 
@@ -32,7 +34,7 @@ ProxyLink validates the target IP of every proxy link against the tunnel's decla
 
 ## Rate limiting
 
-- Proxy requests: 120/minute
+- Proxy requests: 600/minute
 - Login: 10/minute
 - RDP join: 10/minute per IP
 
@@ -52,7 +54,7 @@ What we **store** from a proxied web request is deliberately small: see [Request
 
 ## EU infrastructure
 
-Hosted on Hetzner Germany. Session relay and storage run entirely on our own EU server - there is no third-party remote-access relay network. WireGuard tunnels and TCP links connect directly to the German endpoint; web traffic (dashboard, browser sessions, HTTP proxy links) is fronted by Cloudflare's edge for TLS and WAF protection.
+Hosted on Hetzner Germany. Sessions are relayed, and recordings stored, on our own server there - there is no third-party remote-access relay network. Encrypted backups are kept in an EU region of Cloudflare R2. Every company that processes data for us, including those in the US, is listed in the [Privacy Policy](https://proxylink.dev/privacy), section 5. WireGuard tunnels and TCP links connect directly to the German endpoint; web traffic (dashboard, browser sessions, HTTP proxy links) is fronted by Cloudflare's edge for TLS and WAF protection.
 
 ## Responsible disclosure
 

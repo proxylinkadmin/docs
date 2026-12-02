@@ -82,8 +82,10 @@
         "msp/engineer-vpn",
         "msp/device-sharing",
         "msp/access-links",
+        "msp/remote-support",
         "msp/noc-dashboard",
         "msp/asset-inventory",
+        "msp/audit-log",
         "msp/nis2-compliance"
       ]
     },
@@ -112,6 +114,7 @@
       "pages": [
         "reference/faq",
         "reference/security",
+        "reference/two-factor",
         "reference/changelog"
       ]
     }

@@ -1,0 +1,27 @@
+---
+title: Audit Log
+description: Every remote session and every change that matters, with who did it, from where and when. What the Audit Log page shows and who can read what.
+---
+
+**More** → **Audit Log** is the record of what was done through ProxyLink: who connected to which device, with which protocol, from which address, when and for how long, and the changes around it (a share created or renewed, a link's lock changed, a script pushed to a PC, an action on a gateway, an AI app connected).
+
+Nobody can edit or delete an entry, and entries stay when the link, the team or the person they concern is deleted.
+
+## Finding something
+
+- Search by a person's or a device's name
+- Filter by kind: a protocol (SSH, RDP, VNC and the rest), **Device events**, **Gateway actions** or **Script push**
+- Limit to a range of dates
+- **Export CSV** downloads the filtered list for a report or an audit
+
+## Who can read what
+
+| Role | Sees |
+|------|------|
+| Owner, manager | Everything in the team |
+| Engineer, employee | Their own actions, and what anybody did on the devices they are assigned |
+| An account outside a team | Its own actions |
+
+An engineer or employee does not see what happened on devices that are not theirs, and does not see who read a gateway's stored configuration.
+
+See [NIS2 compliance](/msp/nis2-compliance) for how the log is used in an audit.

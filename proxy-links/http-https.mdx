@@ -67,7 +67,13 @@ Until November 2026 form uploads through web links did not work: the file did no
 
 A web link cannot carry them, and the limit cannot be raised per link. Web links pass through Cloudflare, which refuses any upload over 100 MB before it reaches ProxyLink, and ProxyLink holds a request in memory while it forwards it, which is why its own limit is 50 MB.
 
-Use a [TCP link](/proxy-links/tcp-udp) to the device's web port instead, with the [VPN-only](/proxy-links/access-policies#vpn-only) access policy. A TCP link does not pass through Cloudflare and has no size limit. Connect your VPN, open `https://tcp.proxylink.dev:<port>` and upload from the device's own page. For device ports 443, 8443 and 5001 the browser sees a valid certificate.
+Use a [TCP link](/proxy-links/tcp-udp) to the device's web port instead, with the [VPN-only](/proxy-links/access-policies#vpn-only) access policy. A TCP link does not pass through Cloudflare and has no size limit. Connect your VPN and open the address shown on the link's row: the device's `.internal` name or its VPN address, with the device's own port. You are then talking to the device directly, so the certificate the browser shows is the device's own.
+
+## Web apps that reject the proxy (Preserve original domain)
+
+ProxyLink tells the device that a request comes from the device's own address. Network devices (Synology, UniFi, pfSense and similar) expect exactly that, and it is the default.
+
+A modern web application (built with Django, Rails, FastAPI, Node and the like) often expects the public address instead, and answers its own sign-in or API calls with an error when it sees anything else. If an app loads through its link but signing in or saving fails, edit the link and switch on **Preserve original domain (for web apps)**. Leave it off for network devices.
 
 ## Request logging
 

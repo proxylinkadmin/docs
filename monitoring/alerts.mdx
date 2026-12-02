@@ -3,10 +3,21 @@ title: Alert Channels
 description: Configure where ProxyLink sends monitoring alerts - email, Slack, Teams, or custom webhooks.
 ---
 
+## Gateway offline alerts
+
+A gateway carries a whole site, so ProxyLink watches every gateway without you switching anything on.
+
+- When a gateway has made no contact for **15 minutes**, the people responsible for it get one alert. When it is back, they get one more.
+- While a gateway is offline, the up/down alerts of the devices behind it are held: one message about the site, not one per device.
+- For a personal gateway the alert goes to you. In a team it goes to the owner; a manager, or an engineer assigned to that gateway's client, receives it too when they have alerts switched on under **Profile**.
+- It arrives by email (to a verified address) and at your account's webhook, if you set one. Each can be switched on or off under **Profile**.
+
+A PC that is switched off does not alert: only gateways do.
+
 ## Slack
 
 1. Create an Incoming Webhook in your Slack workspace
-2. Paste the webhook URL in the proxy link's monitoring settings
+2. Paste the webhook URL under **Profile** → **Webhook Alerts**
 
 ## Microsoft Teams
 
@@ -15,7 +26,7 @@ Microsoft **retired the Office 365 Incoming Webhook connector** - use a **Workfl
 1. In Teams, open the target channel → **⋯** → **Workflows**
 2. Choose the **"Post to a channel when a webhook request is received"** template
 3. Finish the setup and copy the generated URL (it ends in `logic.azure.com`)
-4. Paste that URL in the proxy link's monitoring settings
+4. Paste that URL under **Profile** → **Webhook Alerts**
 
 <Note>
 The old connector-based webhooks (`*.webhook.office.com`) stopped delivering when Microsoft retired connectors. If your Teams alerts went silent, recreate the webhook via **Workflows** as above and update the URL.

@@ -16,9 +16,9 @@ Network automations let you SSH into a device through a ProxyLink tunnel and run
 
 | Trigger | When it fires |
 |---------|---------------|
-| **On reconnect** | When the device's WireGuard tunnel reconnects |
-| **On tunnel offline** | When the device's WireGuard tunnel loses its handshake |
-| **Scheduled** | At a specific time (cron-style) |
+| **On reconnect** | When the link's monitored service answers again after being down. Needs **Up/down monitoring** switched on for that link |
+| **On tunnel offline** | When the link's monitored service stops answering. Needs **Up/down monitoring** switched on for that link |
+| **Scheduled** | Every hour, every day, every week or every month |
 | **Manual** | Click "Run" from the automation list |
 | **Webhook** | An external system (NinjaRMM, Zabbix, Grafana) calls a URL |
 
@@ -30,4 +30,4 @@ Automations support Cisco enable mode. Set an `enable_password` on the device co
 
 ## Output and alerting
 
-Automation output is stored and viewable in the dashboard. Configure an alert channel to receive the output via Slack, Teams, or webhook when an automation fires.
+Automation output is stored and viewable in the dashboard. To be told about a result, fill in **Alert if output contains** on the rule: when the output contains that text, an alert goes to your account's email and webhook (**Profile** → **Webhook Alerts**). A run whose output does not contain it sends nothing.
