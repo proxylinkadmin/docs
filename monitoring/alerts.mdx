@@ -3,6 +3,17 @@ title: Alert Channels
 description: Configure where ProxyLink sends monitoring alerts - email, Slack, Teams, or custom webhooks.
 ---
 
+## Gateway offline alerts
+
+A gateway carries a whole site, so ProxyLink watches every gateway without you switching anything on.
+
+- When a gateway has made no contact for **15 minutes**, the people responsible for it get one alert. When it is back, they get one more.
+- While a gateway is offline, the up/down alerts of the devices behind it are held: one message about the site, not one per device.
+- In a team the alert goes to the owner, the managers and the engineers who are assigned that gateway's client. For a personal gateway it goes to you.
+- It arrives by email (to a verified address) and at your account's webhook, if you set one. Both can be switched off under **Profile**.
+
+A PC that is switched off does not alert: only gateways do.
+
 ## Slack
 
 1. Create an Incoming Webhook in your Slack workspace
