@@ -22,8 +22,16 @@ Press **End session** when you are done.
 - Creates a temporary, encrypted connection to you, and only for this session
 - Switches screen sharing on for the session, then removes it again, or puts the customer's own screen-sharing software back exactly as it was
 - Creates no user account and adds nothing that starts by itself
-- Installs WireGuard if the PC does not have it. WireGuard stays on the PC afterwards; everything else is removed
+- Installs WireGuard for the session if the PC does not have it, and removes it again at the end unless something else on the PC has started using it. A WireGuard that was already there is left alone
 - The connection closes the moment you end the session, or when the time you chose runs out
+
+## The session is recorded
+
+While you are connected, what you see on the customer's screen is recorded, like any recorded session. You find it under **More** → **Recordings**; it is kept for 14 days (3 days during early access) and you can delete it earlier. The download page tells your customer that the session is recorded and that they can ask you for the recording.
+
+## New versions of the tool
+
+The download page always hands out the current version. A copy somebody kept from an earlier session still works; from version 11 on, the tool says in its title bar when a newer version exists. A copy that is too old to be used says so before it changes anything on the PC and names the page to download the current one from. The version number is shown in the tool's window.
 
 ## Who sees a session
 
