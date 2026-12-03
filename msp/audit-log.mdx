@@ -33,7 +33,7 @@ Not recorded: view-only RDP screen shares, remote support sessions, the networks
 
 - Search by a person's or a device's name
 - Filter by kind: a protocol (SSH, RDP, VNC and the rest), **Device events**, **Gateway actions** or **Script push**
-- Limit to a range of dates
+- Limit to a range of dates. Times in the list are shown in your own time zone, with the zone beside them; the two date boxes of the filter count days in UTC
 - **Export CSV** downloads the filtered list for a report or an audit
 
 ## Who can read what
@@ -43,6 +43,8 @@ Not recorded: view-only RDP screen shares, remote support sessions, the networks
 | Owner, manager | Everything in the team |
 | Engineer, employee | Their own actions, and what anybody did on the devices they are assigned |
 | An account outside a team | Its own actions |
+
+An engineer or employee sees other people in the log by name, not by email address; a person whose account has no name reads as "Another person". Searching by an address finds only their own entries. The owner and managers see the addresses.
 
 An engineer or employee does not see what happened on devices that are not theirs, does not see who read a gateway's stored configuration, and does not see entries about other people: who was invited, removed or assigned, what was shared with another company, or somebody else's VPN configuration.
 
