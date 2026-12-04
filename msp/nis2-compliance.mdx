@@ -22,13 +22,24 @@ Access: **More** → **Audit Log**
 
 ## Compliance portal
 
-Generate a client-facing compliance report without giving the client a ProxyLink account:
+Give a client or their auditor a report of who connected to that client's devices, without giving them a ProxyLink account:
 
-1. Go to the client group → **NIS2 Compliance Portal**
-2. Generate a token-gated URL
-3. Share with the client or auditor
+1. Open the team's page, unfold the client, and find **NIS2 Compliance Portal**
+2. Name the link, choose when it expires, and generate it
+3. Send the address to the client or the auditor
 
-The portal shows the audit log for that client's devices only. No other clients' data is visible.
+What the holder of the link sees:
+
+- The sessions on that client's devices only: date and time (UTC), who connected, the device or service, the protocol, the duration and the source address. No other client's sessions.
+- People by name. An engineer's email address is not shown. A guest who came through an access link is shown as a guest.
+- A period of their choice, up to one year at a time, with a CSV export of the same rows.
+
+Good to know:
+
+- The address is the key: anyone who has it can read the report until it expires or you revoke it. Choose an expiry.
+- One link per client. Generating a new one replaces the old, whose address stops working.
+- Only the owner and managers generate or revoke it, and both are written in the audit log.
+- Deleting the client revokes its link.
 
 ## NIS2 relevance
 
