@@ -5,6 +5,12 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**A Docker gateway carries more than one network** (5 December 2026)
+- Release v0.2.0 of the gateway container. Networks are added on the gateway's page and picked up within about a minute, with no restart: up to eight per gateway, each /20 to /30.
+- Optional by one line in the Compose file. With it, the container asks ProxyLink once a minute which networks it carries and gets back a list of private ranges, never a command.
+- A gateway installed with v0.1.0 keeps working as it is. To add networks, change two lines of its Compose file; the gateway's page shows both. Nothing is removed or added again.
+- New pages: [Docker gateway](/tunnels/docker-gateway) and [the log and what to do](/tunnels/docker-gateway-troubleshooting).
+
 **The menu is a bar on the left** (5 December 2026)
 - The pages of ProxyLink now open from a bar along the left side, and on a phone from a drawer. The first rows are **Since yesterday**, **Devices**, **New web link** and **Dashboard**; the rest are grouped under **Access**, **Records**, **Network** and **Team**. What was under **More** is in those groups.
 - The team you work in is chosen at the top of the bar. **Manage** beside a team opens its page.
