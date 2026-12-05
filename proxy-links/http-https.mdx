@@ -7,19 +7,49 @@ HTTP and HTTPS proxy links create a publicly accessible URL that forwards traffi
 
 ## Create an HTTP proxy link
 
-1. Go to your device on the **Devices** page → **+ Add service**
-2. Select **HTTP Proxy** or **HTTPS Proxy**
-3. Enter the target server IP and port
-4. Set an access policy (ProxyLink sign-in by default, or public, VPN-only, IP allowlist, or password)
-5. Save
+**For a web page behind a gateway or on a computer of yours**
+
+1. On the **Devices** map, press **+ Add service** on the gateway or the computer
+2. Choose **Web page**, then **https** or **http**
+3. Enter the address of the device on that network and the port
+4. Choose who may open it: **Signed-in people** (the default), **Anyone with a password** or **Anyone**
+5. Press **Add service**
+
+This is the short panel in the map. It is described in full under [Add a service](/tunnels/overview#add-a-service). On a phone the same button opens the form below.
+
+**For a web server on the internet, or when you need more than the panel has**
+
+1. Open **New web link** in [the menu](/reference/navigation). The page is titled **New link**
+2. Under **Link type** select **HTTP Proxy** or **HTTPS Proxy**
+3. Give it a **Label**
+4. Under **Target Server** enter the address and the port
+5. Set the **Access policy** (ProxyLink sign-in by default, or VPN only, IP allowlist, password, or public)
+6. Press **Create Proxy Link**
 
 The link is immediately active at `https://abc123.proxy.proxylink.dev`.
 
 ### The fields of the form
 
+The form shows first what every link needs:
+
+- **Link type**: **HTTP Proxy**, **HTTPS Proxy**, **TCP Tunnel** or **UDP Tunnel**.
+- **Label**: what the link is called in ProxyLink.
 - **A device or gateway.** A web link to an address on the internet needs none: enter the address and leave the rest. When the server is behind one of your devices or gateways, press **Choose a device or gateway** and pick it. With more than 12 devices the list has a search box that finds by name, network or VPN address. If you came from a device's **+ Add service**, that device is already chosen.
+- **Target Server**: the address and the port.
+- **Access policy**: who can open the link. See [Access Policies](/proxy-links/access-policies).
+- A name field for two special cases, shown only where it can apply: **Host name the device expects** for [apps behind a reverse proxy](#apps-behind-a-reverse-proxy), and **The site's own name** for [one site on a server that holds many](#one-site-on-a-server-that-holds-many).
+
+Everything else is folded behind **More options**. Click it to open:
+
+- **VPN name** (optional). A name ending in `.internal` by which the device is reached on the VPN.
 - **Path on the server** (optional). It is added to the address, like `/shop` in `example.com/shop`. It is a path the web server answers, not a folder on its disk. To pick one site on a server that holds many, use [the site's own name](#one-site-on-a-server-that-holds-many) instead.
+- **Attach to domain** (optional). Puts the link on [a domain of your own](/proxy-links/custom-domains).
 - **Expiration** (optional). After that moment the link opens for nobody until you give it a new date.
+- **Preserve original domain**. For [web apps that reject the proxy](#web-apps-that-reject-the-proxy-preserve-original-domain).
+- **Debug capture**. Keeps request bodies in the request log while you look for a fault. Off by default. See [Debug capture](#debug-capture).
+- **Session recording**, on a TCP link.
+
+The note on the [50 MB limit for uploads](#file-uploads-and-size-limits) is in the same place.
 
 ### Changing http to https later
 

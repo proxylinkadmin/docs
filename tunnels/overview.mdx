@@ -33,9 +33,54 @@ Each tunnel gets a unique IP in the `10.100.0.0/16` range (up to 65,534 peers). 
 
 ## The Devices page
 
-**Devices** opens as a map: each gateway heads its own networks, with the devices and their services drawn beneath it. Click a gateway, a device or a service and everything about it, with every action, shows in the panel on the right. The same buttons the guides name (**+ Add device**, **+ Add service**) are on the map.
+**Devices** opens as a map. Under each client are its gateways and its computers. A gateway heads its networks, each network its devices, each device its services. Everything is drawn as a box.
 
 A band along the top of the map says whether anything needs you. **Everything since yesterday** on it opens [Since yesterday](/monitoring/since-yesterday).
+
+### One rule for every box
+
+- **Click a box to select it.** Everything about it, with every action, shows in the square on the right. The path from the gateway to what you selected is drawn brighter. Click the same box again to clear the selection.
+- **The mark at the left end of a box folds and unfolds** what hangs under it. A gateway has one, and so does a network or a tag with something under it. Folding selects nothing. The line with a client's name folds that client the same way.
+- **Open** at the right end of a service's box opens it: a terminal, a remote desktop or a screen, in the browser. A web page is opened from the square, after you select its box. A service on a device that has never connected, or on a computer that is offline, has no **Open** on its box.
+
+A service's box is named by what it is: **Web page**, **Terminal**, **Remote desktop**, **Screen**, or its port. When you gave the service a name that says more than the device's own name does, that name is shown. Under it are the port and who can open it.
+
+### What the square shows
+
+| You select | The square shows |
+|------------|------------------|
+| A gateway or a computer | Its name, whether it is online or when it last made contact, its actions, and for a gateway its networks |
+| A network | Its range, and the range it has on the VPN with one address worked out as an example. How many devices and services you have added on it. **Scan this network** (while the gateway is online) and **+ Add service on this network** |
+| A device behind a gateway | Its address, its address on the VPN, and its services |
+| A service | Its actions, its tags and its share links |
+
+### By network or by tag
+
+**By network** and **By tag**, on a gateway's line, choose how the map is drawn. By network, a gateway heads its networks. By tag, it heads the tags its services carry, with **Untagged** for the rest. A tag's box selects like any other: its square says how many devices and services are under it.
+
+The tags in the row above the map filter instead: click one and only the services with that tag stay on the map.
+
+### Add a service
+
+**+ Add service** is on a gateway's line, in the square of a gateway, a network, a device or a computer, and beside a network or computer that has no service yet. It is not offered on a device that another company shares with you. On a wide screen it opens **Add a service** in the square, without leaving the map:
+
+1. **What is it**: **Web page**, **Remote desktop**, **Screen**, **Terminal** or **Another port**. For a web page choose **https** or **http**; use https when the page has a certificate, even its own. For another port choose **TCP** or **UDP**.
+2. **Where it is**: the address of the device on that network, and the port. The port is filled in for the kind you chose, except for **Another port**, and you can change it. If you started from a device's square the address is filled in. For a computer there is no address to enter.
+3. **Who may open it**. For a web page: **Signed-in people**, **Anyone with a password** or **Anyone**. The line **On the internet:** under the choice says what a stranger who has the address gets: a sign-in page, a password page, or the page itself. For the other kinds there is no choice here, and the panel says what applies to the port you entered. A remote desktop, screen or terminal port opens for people of yours who are signed in to ProxyLink, in a window in their browser, and no port is opened on the internet for it. Any other port is reached by engineers on the VPN and by the other devices of the same client, and answers nobody else.
+4. **Name** is optional. Left empty, the service is named after its kind.
+
+Press **Add service**.
+
+With **Anyone with a password**, type a link password of at least 12 characters, or press **Generate** to have one made. Copy it before you save. ProxyLink keeps it only as a hash and cannot show it to you again.
+
+Things to know:
+
+- **More options** at the bottom of the panel opens the full form for the same device, with every field. See [the fields of the form](/proxy-links/http-https#the-fields-of-the-form).
+- On a phone there is no square beside the map, so **+ Add service** opens the full form.
+- Your email address must be confirmed first. Until then the panel says so and **Add service** stays off.
+- In a team, **+ Add service** is shown to the owner, managers and engineers. See [Teams & Roles](/msp/teams).
+
+### The classic list
 
 If you prefer the previous table, press **Classic list** beside the page title. **Map view** on the list brings the map back.
 
