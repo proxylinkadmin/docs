@@ -113,6 +113,7 @@
       "group": "Reference",
       "pages": [
         "reference/faq",
+        "reference/navigation",
         "reference/security",
         "reference/two-factor",
         "reference/changelog"
