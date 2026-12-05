@@ -51,6 +51,7 @@
         "tunnels/windows-pc",
         "tunnels/router-gateway",
         "tunnels/docker-gateway",
+        "tunnels/docker-gateway-troubleshooting",
         "tunnels/linux-server",
         "tunnels/multi-vlan",
         "tunnels/wake-on-lan"
