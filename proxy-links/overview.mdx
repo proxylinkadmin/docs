@@ -7,12 +7,16 @@ A **proxy link** is a publicly accessible URL (or browser terminal) that routes 
 
 ## Link types
 
+The form **Add a service** asks for the **Type** first:
+
 | Type | Use case |
 |------|----------|
-| **HTTP Proxy** | Web UI with HTTP |
-| **HTTPS Proxy** | Web UI with HTTPS (Synology DSM, pfSense, Ubiquiti) |
-| **TCP Tunnel** | Any TCP service. A TCP link to an SSH, RDP or VNC port opens as a terminal or a screen in the browser |
-| **UDP Tunnel** | VoIP/SIP, RTP media streams |
+| **Web page (http)** | Web UI with HTTP |
+| **Web page (https)** | Web UI with HTTPS (Synology DSM, pfSense, Ubiquiti) |
+| **TCP port** | Any TCP service. A TCP port for SSH, RDP or VNC opens as a terminal or a screen in the browser |
+| **UDP port** | VoIP/SIP, RTP media streams |
+
+The form is described under [the fields of the form](/proxy-links/http-https#the-fields-of-the-form).
 
 ## URL format
 
@@ -28,4 +32,4 @@ tcp.proxylink.dev:17050
 
 ## Custom domains
 
-Attach your own domain to an HTTP or HTTPS proxy link. Requires adding a CNAME record in your DNS.
+A web page can have an address on a domain of your own. Choose it under **Address people get** on the form. See [Custom Domains](/proxy-links/custom-domains).

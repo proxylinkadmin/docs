@@ -19,37 +19,41 @@ This is the short panel in the map. It is described in full under [Add a service
 
 **For a web server on the internet, or when you need more than the panel has**
 
-1. Open **New web link** in [the menu](/reference/navigation). The page is titled **New link**
-2. Under **Link type** select **HTTP Proxy** or **HTTPS Proxy**
-3. Give it a **Label**
-4. Under **Target Server** enter the address and the port
-5. Set the **Access policy** (ProxyLink sign-in by default, or VPN only, IP allowlist, password, or public)
-6. Press **Create Proxy Link**
+1. Open **Add a service** in [the menu](/reference/navigation). The page has the same title
+2. Under **Type** choose **Web page (http)** or **Web page (https)**
+3. Give it a **Name**
+4. Under **Server** enter the address or the name of the server, and the port
+5. Under **Who can open it** keep **Signed-in team (recommended)**, or choose another. With no team chosen the first choice reads **Only you, signed in (recommended)**
+6. Press **Add a service**
 
-The link is immediately active at `https://abc123.proxy.proxylink.dev`.
+ProxyLink answers **Service added:** with the address, for example `abc123.proxy.proxylink.dev`. The service works at once.
 
 ### The fields of the form
 
-The form shows first what every link needs:
+The page says it in one line: what it is, where it is, who can open it. The fields are in that order:
 
-- **Link type**: **HTTP Proxy**, **HTTPS Proxy**, **TCP Tunnel** or **UDP Tunnel**.
-- **Label**: what the link is called in ProxyLink.
+- **Type**: **Web page (http)**, **Web page (https)**, **TCP port** or **UDP port**.
+- **Name**: what the service is called in ProxyLink.
 - **A device or gateway.** A web link to an address on the internet needs none: enter the address and leave the rest. When the server is behind one of your devices or gateways, press **Choose a device or gateway** and pick it. With more than 12 devices the list has a search box that finds by name, network or VPN address. If you came from a device's **+ Add service**, that device is already chosen.
-- **Target Server**: the address and the port.
-- **Access policy**: who can open the link. See [Access Policies](/proxy-links/access-policies).
-- A name field for two special cases, shown only where it can apply: **Host name the device expects** for [apps behind a reverse proxy](#apps-behind-a-reverse-proxy), and **The site's own name** for [one site on a server that holds many](#one-site-on-a-server-that-holds-many).
+- **Server**: the address or name of the server, and the port. Behind a gateway it is the device's address on that network. When you came from a computer's **+ Add service** the computer is filled in and the field is **Service port**.
+- **The site's own name (optional)**: directly under **Server**, on every web page. Fill it only if that server holds several sites. See [One site on a server that holds many](#one-site-on-a-server-that-holds-many). Once a device or gateway is chosen the same field reads **Host name the device expects (optional)**, for [apps behind a reverse proxy](#apps-behind-a-reverse-proxy).
+- **Who can open it**: **Signed-in team (recommended)**, **VPN only**, **Only these addresses**, **Password** or **Anyone on the internet**. With no team chosen the first choice reads **Only you, signed in (recommended)**. See [Access Policies](/proxy-links/access-policies).
 
-Everything else is folded behind **More options**. Click it to open:
+When the server is on the internet and you have [a domain of your own](/proxy-links/custom-domains) that takes many addresses and is ready, **Address people get** is shown above **Who can open it**. Otherwise it is under **More options**.
+
+Everything else is folded behind **More options**, for everyone. Click it to open:
 
 - **VPN name** (optional). A name ending in `.internal` by which the device is reached on the VPN.
 - **Path on the server** (optional). It is added to the address, like `/shop` in `example.com/shop`. It is a path the web server answers, not a folder on its disk. To pick one site on a server that holds many, use [the site's own name](#one-site-on-a-server-that-holds-many) instead.
-- **Attach to domain** (optional). Puts the link on [a domain of your own](/proxy-links/custom-domains).
-- **Expiration** (optional). After that moment the link opens for nobody until you give it a new date.
+- **Address people get**, for a web page. **A ProxyLink address** is a random word, then `.proxy.proxylink.dev`. The list also has each [domain of your own](/proxy-links/custom-domains).
+- **Expiration** (optional). After that moment the service opens for nobody until you give it a new date. Left empty, it never expires.
 - **Preserve original domain**. For [web apps that reject the proxy](#web-apps-that-reject-the-proxy-preserve-original-domain).
 - **Debug capture**. Keeps request bodies in the request log while you look for a fault. Off by default. See [Debug capture](#debug-capture).
-- **Session recording**, on a TCP link.
+- **Session recording**, on a TCP port.
 
 The note on the [50 MB limit for uploads](#file-uploads-and-size-limits) is in the same place.
+
+To change a service later, open **Edit service**. It has the same fields under the same names, all open, with none folded. A web page can change between http and https there; a TCP or UDP port keeps its type. **Save changes** answers **Service saved.**
 
 ### Changing http to https later
 
@@ -75,9 +79,9 @@ Web interfaces that update live (dashboards, management consoles, camera viewers
 
 Some sites run a reverse proxy (Traefik, Caddy, nginx proxy manager) at one address, with several apps behind it. The reverse proxy chooses the app by the host name in the request. A proxy link normally sends the device's address, so the reverse proxy does not know which app you mean and answers with its own "404 page not found".
 
-For this, a link that goes through a gateway has one more field, **Host name the device expects**:
+For this, the name field under **Server** reads **Host name the device expects (optional)** once a device or gateway is chosen:
 
-1. Create an HTTP or HTTPS link on the gateway. Use the reverse proxy's address and port (for example `192.168.1.3`, port `443`).
+1. Add a web page on the gateway. Use the reverse proxy's address and port (for example `192.168.1.3`, port `443`).
 2. In **Host name the device expects**, enter the name you use for that app inside the network, for example `grafana.home.lan`.
 3. Make one link per app. Every link points at the same address and port; only the name differs.
 
@@ -87,7 +91,7 @@ Things to know:
 
 - ProxyLink only sends the name to your reverse proxy. It never looks the name up, and the link still connects to the address you entered.
 - Leave the field empty for ordinary devices. A link without a name works exactly as before.
-- This field is offered on HTTP and HTTPS links that go through a gateway. A link to a server on the internet has a similar field with its own rules: see [One site on a server that holds many](#one-site-on-a-server-that-holds-many).
+- The field has this name on a web page that goes through a device or gateway. For a server on the internet the same field is **The site's own name**, with its own rules: see [One site on a server that holds many](#one-site-on-a-server-that-holds-many).
 - If an app writes links with its local name in full (`https://grafana.home.lan/...`), those links will not open from outside your network. Most apps use relative links and are not affected.
 - The name is not sent in the TLS handshake (no SNI). A reverse proxy that requires it, such as Traefik with `sniStrict` or Caddy, will refuse the connection and the link shows a 502.
 - On a link opened by ProxyLink sign-in, changing the name signs out the people who have it open.
@@ -96,12 +100,13 @@ Things to know:
 
 A web server on the internet often holds several sites at one address and picks the site by its name: shared hosting, Plesk, cPanel. A web agency's test copies of clients' sites are the usual case. A link normally sends the server's address, so the server answers with its default site, or with none.
 
-For this, a web link with **no device or gateway** has the field **The site's own name**. The name is sent while the link is opened by **ProxyLink sign-in** or is **Password protected**:
+For this, the form has the field **The site's own name (optional)**, directly under **Server**. It is there on every web page with no device or gateway chosen. The name is sent while the service is opened by signing in to ProxyLink or by its password:
 
-1. Create an HTTP or HTTPS link to the server's public address. Use HTTPS on port 443 if the site redirects to https.
-2. Set who can open it to **ProxyLink sign-in** or **Password protected**.
-3. In **The site's own name**, enter the site's domain, for example `client-site.example`. Enter it exactly as the site writes it, with or without `www`.
-4. Make one link per site. Every link points at the same address; only the name differs.
+1. Open **Add a service** and choose **Web page (https)** or **Web page (http)**. Use https on port 443 if the site redirects to https.
+2. Under **Server**, enter the server's public address and the port.
+3. In **The site's own name (optional)**, enter the site's domain, for example `client-site.example`. Enter it exactly as the site writes it, with or without `www`.
+4. Under **Who can open it**, keep **Signed-in team (recommended)** (with no team chosen: **Only you, signed in (recommended)**) or choose **Password**. While a name is filled in, **Anyone on the internet** cannot be chosen, and the form says why under the list.
+5. Add one service per site. Each one points at the same address; only the name differs.
 
 The link then shows that site from that server, whatever the domain's DNS points at.
 
@@ -114,7 +119,7 @@ What ProxyLink does on such a link:
 
 Limits:
 
-- **Only while the link is locked.** The name is sent while the link is opened by ProxyLink sign-in or by its password. If you change it to public, to an IP allowlist or to VPN-only, the name stays stored and the link shows **This link is closed** to everyone until you lock it again or empty the name. It never shows the server's default site, which could be another client's.
+- **Only while the link is locked.** The name is sent while the link is opened by ProxyLink sign-in or by its password. If **Who can open it** is set to **VPN only**, **Only these addresses** or **Anyone on the internet**, the name stays stored and the link shows **This link is closed** to everyone until you lock it again or empty the name. It never shows the server's default site, which could be another client's.
 - **Sharing needs a password.** An [access link](/msp/access-links) to such a link can be created only with a link password, and that password cannot be removed afterwards. An access link made before the name was set, with no password, stops opening the link.
 - **Pages up to 8 MB are rewritten.** A larger answer passes unchanged. So does anything that is not HTML, CSS, JavaScript or JSON, and a partial download.
 - **Only the site's own address is replaced**, with and without `www`. Addresses of other hosts (a CDN, another subdomain, the same name with a port) are left alone, and an address a script puts together from pieces cannot be seen and is not replaced.
@@ -139,7 +144,7 @@ Until November 2026 form uploads through web links did not work: the file did no
 
 A web link cannot carry them, and the limit cannot be raised per link. Web links pass through Cloudflare, which refuses any upload over 100 MB before it reaches ProxyLink, and ProxyLink holds a request in memory while it forwards it, which is why its own limit is 50 MB.
 
-Use a [TCP link](/proxy-links/tcp-udp) to the device's web port instead, with the [VPN-only](/proxy-links/access-policies#vpn-only) access policy. A TCP link does not pass through Cloudflare and has no size limit. Connect your VPN and open the address shown on the link's row: the device's `.internal` name or its VPN address, with the device's own port. You are then talking to the device directly, so the certificate the browser shows is the device's own.
+Add a [TCP port](/proxy-links/tcp-udp) to the device's web port instead, with **Who can open it** set to [**VPN only**](/proxy-links/access-policies#vpn-only). A TCP link does not pass through Cloudflare and has no size limit. Connect your VPN and open the address shown on the link's row: the device's `.internal` name or its VPN address, with the device's own port. You are then talking to the device directly, so the certificate the browser shows is the device's own.
 
 ## Web apps that reject the proxy (Preserve original domain)
 

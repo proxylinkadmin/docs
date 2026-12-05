@@ -3,41 +3,58 @@ title: Access Policies
 description: Control who can access each proxy link.
 ---
 
-Every proxy link has an access policy that controls who can reach it.
+Every proxy link has an access policy that controls who can reach it. On the form that adds a service, and on **Edit service**, it is the field **Who can open it**.
+
+| On this page | The choice under **Who can open it** |
+|------|------|
+| ProxyLink sign-in | **Signed-in team (recommended)**. With no team chosen: **Only you, signed in (recommended)** |
+| VPN-only | **VPN only** |
+| IP allowlist | **Only these addresses** |
+| Password protected | **Password** |
+| Public | **Anyone on the internet** |
 
 ## Policy types
 
 ### ProxyLink sign-in
+On the form: **Signed-in team (recommended)**, or **Only you, signed in (recommended)** when no team is chosen. Anyone else gets a sign-in page.
+
 The link opens only for someone signed in to ProxyLink who is entitled to that device, from
 their dashboard. This is the default for new web links, and the right choice for almost all of
 them.
 
 ### Public
-Anyone with the URL can access the link. Suitable for services you want to share openly.
+On the form: **Anyone on the internet**.
+
+Anyone with the URL can access the link. Suitable for services you want to share openly. Scanners find addresses without being told, so choose it only when people outside your team need it.
 
 ### VPN-only
+On the form: **VPN only**.
+
 Only a client connected to the ProxyLink VPN can access the link: a device of the same client
 site as the link's device, or an engineer of the link's team. For a personal account, any of
 your own devices. The proxy rejects all other requests.
 
 ### IP allowlist
-Only requests from the IP addresses you list are allowed, one per entry. An entry is an address or an IPv4 range such as `198.51.100.0/24`.
+On the form: **Only these addresses**. The list goes in **Allowed addresses (comma separated)**.
+
+Only requests from the public addresses you list are allowed. An entry is an address or an IPv4 range such as `198.51.100.0/24`. A list can hold up to 200 entries, and an empty list is refused.
 
 ```
-198.51.100.24
-203.0.113.42
+198.51.100.24, 203.0.113.42
 ```
 
 ### Password protected
-A password prompt appears before the proxied service is accessible.
+On the form: **Password**. A web page only.
+
+A password page appears before the proxied service is accessible. There is no username. Changing the password signs out everyone who is using it.
 
 ## Default policy
 
-New web links (HTTP/HTTPS) default to **ProxyLink sign-in** - they are not reachable by anyone
-who is not signed in and entitled to the device. Change the policy from the link's edit page.
+A new web page starts on **Signed-in team (recommended)**, or **Only you, signed in (recommended)** with no team chosen. It is not reachable by anyone
+who is not signed in and entitled to the device. Change it under **Who can open it** on **Edit service**.
 
-TCP and UDP links are different: they never pass through a sign-in page, so they offer
-**VPN-only**, **IP allowlist** and **Public** only, and default to VPN-only.
+TCP and UDP ports are different: they never pass through a sign-in page, so they offer
+**VPN only**, **Only these addresses** and **Anyone on the internet** only, and start on **VPN only**.
 
 ## What VPN-only actually checks
 
@@ -58,5 +75,5 @@ On a team the check is per client site for devices:
 A change takes effect when it is made: moving a device to another client group removes it from
 the old site's links and adds it to the new one's.
 
-If what you want is "only someone signed in to ProxyLink", that is the **ProxyLink sign-in**
-policy above, not this one.
+If what you want is "only someone signed in to ProxyLink", that is the ProxyLink sign-in
+policy above (**Signed-in team** on the form), not this one.

@@ -33,7 +33,7 @@ An SSH link also has a **Files** button on its row: browse, upload and download 
 
 ## TCP proxy SSH
 
-An SSH link has no public port: it is opened in the browser. To use a standard SSH client instead, either connect over the [Engineer VPN](/msp/engineer-vpn) to the device's own address, or set the link's access policy to **IP allowlist**. With an allowlist, the listed addresses (and nobody else) can connect to the link's port:
+An SSH link has no public port: it is opened in the browser. To use a standard SSH client instead, either connect over the [Engineer VPN](/msp/engineer-vpn) to the device's own address, or set **Who can open it** on the service to **Only these addresses**. The listed addresses (and nobody else) can connect to the link's port:
 
 ```bash
 ssh admin@tcp.proxylink.dev -p <the link's port>
