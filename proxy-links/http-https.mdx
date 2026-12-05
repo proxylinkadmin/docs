@@ -15,6 +15,16 @@ HTTP and HTTPS proxy links create a publicly accessible URL that forwards traffi
 
 The link is immediately active at `https://abc123.proxy.proxylink.dev`.
 
+### The fields of the form
+
+- **A device or gateway.** A web link to an address on the internet needs none: enter the address and leave the rest. When the server is behind one of your devices or gateways, press **Choose a device or gateway** and pick it. With more than 12 devices the list has a search box that finds by name, network or VPN address. If you came from a device's **+ Add service**, that device is already chosen.
+- **Path on the server** (optional). It is added to the address, like `/shop` in `example.com/shop`. It is a path the web server answers, not a folder on its disk. To pick one site on a server that holds many, use [the site's own name](#one-site-on-a-server-that-holds-many) instead.
+- **Expiration** (optional). After that moment the link opens for nobody until you give it a new date.
+
+### Changing http to https later
+
+Edit the link and choose `http://` or `https://` in front of the address. The port changes with it to 80 or 443, so set the port again if the server uses another one. A TCP or UDP link cannot be turned into a web link, or the other way round: add a new service for that.
+
 ## HTTPS proxy links
 
 Use HTTPS proxy when the target server expects HTTPS connections - Synology DSM, pfSense, Ubiquiti UniFi, and most modern web UIs. ProxyLink terminates SSL at its edge and forwards to the target.
@@ -47,10 +57,42 @@ Things to know:
 
 - ProxyLink only sends the name to your reverse proxy. It never looks the name up, and the link still connects to the address you entered.
 - Leave the field empty for ordinary devices. A link without a name works exactly as before.
-- The field is offered only on HTTP and HTTPS links that go through a gateway.
+- This field is offered on HTTP and HTTPS links that go through a gateway. A link to a server on the internet has a similar field with its own rules: see [One site on a server that holds many](#one-site-on-a-server-that-holds-many).
 - If an app writes links with its local name in full (`https://grafana.home.lan/...`), those links will not open from outside your network. Most apps use relative links and are not affected.
 - The name is not sent in the TLS handshake (no SNI). A reverse proxy that requires it, such as Traefik with `sniStrict` or Caddy, will refuse the connection and the link shows a 502.
 - Changing the name signs out people who have that link open.
+
+## One site on a server that holds many
+
+A web server on the internet often holds several sites at one address and picks the site by its name: shared hosting, Plesk, cPanel. A web agency's test copies of clients' sites are the usual case. A link normally sends the server's address, so the server answers with its default site, or with none.
+
+For this, a web link with **no device or gateway**, whose access is **ProxyLink sign-in** or **Password protected**, has the field **The site's own name**:
+
+1. Create an HTTP or HTTPS link to the server's public address. Use HTTPS on port 443 if the site redirects to https.
+2. Set who can open it to **ProxyLink sign-in** or **Password protected**. The field appears only then.
+3. In **The site's own name**, enter the site's domain, for example `client-site.example`. Enter it exactly as the site writes it, with or without `www`.
+4. Make one link per site. Every link points at the same address; only the name differs.
+
+The link then shows that site from that server, whatever the domain's DNS points at.
+
+What ProxyLink does on such a link:
+
+- It asks the server for the site by that name. It never looks the name up, and the link still connects to the address you entered.
+- It replaces the site's own address in the pages with the link's address, so stylesheets, scripts and clicks stay on the link. Without this a copy of a site sends the browser to the real domain, which may be another server.
+- A redirect from the site to itself (http to https, with or without `www`) stays on the link.
+- In what the browser sends back (a form, a save in the site's admin, the address bar's query), the link's address is put back to the site's own. What you save in the site's admin through the link is stored with the site's own address, not the link's.
+
+Limits:
+
+- **Only while the link is locked.** The name is sent while the link is opened by ProxyLink sign-in or by its password. If you change it to public, to an IP allowlist or to VPN-only, the name is removed and the link shows the server's default site again.
+- **Sharing needs a password.** An [access link](/msp/access-links) to such a link can be created only with a link password, and that password cannot be removed afterwards. An access link made before the name was set, with no password, stops opening the link.
+- **Pages up to 8 MB are rewritten.** A larger answer passes unchanged. So does anything that is not HTML, CSS, JavaScript or JSON, and a partial download.
+- **Only the site's own address is replaced**, with and without `www`. Addresses of other hosts (a CDN, another subdomain, the same name with a port) are left alone, and an address a script puts together from pieces cannot be seen and is not replaced.
+- The name is a host name only: letters, digits, dots and hyphens. No address, port, underscore or `https://`.
+- The name is not sent in the TLS handshake (no SNI). A server that refuses an HTTPS connection without it will not answer through the link.
+- Changing the name signs out people who have that link open.
+
+Every other link is passed through unchanged. Nothing in a page is rewritten on a link without a site name, or on a link that goes through a gateway.
 
 ## File uploads and size limits
 
