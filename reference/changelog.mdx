@@ -5,6 +5,26 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Since yesterday**
+- The Devices map has a band that says whether anything needs you, and it opens a new page, [Since yesterday](/monitoring/since-yesterday): what is not as it should be now, what went offline in the last 24 hours (also what came back by itself), and who connected. A device that is offline on purpose can be marked **Expected** and is then left out of the counts until it connects again.
+
+**One site on a server that holds many**
+- A web link to a public server can now carry **The site's own name**, for a server that picks the site by name (shared hosting, Plesk, cPanel). The site's own address in its pages is replaced with the link's. Only while the link is opened by ProxyLink sign-in or by its password, and an access link to it always has a password. See [One site on a server that holds many](/proxy-links/http-https#one-site-on-a-server-that-holds-many).
+
+**An access link opens one service**
+- A new [access link](/msp/access-links) always opens one service. The form on a client's page asks which one. Links made earlier for a whole device keep working.
+
+**The link forms**
+- The list of devices is folded behind **Choose a device or gateway**, with a search box when there are more than 12.
+- **Subfolder path** is now **Path on the server**: it is a path the web server answers, not a folder on its disk.
+- Editing a web link can change it between http and https. Until now the form offered the choice and the save did not keep it.
+
+**A Docker gateway shows its address translation**
+- The page of a Docker gateway now has a section **Address translation**: your network and the range ProxyLink uses for it. There is nothing to set up; the container makes the rule itself.
+
+**Network changes with no team chosen**
+- In your Personal workspace **Network changes** stays in the menu, greyed out, and says it is a team feature. It was hidden before.
+
 **A gateway has its own page**
 - **Details** on a gateway now opens a page about that gateway: whether it is online and since when, what is behind it (the same drawing as the Devices map), what happened there in the last 30 days (outages, sessions, changes), and its connection and setup, folded away.
 
