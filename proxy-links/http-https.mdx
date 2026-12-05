@@ -96,10 +96,10 @@ Things to know:
 
 A web server on the internet often holds several sites at one address and picks the site by its name: shared hosting, Plesk, cPanel. A web agency's test copies of clients' sites are the usual case. A link normally sends the server's address, so the server answers with its default site, or with none.
 
-For this, a web link with **no device or gateway**, whose access is **ProxyLink sign-in** or **Password protected**, has the field **The site's own name**:
+For this, a web link with **no device or gateway** has the field **The site's own name**. The name is sent while the link is opened by **ProxyLink sign-in** or is **Password protected**:
 
 1. Create an HTTP or HTTPS link to the server's public address. Use HTTPS on port 443 if the site redirects to https.
-2. Set who can open it to **ProxyLink sign-in** or **Password protected**. The field appears only then.
+2. Set who can open it to **ProxyLink sign-in** or **Password protected**.
 3. In **The site's own name**, enter the site's domain, for example `client-site.example`. Enter it exactly as the site writes it, with or without `www`.
 4. Make one link per site. Every link points at the same address; only the name differs.
 
@@ -114,7 +114,7 @@ What ProxyLink does on such a link:
 
 Limits:
 
-- **Only while the link is locked.** The name is sent while the link is opened by ProxyLink sign-in or by its password. If you change it to public, to an IP allowlist or to VPN-only, the name is removed and the link shows the server's default site again.
+- **Only while the link is locked.** The name is sent while the link is opened by ProxyLink sign-in or by its password. If you change it to public, to an IP allowlist or to VPN-only, the name stays stored and the link shows **This link is closed** to everyone until you lock it again or empty the name. It never shows the server's default site, which could be another client's.
 - **Sharing needs a password.** An [access link](/msp/access-links) to such a link can be created only with a link password, and that password cannot be removed afterwards. An access link made before the name was set, with no password, stops opening the link.
 - **Pages up to 8 MB are rewritten.** A larger answer passes unchanged. So does anything that is not HTML, CSS, JavaScript or JSON, and a partial download.
 - **Only the site's own address is replaced**, with and without `www`. Addresses of other hosts (a CDN, another subdomain, the same name with a port) are left alone, and an address a script puts together from pieces cannot be seen and is not replaced.

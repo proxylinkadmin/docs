@@ -5,6 +5,10 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**A link with a site's own name never shows another site** (5 December 2026)
+- A web link that carries **The site's own name** and is changed to public, an IP allowlist or VPN-only now shows **This link is closed**. Before, the name was dropped and the server answered with its default site.
+- The name stays stored when you change who can open the link, so locking it again brings the site back.
+
 **A Docker gateway carries more than one network** (5 December 2026)
 - Release v0.2.0 of the gateway container. Networks are added on the gateway's page and picked up within about a minute, with no restart: up to eight per gateway, each /20 to /30.
 - Optional by one line in the Compose file. With it, the container asks ProxyLink once a minute which networks it carries and gets back a list of private ranges, never a command.
