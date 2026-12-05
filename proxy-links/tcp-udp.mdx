@@ -24,6 +24,17 @@ Who can reach that port is the link's [access policy](/proxy-links/access-polici
 **SSH, RDP and VNC never get a public port.** A link to port 22 or 2222 (SSH), 3389 or 3388 (RDP), 5900, 5901 or 5899 (VNC) is opened in the browser, behind the ProxyLink sign-in: [SSH](/terminals/ssh), [RDP](/terminals/rdp), [VNC](/terminals/vnc). The one exception is SSH with the **IP allowlist** policy: the listed addresses, and nobody else, can then use a standard SSH client on the link's port.
 </Note>
 
+## Expiration
+
+A TCP or UDP link can carry an **Expiration** date, set on its edit page. When the date passes:
+
+- Its public port closes within about a minute. New connections are refused.
+- Browser sessions open on it (SSH, RDP, VNC, file transfer) are ended, and no new one can be started, by a team member or through an access link.
+- A plain TCP connection that was already open through the public port is not cut. It ends when either side closes it.
+- A connection made over the VPN straight to the device does not go through the link and is not affected.
+
+Give the link a new date, or clear the date, to open it again. The port number stays the same.
+
 ## UDP tunnels (VoIP / SIP)
 
 A UDP link is a transparent port forward. ProxyLink passes the packets through to your device and does not inspect, rewrite or terminate them, so SIP and RTP cross it unchanged.
