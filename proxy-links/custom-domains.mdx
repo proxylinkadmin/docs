@@ -1,18 +1,20 @@
 ---
 title: Custom Domains
-description: Serve proxy links on your own domain with automatic HTTPS, no port forwarding and no paid Cloudflare required.
+description: Open your web pages at addresses on your own domain, with automatic HTTPS and no paid Cloudflare plan.
 ---
 
-Attach a custom domain so a proxy link is served at your own branded URL (e.g. `nas.yourcompany.com`) instead of the default `*.proxy.proxylink.dev`. ProxyLink issues and renews the HTTPS certificate for you automatically, you never need a paid Cloudflare plan or any certificate setup of your own.
+With a domain of your own, a web page is opened at your address (for example `nas.agency.example`) and not at one under `proxy.proxylink.dev`. ProxyLink issues and renews the HTTPS certificate for you. You need no paid Cloudflare plan and no certificate setup of your own.
 
 ## Choose a domain type
 
+The form asks **What the domain is for**:
+
 <CardGroup cols={2}>
-  <Card title="Specific subdomain" icon="link">
-    One exact hostname for one link, e.g. `nas.yourcompany.com`. Best for a single fixed service.
+  <Card title="Many addresses under one name" icon="layer-group">
+    A new address for every service, for example `client-shop.dev.agency.example`. Best when you add many services.
   </Card>
-  <Card title="Wildcard domain" icon="asterisk">
-    Many links under a preview subdomain, e.g. `abc123.preview.yourcompany.com`. Best when you expose many devices.
+  <Card title="One address only" icon="link">
+    One exact name, for one service, for example `nas.agency.example`.
   </Card>
 </CardGroup>
 
@@ -22,33 +24,70 @@ Both work on **any DNS provider on a free plan**, including free Cloudflare. We 
 
 <Steps>
   <Step title="Add the domain in ProxyLink">
-    Go to **Domains → + Add Domain**, choose **Specific subdomain** or **Wildcard domain**, and enter your domain. Open the domain's setup page, it shows the exact DNS records to add, including your unique verification token.
-  </Step>
-  <Step title="Add the CNAME record (routes traffic to us)">
-    In your DNS provider, add a CNAME record pointing at the target shown on the setup page:
-    ```
-    # Specific subdomain
-    nas.yourcompany.com            CNAME   cname.proxylink.dev
+    Open **Domains** in [the menu](/reference/navigation) and press **+ Add a domain**. Under **What the domain is for** choose **Many addresses under one name** or **One address only**.
 
-    # Wildcard domain
-    *.preview.yourcompany.com      CNAME   cname.proxylink.dev
-    ```
-    <Note>On Cloudflare, set this record to **DNS only** (grey cloud), not proxied. We terminate HTTPS for you.</Note>
+    For many addresses, **The address** is two boxes:
+
+    - **The first part**: the word in front of your domain. The buttons **dev**, **test** and **preview** under the boxes fill it in, or type a word of your own: lowercase letters, digits and hyphens. Left empty, it is `preview`.
+    - **Your domain**: for example `agency.example`.
+
+    With `dev` and `agency.example`, each service gets an address like `client-shop.dev.agency.example`. The form shows the example as you type.
+
+    For one address, **The address** is one box. Enter the whole address, for example `nas.agency.example`. It must be a name under your domain. The domain by itself (`agency.example`) is refused.
+
+    Press **Add domain**. The domain is now in the list, marked **Waiting for its records**. Press **Finish setup →** on its row.
   </Step>
-  <Step title="Add the TXT record (proves you own the domain)">
-    Add the ownership-verification TXT record shown on the setup page:
+  <Step title="Add the two records">
+    The domain's page lists them under **Add these two records**. Each record has a **Name** row and a **Value** row, and each row has a **Copy** button. Add both where your domain's DNS is managed.
+
+    The CNAME record sends the addresses to us:
     ```
-    _proxylink-verify.nas.yourcompany.com        TXT   <verification-token>
+    # Many addresses under one name
+    Name    *.dev.agency.example
+    Value   cname.proxylink.dev
+
+    # One address only
+    Name    nas.agency.example
+    Value   cname.proxylink.dev
     ```
-    (For a wildcard domain the name is `_proxylink-verify.preview.yourcompany.com`.) ProxyLink verifies the domain when it finds this TXT record, or when the CNAME already points at ProxyLink. Adding the TXT record is the way that always works. A single subdomain must sit under a domain you own (`nas.yourcompany.com`); the bare domain itself (`yourcompany.com`) cannot be attached.
+    <Note>On Cloudflare, keep this record on **DNS only** (grey cloud), not proxied.</Note>
+
+    The TXT record shows the domain is yours:
+    ```
+    # Many addresses under one name
+    Name    _proxylink-verify.dev.agency.example
+    Value   <the value on the page>
+
+    # One address only
+    Name    _proxylink-verify.nas.agency.example
+    Value   <the value on the page>
+    ```
+    Copy the names and values from the page, not from here.
   </Step>
-  <Step title="Verify">
-    Back on the domain's setup page, click **Verify Now**. Once your records have propagated (usually a few minutes, occasionally up to 24 hours) the domain flips to **Verified**.
+  <Step title="Check">
+    Until the records are found the page says **Waiting for the records**. They usually show within minutes, rarely up to 24 hours. Press **Check now** to have ProxyLink look. When it finds them, the page and the list say **Ready**. If it answers "The records do not show yet", give DNS a few minutes and press **Check now** again.
   </Step>
-  <Step title="Attach it to a proxy link">
-    Create or edit a proxy link and select your domain from the **Attach to domain** dropdown. A wildcard domain gives each link its own `random.preview.yourcompany.com` hostname; a specific subdomain backs exactly one link.
+  <Step title="Give a service an address on it">
+    On a domain that is ready, press **Add a service →**, or open **Add a service** from the menu. The domain is in the list under **Address people get**:
+
+    - A domain for many addresses is listed as **any word, then .dev.agency.example**. Choose it and a box for the first word appears. Type a word of your own, for example the client's name, or leave it empty for a random word. Lowercase letters, digits and hyphens, at most 40. A word that is already an address on the domain is refused.
+    - A domain for one address is listed by its name. Once a service uses it, it is marked **(in use)** and cannot be chosen for a second one.
+    - A domain that is still waiting for its records is marked **(not ready yet)** and cannot be chosen.
+
+    **A ProxyLink address** is the choice for an address under `proxy.proxylink.dev`.
+
+    On **Edit service** the same list moves a service to another address. The service gets a new address and the old one stops working.
   </Step>
 </Steps>
+
+## The domain's page
+
+Once a domain is **Ready**, its page shows:
+
+- **The address**: what a service gets on it. For many addresses it names the first part. **The first part of a domain cannot be changed after it is added.** To use another word, remove the domain and add it again with the new first part.
+- **Its DNS records**: the same two records, folded. Keep both where your domain's DNS is managed.
+- **Team**, when you are in a team: the team whose services can use the domain. Choose a team, or **My own devices (no team)**, and press **Save**.
+- **Remove this domain**.
 
 ## HTTPS certificates
 
@@ -71,13 +110,15 @@ Issuance is quick but not instant. Right after you create a link, its card shows
 | MSP | 10 |
 | Custom | Unlimited |
 
-<Note>You can mix types on the same root domain, e.g. a **specific** `nas.yourcompany.com` and a **wildcard** `*.preview.yourcompany.com` can both exist. Each counts as one domain against your plan limit and is verified independently.</Note>
+<Note>A domain for one address (`nas.agency.example`) and a domain for many (`*.dev.agency.example`) can both exist under the same domain of yours. Each counts as one domain against your plan limit and has its own two records.</Note>
 
 ## Removing a domain
 
-**Remove** on the **Domains** page takes the domain away. Its links are never deleted without you choosing so. When links use the domain, ProxyLink asks:
+**Remove** on the **Domains** page, or **Remove this domain** on the domain's own page, takes the domain away. Its services are never deleted without you choosing so. When services use the domain, ProxyLink asks:
 
-- **Keep the links**: each link gets a new ProxyLink address in place of the one on your domain. A link that was open to everyone changes to ProxyLink sign-in, so that nothing ends up open on an address you did not pick. Other links keep who can open them. Access links to them keep working.
-- **Delete the links too**: each link is deleted, and the access links to it with it. Sessions open on them are closed.
+- **Keep the services**: each service gets a new ProxyLink address in place of the one on your domain. A service that was open to anyone on the internet changes to opening by signing in, so that nothing ends up open on an address you did not pick. The others keep who can open them. [Share links](/msp/access-links) to them keep working.
+- **Delete the services too**: each service is deleted, and the share links to it with it. Sessions open on them are closed.
 
-Both are written to the audit log, link by link. The old addresses on your domain stop working in both cases. You can remove the DNS records afterwards.
+With one service on the domain the buttons read **Keep the service** and **Delete the service too**.
+
+Both are written to the audit log, service by service. The old addresses on your domain stop working in both cases. You can remove the DNS records afterwards.
