@@ -60,7 +60,7 @@ Things to know:
 - This field is offered on HTTP and HTTPS links that go through a gateway. A link to a server on the internet has a similar field with its own rules: see [One site on a server that holds many](#one-site-on-a-server-that-holds-many).
 - If an app writes links with its local name in full (`https://grafana.home.lan/...`), those links will not open from outside your network. Most apps use relative links and are not affected.
 - The name is not sent in the TLS handshake (no SNI). A reverse proxy that requires it, such as Traefik with `sniStrict` or Caddy, will refuse the connection and the link shows a 502.
-- Changing the name signs out people who have that link open.
+- On a link opened by ProxyLink sign-in, changing the name signs out the people who have it open.
 
 ## One site on a server that holds many
 
@@ -90,7 +90,7 @@ Limits:
 - **Only the site's own address is replaced**, with and without `www`. Addresses of other hosts (a CDN, another subdomain, the same name with a port) are left alone, and an address a script puts together from pieces cannot be seen and is not replaced.
 - The name is a host name only: letters, digits, dots and hyphens. No address, port, underscore or `https://`.
 - The name is not sent in the TLS handshake (no SNI). A server that refuses an HTTPS connection without it will not answer through the link.
-- Changing the name signs out people who have that link open.
+- On a link opened by ProxyLink sign-in, changing the name signs out the people who have it open.
 
 Every other link is passed through unchanged. Nothing in a page is rewritten on a link without a site name, or on a link that goes through a gateway.
 
