@@ -92,6 +92,7 @@
     {
       "group": "Monitoring & Automations",
       "pages": [
+        "monitoring/since-yesterday",
         "monitoring/updown-monitoring",
         "monitoring/alerts",
         "monitoring/network-automations",

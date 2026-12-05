@@ -1,0 +1,60 @@
+---
+title: Since Yesterday
+description: What is not as it should be now, what went offline in the last 24 hours, and who connected.
+---
+
+**Since yesterday** is the page to read first in the morning. It answers three questions: what is not as it should be now, what went offline in the last 24 hours (also what came back by itself), and who connected.
+
+It reads what ProxyLink already knows. Opening it contacts no device.
+
+## Where it is
+
+The **Devices** map carries a band along its top. The band says in one line whether anything needs you: for example "2 things need you", "Nothing new needs you" or "Everything is online", followed by the items themselves (a gateway offline, a service not answering, computers that went offline since yesterday). Click an item, or **Everything since yesterday** at the end of the band, to open the page.
+
+The page shows the devices you can see on the Devices page, for the team you have chosen, and nothing else. It refreshes by itself every 30 seconds.
+
+## Now
+
+What is not as it should be at this moment:
+
+- **A gateway that is offline**, with the time it went offline. Nothing behind it can be reached. It stays here for as long as it is offline, however long that is.
+- **A monitored service that is not answering**, with the time it stopped. A service whose device is itself offline is not listed again: the device is the news.
+- **A device that was added more than a day ago and never connected.** Its setup has not been run on the device. **Setup** opens it.
+- **An access link that expires in the next 24 hours** (the page calls it a share link). You can [renew it](/msp/access-links#renewing-a-link) or let it end. Shown to the people who can create access links, so not to an employee of a team.
+
+The headline counts only what is new: gateways that went offline and monitored services that stopped answering in the last 24 hours. A gateway that has been offline for a week is still listed under **Now**, and no longer counted in the headline.
+
+## Since yesterday
+
+The last 24 hours:
+
+- **A gateway that went offline and came back by itself**: when it went, for how many minutes, and when it was back. "At least" in front of the minutes means the exact start or end is not known, and the outage was at least that long. "Probably on our side" means many accounts went quiet at the same moment, which points at ProxyLink and not at that client's line.
+- **A computer that went offline** in the last 24 hours, with the time of its last contact.
+
+Outages are written down for gateways only. For a computer the page knows its last contact, not each time it went away and came back.
+
+## Who connected
+
+The latest sessions of the last two days that you are allowed to read: when, who, to what, and for how long ("open now" while it is in progress). **Everything, in the audit log** opens the [audit log](/msp/audit-log).
+
+## Offline for longer
+
+Computers that have been offline for more than a day are not listed one by one at the top, so that forty old entries do not bury the two that are new. They are grouped by age: 1 to 7 days, 7 to 30 days, more than 30 days. Each line has a count and opens to the computers by name, with their last contact.
+
+## Expected to be offline
+
+Some devices are offline on purpose: a hotel that is closed for the season, a machine that is switched on once a month. Press **Expected** on its row and confirm.
+
+- The device moves to the list **Expected to be offline** at the bottom of the page. The page and the band on the map leave it out of their counts.
+- Nothing else changes: alerts, access and the Devices map stay as they are.
+- The mark ends by itself when the device connects again. If it goes offline after that, it is counted like any other.
+- **Count it again** takes the mark off by hand.
+- In a team, the owner and the managers can mark a device. On your own devices, you can.
+- Marking and unmarking are written to the audit log.
+
+**Expected** is offered on an offline gateway under **Now** and on the computers under **Offline for longer**.
+
+## Limits
+
+- Long lists are cut. Gateways, services and computers are shown up to 60 by name, with a line that says how many more there are; the counts are always complete. Up to 20 ended outages and the 8 latest sessions are shown.
+- The page says what ProxyLink saw. A gateway whose internet line dropped and a gateway that was switched off look the same from here.
