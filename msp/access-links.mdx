@@ -3,7 +3,9 @@ title: Access Links
 description: Share device access with clients or colleagues without requiring a ProxyLink account.
 ---
 
-Access links let you share access to a specific device with anyone - no ProxyLink account required on the recipient's side. Useful for giving a client access to their own server, or sharing a device with a contractor.
+Access links let you share one service of a device with anyone - no ProxyLink account required on the recipient's side. Useful for giving a client access to their own server, or sharing a device with a contractor.
+
+An access link opens **one service**: one screen, one terminal or one web page. It never opens a whole device.
 
 <Tip>
 **Video tutorial:** [Share Device Access Without Accounts](https://proxylink.dev/tutorials/share-device-access-without-accounts) - 70 seconds from Share click to the client's one-click live session.
@@ -19,6 +21,12 @@ Access links let you share access to a specific device with anyone - no ProxyLin
    - **Allowed IPs** - addresses or ranges the link may be opened from. From anywhere else it answers as if it did not exist.
    - **Device password and username** (stored credentials) - pre-filled so the recipient connects automatically (RDP/SSH/HTTP). A **VNC** share needs nothing here: it authenticates with the device's own VNC password automatically, and the form does not ask for a VNC username.
 4. Copy the generated URL and send it to the recipient
+
+You can also create one from a client's page (**+ New link** on a device) or the team's page (**+ Access link** on a device). When the device has more than one service the form asks which one the link should open. A device with one service needs no choice. A device with no service cannot be shared yet: add a service first.
+
+### Links made for a whole device
+
+Until December 2026 the client's page could make an access link for a whole device: every service on it, and every service added to it later. Those links keep working as they were. No new one can be made. To narrow one, delete it and create a link for the one service the person needs.
 
 ## How it works
 
@@ -52,6 +60,8 @@ A link is a URL: by default whoever holds it gets in. Two optional locks change 
 
 **Changing a lock** - use **Access rule** next to the link. Saving a change disconnects anyone using the link at that moment, and a web page opened through it stops on its next request. The owner, managers and engineers of the team can change it; employees cannot.
 
+**When a link password is required** - a web link that shows [a site by its name on a public server](/proxy-links/http-https#one-site-on-a-server-that-holds-many) can be shared only with a link password of at least 6 characters, and that password cannot be removed. Change it, or delete the access link.
+
 **What a lock does not cover** - a web link whose own access policy is *public* is reachable at its own address without the access link. To protect the page itself, change the [access policy](/proxy-links/access-policies) of the web link.
 
 ## Renewing a link
@@ -60,10 +70,11 @@ An access link that has expired, or is about to, can be renewed instead of repla
 
 ## Security
 
-- **Single-device scope** - the recipient can only access the specific device the link was created for. They cannot navigate to other devices or see anything else in your ProxyLink account.
+- **One service** - the recipient can open only the service the link was created for. They cannot open other services of that device, navigate to other devices or see anything else in your ProxyLink account. A link made for a whole device before December 2026 opens every service of that one device.
+- **Deleting the service deletes its access links** - they cannot be brought back; create a new link on the new service.
 - **Expiry** - choose 1 hour, 24 hours or 7 days for time-limited access (e.g. for a contractor working on-site for a week). After expiry the link stops working, and any session still open through it is disconnected within a minute.
 - **Revoke at any time** - delete the access link from the proxy link detail page. The URL stops working immediately and sessions already open through that link are disconnected. If one of them cannot be closed straight away you are told so on screen, and it is retried every minute until it is.
-- **Pausing the device link also ends the share** - a paused proxy link is not connectable by anyone, the share page stops offering it, and sessions already open on it are disconnected.
+- **Pausing the device link also ends the share** - a paused proxy link is not connectable by anyone, the share page stops offering it, and sessions already open on it are disconnected. The same happens when the proxy link passes its own expiration date.
 - **Audit log** - every session initiated via an access link is logged in the audit log with the access link identifier, timestamp, and source IP.
 
 ## Use cases
