@@ -72,3 +72,12 @@ Issuance is quick but not instant. Right after you create a link, its card shows
 | Custom | Unlimited |
 
 <Note>You can mix types on the same root domain, e.g. a **specific** `nas.yourcompany.com` and a **wildcard** `*.preview.yourcompany.com` can both exist. Each counts as one domain against your plan limit and is verified independently.</Note>
+
+## Removing a domain
+
+**Remove** on the **Domains** page takes the domain away. Its links are never deleted without you choosing so. When links use the domain, ProxyLink asks:
+
+- **Keep the links**: each link gets a new ProxyLink address in place of the one on your domain. A link that was open to everyone changes to ProxyLink sign-in, so that nothing ends up open on an address you did not pick. Other links keep who can open them. Access links to them keep working.
+- **Delete the links too**: each link is deleted, and the access links to it with it. Sessions open on them are closed.
+
+Both are written to the audit log, link by link. The old addresses on your domain stop working in both cases. You can remove the DNS records afterwards.
