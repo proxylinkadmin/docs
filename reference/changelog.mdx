@@ -5,6 +5,22 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**The form that adds a service, in plain words** (6 December 2026)
+- The page is **Add a service**, and so is its row in the menu. It was **New link**, opened from **New web link**.
+- **Type** has four choices: **Web page (http)**, **Web page (https)**, **TCP port** and **UDP port**. The label is now **Name**, the target is **Server**, and the access policy is **Who can open it**, with the choices **Signed-in team (recommended)**, **VPN only**, **Only these addresses**, **Password** and **Anyone on the internet**. With no team chosen the first choice reads **Only you, signed in (recommended)**.
+- **The site's own name (optional)** is directly under **Server** on every web page. With a device or gateway chosen it reads **Host name the device expects (optional)**.
+- The address on a domain of your own is chosen under **Address people get**.
+- **More options** holds the rest, for everyone. Each field has at most one line of help.
+- The messages say **Service added:** and **Service saved.**, and the limits count services.
+- Nothing about how a service works has changed. See [the fields of the form](/proxy-links/http-https#the-fields-of-the-form) and [Access Policies](/proxy-links/access-policies).
+
+**The Domains pages, tidied** (6 December 2026)
+- **+ Add a domain** asks what the domain is for: **Many addresses under one name** or **One address only**.
+- For many addresses the address is two boxes, the first part and your domain, with **dev**, **test** and **preview** as suggestions. The first part of a domain cannot be changed after it is added.
+- A domain is **Ready** or **Waiting for its records**, and the button that looks for the records is **Check now**.
+- The two DNS records are shown as **Name** and **Value** rows, each with a **Copy** button.
+- See [Custom Domains](/proxy-links/custom-domains).
+
 **A link with a site's own name never shows another site** (5 December 2026)
 - A web link that carries **The site's own name** and is changed to public, an IP allowlist or VPN-only now shows **This link is closed**. Before, the name was dropped and the server answered with its default site.
 - The name stays stored when you change who can open the link, so locking it again brings the site back.
