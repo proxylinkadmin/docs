@@ -5,6 +5,12 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**An alert before an open test site closes** (6 December 2026)
+- When the nightly check does not find the TXT record of a domain that has open services with a site's own name, the domain's owner (in a team, the owner and the managers) gets an alert the first night, and another if the services close the next night.
+- **Since yesterday** lists such a domain under **Now**, and the domain's page says so and offers **Check now**.
+- **Check now** on a ready domain now says when the record was not found. Before, it answered that the record was in place.
+- See [Alert Channels](/monitoring/alerts#a-domains-txt-record-is-missing).
+
 **A test site for your client, open, on your own domain** (6 December 2026)
 - A web link that carries **The site's own name** can now be set to **Anyone on the internet** when its address is on a domain of yours with its TXT record in place. Your client opens the test site with no sign-in and no password.
 - On a ProxyLink address such a link stays closed, as before. The TXT record is looked for every night.

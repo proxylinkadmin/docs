@@ -22,9 +22,10 @@ What is not as it should be at this moment:
 - **A gateway that is offline**, with the time it went offline. Nothing behind it can be reached. It stays here for as long as it is offline, however long that is.
 - **A monitored service that is not answering**, with the time it stopped. A service whose device is itself offline is not listed again: the device is the news.
 - **A device that was added more than a day ago and never connected.** Its setup has not been run on the device. **Setup** opens it.
+- **A domain whose TXT record is missing**, when services on it are open to anyone with a site's own name. The row says whether those services close at the next nightly check or already show **This link is closed**. **Open** goes to the domain's page, where **Check now** looks for the record again.
 - **An access link that expires in the next 24 hours** (the page calls it a share link). You can [renew it](/msp/access-links#renewing-a-link) or let it end. Shown to the people who can create access links, so not to an employee of a team.
 
-The headline counts only what is new: gateways that went offline and monitored services that stopped answering in the last 24 hours. A gateway that has been offline for a week is still listed under **Now**, and no longer counted in the headline.
+The headline counts only what is new: gateways that went offline and monitored services that stopped answering in the last 24 hours, and every domain with a missing TXT record. A gateway that has been offline for a week is still listed under **Now**, and no longer counted in the headline.
 
 ## Since yesterday
 

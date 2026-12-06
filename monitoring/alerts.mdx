@@ -14,6 +14,16 @@ A gateway carries a whole site, so ProxyLink watches every gateway without you s
 
 A PC that is switched off does not alert: only gateways do.
 
+## A domain's TXT record is missing
+
+A web link that shows a site by its own name can be [open to anyone on your own domain](/proxy-links/http-https#one-site-on-a-server-that-holds-many). That rests on the domain's TXT record, which ProxyLink looks for every night.
+
+- **The first night it is not found**, you get one alert. Nothing has changed yet.
+- **If it is still missing the next night**, the open services on that domain show **This link is closed**, and you get a second alert.
+- Put the record back and press **Check now** on the domain's page. A record that is back before the second night needs nothing else.
+- For a domain of your own the alert goes to you. For a team's domain it goes to the owner and the managers.
+- It arrives by email and at your account's webhook, if you set one. Each can be switched on or off under **Profile**. The webhook's `status` is `open_link_closing`, `label` is the domain and `state` says what happened in words.
+
 ## Slack
 
 1. Create an Incoming Webhook in your Slack workspace
