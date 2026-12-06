@@ -119,8 +119,11 @@ What ProxyLink does on such a link:
 
 Limits:
 
-- **Only while the link is locked.** The name is sent while the link is opened by ProxyLink sign-in or by its password. If **Who can open it** is set to **VPN only**, **Only these addresses** or **Anyone on the internet**, the name stays stored and the link shows **This link is closed** to everyone until you lock it again or empty the name. It never shows the server's default site, which could be another client's.
-- **Sharing needs a password.** An [access link](/msp/access-links) to such a link can be created only with a link password, and that password cannot be removed afterwards. An access link made before the name was set, with no password, stops opening the link.
+- **Locked, or open on your own domain.** The name is sent while the link is opened by ProxyLink sign-in or by its password. It is also sent with **Anyone on the internet**, when the link's address is on [a domain of yours](/proxy-links/custom-domains) that has its TXT record in place and **Server** is an address, not a name. Such a link shows the site to anyone who has the address, with no sign-in: a test site for a client, on a name of your own such as `client-shop.dev.youragency.com`. Search engines are told not to list it.
+- **Otherwise the link is closed.** With **VPN only** or **Only these addresses**, or with **Anyone on the internet** on a ProxyLink address, the name stays stored and the link shows **This link is closed** to everyone until you change who can open it or empty the name. It never shows the server's default site, which could be another client's.
+- **The TXT record is looked for every night.** If it is missing on two nights in a row, the open links on that domain show **This link is closed** and the audit log says so. Put the record back and press **Check now** on the domain's page to open them again.
+- **An open link keeps no request bodies**, and debug capture cannot be switched on for it.
+- **Sharing a locked link needs a password.** An [access link](/msp/access-links) to such a link can be created only with a link password, and that password cannot be removed afterwards. An access link made before the name was set, with no password, stops opening the link.
 - **Pages up to 8 MB are rewritten.** A larger answer passes unchanged. So does anything that is not HTML, CSS, JavaScript or JSON, and a partial download.
 - **Only the site's own address is replaced**, with and without `www`. Addresses of other hosts (a CDN, another subdomain, the same name with a port) are left alone, and an address a script puts together from pieces cannot be seen and is not replaced.
 - The name is a host name only: letters, digits, dots and hyphens. No address, port, underscore or `https://`.
