@@ -1,27 +1,27 @@
 ---
 title: Engineer VPN
-description: One WireGuard peer per engineer device that reaches every client site their role allows, and is revoked in one click.
+description: One VPN config per engineer device that reaches every client site their role allows, and is revoked in one click.
 ---
 
 You may never need this. Browser RDP, VNC and SSH work with nothing installed on the engineer's machine, and they are the sessions ProxyLink records and logs for your audit trail. The Engineer VPN is for the moments a browser tab is not enough: your own Winbox, SQL client, scanner or SSH client, pointed straight at a device.
 
 It is a team feature, part of the MSP tier. If you work on your own, without a team, see [My VPN](#my-vpn-for-your-own-devices) below.
 
-## Issue a peer
+## Issue a VPN config
 
 1. Open **VPN**, under **Access** in [the menu](/reference/navigation).
-2. Choose the team member, give the device a label (for example "Maria laptop") and, if you want, an expiry in days (1 to 365).
+2. Under **Issue a VPN config**, choose the team member, give the device a label (for example "Maria laptop") and, if you want, an expiry in days (1 to 365).
 3. Download or copy the configuration and import it into the WireGuard app on that device.
 
-- Team owners and managers issue peers, for themselves or for another owner, manager or engineer of the team. Other members ask an owner or manager; the peers issued to them are listed on the same page, where they can revoke them.
-- A peer is not issued for an employee or a viewer. A team's peer opens every VPN-only link of the team, and those two roles see only the devices assigned to them. Peers issued before December 2026 are left as they are.
-- A person can have up to 10 active peers, and up to 20 can be issued for one person in any 30 days.
-- Issue one peer per device: a laptop and a phone are two peers you can revoke separately.
-- The configuration is shown **once**. We generate the key pair when you issue the peer and keep only the public key and the preshared key, so we cannot show it to you again. If it is lost, revoke the peer and issue a new one.
+- Team owners and managers issue VPN configs, for themselves or for another owner, manager or engineer of the team. Other members ask an owner or manager; the VPN configs issued to them are listed on the same page, where they can revoke them.
+- A VPN config is not issued for an employee or a viewer. A team's VPN config opens every VPN-only link of the team, and those two roles see only the devices assigned to them. VPN configs issued before December 2026 are left as they are.
+- A person can have up to 10 active VPN configs, and up to 20 can be issued for one person in any 30 days.
+- Issue one VPN config per device: a laptop and a phone are two VPN configs you can revoke separately.
+- The configuration is shown **once**. We generate the key pair when you issue the VPN config and keep only the public key and the preshared key, so we cannot show it to you again. If it is lost, revoke the VPN config and issue a new one.
 
-## What a peer reaches
+## What a VPN config reaches
 
-The peer reaches what the person's role allows, worked out live from the team's roles and assignments:
+A VPN config reaches what the person's role allows, worked out live from the team's roles and assignments:
 
 | Role | Reaches |
 |---|---|
@@ -30,26 +30,26 @@ The peer reaches what the person's role allows, worked out live from the team's 
 | Employee | Only the devices assigned to them |
 | Anyone with **Full access** ticked | Every client site of the team |
 
-- Change someone's role or assignments and their peer's reach follows. When reach shrinks, connections that are already open to the sites they lost are closed too.
-- A peer authorised for a client's gateway reaches every address on that site's LAN and VLANs, whether or not you have added it to ProxyLink as a service. The unit you hand out is a site.
-- A peer that an owner or manager issued for themselves also reaches their own personal devices and the other teams they own or manage. A peer issued for someone else stays limited to that one team, because its configuration passed through the issuer's browser.
+- Change someone's role or assignments and the reach of their VPN configs follows. When reach shrinks, connections that are already open to the sites they lost are closed too.
+- A VPN config that reaches a client's gateway reaches every address on that site's LAN and VLANs, whether or not you have added it to ProxyLink as a service. The unit you hand out is a site.
+- A VPN config that an owner or manager issued for themselves also reaches their own personal devices and the other teams they own or manage. A VPN config issued for someone else stays limited to that one team, because its configuration passed through the issuer's browser.
 
 ## My VPN, for your own devices
 
-An account on the Developer plan or above that is not using a team has **VPN** in the menu too. It issues a peer for your own laptop or phone:
+An account on the Developer plan or above that is not using a team has **VPN** in the menu too. It opens **My VPN**, where **Get a VPN config** makes one for your own laptop or phone:
 
 - It reaches **your own devices and gateways**, the ones on your account that are not in a team. It never reaches a team's devices, even a team you own; those come from the team's VPN page.
 - It opens your own VPN-only links, and nobody else's.
 - Only you can issue, see and revoke it.
 - A device you add later becomes reachable within five minutes.
-- The same limits apply: up to 10 active peers, and 20 issued in any 30 days.
+- The same limits apply: up to 10 active VPN configs, and 20 issued in any 30 days.
 
 If you are a member of a team, the team's VPN page has a link to My VPN for your own devices.
 
-## What a peer cannot do
+## What a VPN config cannot do
 
 - **Devices cannot call back.** Return traffic is allowed only on connections the engineer opened. A client's device cannot start a connection to the engineer's laptop.
-- **Another team's devices are never reachable**, and peers of different accounts cannot see each other. Traffic between them is dropped at the server.
+- **Another team's devices are never reachable**, and the VPN configs of different accounts cannot see each other. Traffic between them is dropped at the server.
 - **It is a split tunnel.** Only ProxyLink's own address ranges go through it. The engineer's normal internet traffic does not pass through ProxyLink.
 
 ## Names instead of addresses
@@ -60,7 +60,7 @@ While the tunnel is up, the device uses ProxyLink's resolver for all name lookup
 
 ## Revoke
 
-Owners and managers can revoke any peer from the **VPN** page; a member can revoke their own. Revoking removes the peer from the server and ends its reach to every client site at once. A revoked peer's address is never given to anyone else.
+Owners and managers can revoke any VPN config with **Revoke** on the **VPN** page; a member can revoke their own. Revoking removes it from the server and ends its reach to every client site at once. The address of a revoked VPN config is never given to anyone else.
 
 ## Worth knowing
 
