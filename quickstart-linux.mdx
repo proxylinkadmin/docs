@@ -13,36 +13,41 @@ Ubuntu 20.04+, Debian 11+, RHEL/AlmaLinux/Rocky 8+, Fedora, Arch Linux.
 ## Setup
 
 <Steps>
-  <Step title="Create a Server / Device tunnel">
-    In ProxyLink, go to **Devices** → **+ Add device** → **Router / LAN site** → select **Public Server / Device**. Enter a label for the server.
+  <Step title="Add the server">
+    A single Linux server is added from the form **Public Server / Device**. Where that form is depends on the screen:
+
+    - **On a phone**: **Devices** → **+ Add device** → **Router / LAN site** → **Public Server / Device**.
+    - **On a wide screen**: the **Add a device** panel of the map has no entry for a Linux server. Press **Classic list** beside the page title, and there **+ Add device** → **Router / LAN site** → **Public Server / Device**. **Map view** brings the map back afterwards.
+
+    Enter a **Device name** and press **Continue →**. The setup page opens.
   </Step>
   <Step title="Download and run the install script">
-    Click **Activate & Download** → select **Linux**. Run the downloaded script as root:
+    On the setup page choose **Linux** and press **Activate & Download Install Script**. Run the downloaded script as root on the server:
     ```bash
     sudo bash proxylink-setup.sh
     ```
     The script installs WireGuard, writes the config to `/etc/wireguard/proxylink.conf`, and enables the service.
   </Step>
-  <Step title="Verify the tunnel is connected">
-    Check the tunnel status in ProxyLink - it should show **Online** within a few seconds.
+  <Step title="Check that it is connected">
+    On the **Devices** page the server shows **waiting to connect** until the script has run, and is online within a few seconds after it.
 
     On the server:
     ```bash
     sudo wg show
     ```
   </Step>
-  <Step title="Create proxy links">
-    Go to your device on the **Devices** page → **+ Add service** to expose services running on the server (SSH port 22, web app port 8080, etc.).
+  <Step title="Add a service for each thing you open">
+    Select the server on the **Devices** map and press **+ Add service** for each thing on it you want to open (a terminal on port 22, a web app on port 8080, and so on).
   </Step>
 </Steps>
 
 ## macOS
 
-Download the WireGuard app from the Mac App Store, import the `.conf` file downloaded from ProxyLink, and toggle the tunnel on.
+On a wide screen: **+ Add device** → **Mac**, under **One computer**. Enter a **Name** and press **Add and get the setup**. On the setup page, with **macOS** chosen, press **Activate & Download Config**. Download the WireGuard app from the Mac App Store, import the `.conf` file and switch it on. On a phone, use **Public Server / Device** as above and choose **macOS** on the setup page.
 
 ## Manual WireGuard config
 
-If you prefer to configure WireGuard manually, the config file is available on the tunnel page. It follows standard WireGuard format:
+If you prefer to configure WireGuard manually, the config file is shown on the setup page. It follows standard WireGuard format:
 
 ```ini
 [Interface]
