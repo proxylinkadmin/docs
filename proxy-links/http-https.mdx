@@ -96,6 +96,16 @@ Things to know:
 - The name is not sent in the TLS handshake (no SNI). A reverse proxy that requires it, such as Traefik with `sniStrict` or Caddy, will refuse the connection and the link shows a 502.
 - On a link opened by ProxyLink sign-in, changing the name signs out the people who have it open.
 
+## The Web Links page
+
+A web page with no device or gateway, such as a test site on a public server of yours, is a **web link**. **Web Links** in [the menu](/reference/navigation) lists them. A web page behind a gateway stays on the **Devices** map, under its device.
+
+- The rows are grouped by where the address lives: each of [your own domains](/proxy-links/custom-domains) that holds a web link, then **ProxyLink addresses**.
+- A row has the name, the **address people get** with a **Copy** button, **who can open it**, and a note when something needs you: **Not answering** for a monitored link, **Expires**, **Paused**, or **Closed** when visitors get the page **This link is closed**.
+- **Open** opens it. **Edit** opens [the form](#the-fields-of-the-form), for the people who may change the service. **Share** makes an [access link](/msp/access-links). **More** shows the rest: pause, the request log, tags and delete.
+- A domain whose TXT record is missing says so once, at its heading. **Domain** opens that domain's page.
+- **Devices** keeps one line, **Web links**, that says how many there are and leads here.
+
 ## One site on a server that holds many
 
 A web server on the internet often holds several sites at one address and picks the site by its name: shared hosting, Plesk, cPanel. A web agency's test copies of clients' sites are the usual case. A link normally sends the server's address, so the server answers with its default site, or with none.
