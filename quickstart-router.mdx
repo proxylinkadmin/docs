@@ -22,15 +22,17 @@ The router establishes a WireGuard tunnel to ProxyLink. ProxyLink routes traffic
 ## Setup
 
 <Steps>
-  <Step title="Create a Router / Gateway tunnel">
-    In ProxyLink, go to **Devices** → **+ Add device** → **Router / LAN site** → select **Router / Gateway**. Enter a name and your LAN subnet (e.g. `192.168.1.0/24`).
+  <Step title="Add the gateway">
+    On the **Devices** map press **+ Add device**. Choose **MikroTik (a whole network)**, or under **A whole network, another way** choose **Linux box or Raspberry Pi** or **Another router** (pfSense, OPNsense, OpenWrt). Enter a **Name** and the **Network behind it** (for example `192.168.1.0/24`), in a team the **Client**, and press **Add and get the setup**. The setup page opens.
+
+    On a phone: **+ Add device** → **Router / LAN site** → **Router / Gateway**, then the name and the network. See [Add a device](/tunnels/overview#add-a-device).
   </Step>
   <Step title="Download and install the config">
-    Click **Activate & Download**. Select your platform - MikroTik, pfSense/OpenWRT, or Linux. ProxyLink generates the WireGuard config and install script.
+    On the setup page, check that the kind of gateway is the one you have (**MikroTik RouterOS**, **pfSense / OpenWRT / Other** or **Linux gateway**) and press **Activate & Download**. ProxyLink makes the WireGuard config or the script for that kind.
 
     <Tabs>
       <Tab title="MikroTik">
-        Download the `.rsc` script and import it in the router's terminal (`/import file-name=<device-name>-proxylink.rsc`). For a fully automatic setup over SSH, start instead from **+ Add device** → **MikroTik - auto-configure** (below).
+        Download the `.rsc` script and import it in the router's terminal (`/import file-name=<device-name>-proxylink.rsc`). To have ProxyLink do the setup over SSH, start instead from **+ Add device** → **MikroTik, set up for me** (on a phone: **MikroTik - auto-configure**), described below.
       </Tab>
       <Tab title="pfSense / OPNsense">
         Install the WireGuard package, import the `.conf` file, and add the peer.
@@ -46,14 +48,14 @@ The router establishes a WireGuard tunnel to ProxyLink. ProxyLink routes traffic
       </Tab>
     </Tabs>
   </Step>
-  <Step title="Add proxy links for each device">
-    Once the tunnel is connected, go to your device on the **Devices** page → **+ Add service**. Enter the device's LAN IP and port. Repeat for each service.
+  <Step title="Add a service for each thing you open">
+    Once the gateway is online, select it on the **Devices** map and press **+ Add service**. Enter the address of the device on that network and the port. Repeat for each service. Or let ProxyLink find them: select a network of the gateway and press **Scan this network** (see [LAN Auto-Discovery](/monitoring/lan-discovery)).
   </Step>
 </Steps>
 
 ## Multi-VLAN support
 
-ProxyLink supports multiple VLANs on a single tunnel on MikroTik and Linux gateways that run the ProxyLink agent. After creating the tunnel, open the gateway's page and add extra subnets under **VLAN subnets**. Other routers carry one network.
+A MikroTik or Linux gateway that runs the ProxyLink agent can carry several networks. Open the gateway's page (**Details** among its actions on the map). Under **Connection and setup** open **Networks**, enter the network under **VLAN subnets** and press **Add**. Other routers carry one network.
 
 ```
 Main LAN:    192.168.1.0/24
@@ -61,13 +63,13 @@ PBX VLAN:   192.168.40.0/24
 Camera VLAN: 192.168.20.0/24
 ```
 
-All three are reachable through the same tunnel - no additional configuration on the devices.
+All three are reached through the same gateway, with nothing to set up on the devices.
 
 ## MikroTik auto-configuration
 
 ProxyLink can configure MikroTik routers automatically via SSH:
 
-1. Go to **Devices** → **+ Add device** → **MikroTik - auto-configure**
+1. Go to **Devices** → **+ Add device** → **MikroTik, set up for me** (on a phone: **MikroTik - auto-configure**)
 2. Enter a name for the site, the router's public address, its SSH port, user name and password, and the LAN subnet
 3. ProxyLink connects over SSH and sets up the WireGuard interface, the route, the address translation and the two firewall rules in one step. It does not add mangle rules: a router that balances traffic over several internet lines needs those added by hand (see below)
 

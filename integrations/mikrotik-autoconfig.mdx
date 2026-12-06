@@ -3,7 +3,7 @@ title: MikroTik Auto-Config
 description: ProxyLink can configure a MikroTik RouterOS 7 router automatically via SSH.
 ---
 
-For MikroTik routers, ProxyLink can apply the full WireGuard configuration, firewall rules, and mangle rules automatically - no manual terminal access needed.
+For MikroTik routers, ProxyLink can apply the WireGuard configuration, the route, the address translation and the two firewall rules automatically, with no typing in the router's terminal. It adds no mangle rules (see below).
 
 ## Requirements
 
@@ -13,7 +13,7 @@ For MikroTik routers, ProxyLink can apply the full WireGuard configuration, fire
 
 ## Run auto-config
 
-1. Go to **Devices** → **+ Add device** → **MikroTik - auto-configure**
+1. Go to **Devices** → **+ Add device** → **MikroTik, set up for me**, under **A whole network, another way** (on a phone: **MikroTik - auto-configure**)
 2. Enter a name for the site, the router's public address, its SSH port, user name and password, and the LAN subnet
 3. Click **Test connection** to verify access
 4. Click **Configure router & activate tunnel**
@@ -36,7 +36,7 @@ It does **not** add mangle rules. A router that balances traffic over several in
 
 ## Manual alternative
 
-Download the `.rsc` script from the tunnel detail page and run it in the MikroTik terminal:
+Add the gateway with **+ Add device** → **MikroTik (a whole network)** instead, download the `.rsc` script from its setup page and run it in the MikroTik terminal:
 
 ```
 /import file-name=<device-name>-proxylink.rsc

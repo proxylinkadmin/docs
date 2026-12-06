@@ -1,19 +1,27 @@
 ---
 title: LAN Auto-Discovery
-description: Scan a client network through a ProxyLink tunnel and create proxy links for discovered devices automatically.
+description: Scan a client's network through its gateway, tick what was found and add it as services in one step.
 ---
 
-LAN discovery scans the client network through the WireGuard tunnel using fping and TCP probes, fingerprints discovered devices, and lets you create proxy links for all of them in one click.
+A scan asks every address of a client's network through its gateway, works out what each device that answers is, and lets you add what it found as services in one step.
 
 ## Run a scan
 
-1. Open the tunnel detail page for a router/gateway tunnel
-2. Click **Scan LAN** (the same button is on the gateway's row on the Devices page)
-3. ProxyLink scans the subnet and lists discovered devices with:
-   - IP address
-   - Hostname (if resolvable)
-   - Open ports
-   - Device type guess (Windows PC, router, NAS, camera, printer)
+1. On the **Devices** map, select a network of a gateway. The square on the right shows the network.
+2. Press **Scan this network**. The button is there while the gateway is online. It is not offered on a device that another company shares with you.
+3. The square shows **Scan of this network** and starts at once. A scan is slow on purpose and can take up to two minutes. Stay on the page.
+4. The square then says how many devices answered and lists each one with:
+   - Its name, if it has one, and its address
+   - What kind of device it seems to be, and its maker
+   - One line with a tick box for each thing that can be opened on it
+
+Devices that answered but offer nothing ProxyLink can open are counted in one line at the end, **N more answered with nothing we can open**, which you can show or hide.
+
+**Scan again**, under the list, repeats the scan.
+
+### On a phone, and on the gateway's own page
+
+On a phone there is no square beside the map, so **Scan this network** opens the gateway's page with the scan of that network already running, under **LAN Discovery**. The same panel is on the gateway's page on any screen: press **Scan LAN** among the gateway's actions there, or on the gateway's row of the classic list. Its button to add what you ticked reads **Create N Links**.
 
 ## What the scan checks
 
@@ -25,13 +33,19 @@ Things to know:
 
 - A firewall on that network may log the scan as a port scan coming from the ProxyLink gateway. Behind a Docker gateway it comes from the Docker host's own address.
 - Services found on the extra management ports are listed unticked. Tick the ones you want.
-- A device that ignores ping and has none of the six common ports open is not found. Add its link by hand.
-- On a large network the scan may stop before the last management ports, and says so. Add those links by hand.
+- A device that ignores ping and has none of the six common ports open is not found. Add its service by hand.
+- On a large network the scan may stop before every device was asked for its management ports, and says so. What is listed is true; a device may offer more. Press **Scan again** to ask the rest, or add those services by hand.
 - Scheduled night scans check the six common ports only.
 
-## Bulk create proxy links
+## Add what was found
 
-Select the devices you want to expose and click **Create N Links** (the button shows how many). ProxyLink creates a proxy link for each selected service in one step.
+What was found on the six common ports arrives ticked; what was found on the extra management ports arrives unticked. Tick or untick until the list is what you want and press the button under it. It reads **Add N services** with the number ticked, or **Tick what to add** when nothing is. ProxyLink adds one service for each tick and the map draws them.
+
+- What is already a service is listed with **already a service** and cannot be ticked again.
+- Each new service is named after the device and what it is.
+- A web page added this way opens by ProxyLink sign-in. Change that afterwards under **Who can open it** on the service's **Edit** page.
+- At most 50 are added at a time. With 50 ticked the square says so: add these, then tick the rest.
+- In a team, the tick boxes and the button are shown to those who may add a service: the owner, managers and engineers. See [Teams & Roles](/msp/teams).
 
 ## Limits and what is kept
 
@@ -40,5 +54,5 @@ Select the devices you want to expose and click **Create N Links** (the button s
 
 ## Requirements
 
-- An active router/gateway tunnel connected to the network
-- The WireGuard peer must have routing access to the subnet being scanned
+- A gateway that is online
+- The network being scanned must be one of that gateway's networks

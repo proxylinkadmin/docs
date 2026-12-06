@@ -23,11 +23,13 @@ A Router / Gateway tunnel is ProxyLink's most powerful setup. One WireGuard peer
 ## Setup
 
 <Steps>
-  <Step title="Create a Router / Gateway tunnel">
-    Go to **Devices** → **+ Add device** → **Router / LAN site** → select **Router / Gateway**. Enter a name and your LAN subnet (e.g. `192.168.1.0/24`).
+  <Step title="Add the gateway">
+    On the **Devices** map press **+ Add device**. Choose **MikroTik (a whole network)**, or under **A whole network, another way** choose **Linux box or Raspberry Pi** or **Another router** (pfSense, OPNsense, OpenWrt). Enter a **Name** and the **Network behind it** (for example `192.168.1.0/24`), in a team the **Client**, and press **Add and get the setup**. The setup page opens.
+
+    On a phone: **+ Add device** → **Router / LAN site** → **Router / Gateway**, then the name and the network. See [Add a device](/tunnels/overview#add-a-device).
   </Step>
   <Step title="Install the config on the router">
-    Click **Activate & Download** and select your platform.
+    On the setup page, check that the kind of gateway is the one you have (**MikroTik RouterOS**, **pfSense / OpenWRT / Other** or **Linux gateway**) and press **Activate & Download**. ProxyLink makes the WireGuard config or the script for that kind.
 
     <Tabs>
       <Tab title="MikroTik">
@@ -35,7 +37,7 @@ A Router / Gateway tunnel is ProxyLink's most powerful setup. One WireGuard peer
         ```
         /import file-name=<device-name>-proxylink.rsc
         ```
-        For a fully automatic setup over SSH, start instead from **Devices** → **+ Add device** → **MikroTik - auto-configure** (see [MikroTik Auto-Config](/integrations/mikrotik-autoconfig)); it creates the device and configures the router in one go.
+        To have ProxyLink do the setup over SSH, start instead from **Devices** → **+ Add device** → **MikroTik, set up for me** (on a phone: **MikroTik - auto-configure**). It adds the gateway and sets up the router in one go: see [MikroTik Auto-Config](/integrations/mikrotik-autoconfig).
       </Tab>
       <Tab title="pfSense / OPNsense">
         Install the WireGuard package, add a new tunnel, and import the peer config. Add a gateway route for `10.100.0.0/16` via the WireGuard interface.
@@ -52,14 +54,50 @@ A Router / Gateway tunnel is ProxyLink's most powerful setup. One WireGuard peer
       </Tab>
     </Tabs>
   </Step>
-  <Step title="Add proxy links for each device">
-    Once the tunnel is connected, go to your device on the **Devices** page → **+ Add service**. Enter the device's LAN IP and port. One proxy link per service - repeat for each device or service you want to expose.
+  <Step title="Add a service for each thing you open">
+    Once the gateway is online, select it on the **Devices** map and press **+ Add service**. Enter the address of the device on that network and the port. One service per thing you open: repeat for each.
   </Step>
 </Steps>
 
+## The gateway's page
+
+A gateway that has connected has a page of its own. Open it with **Details** among the gateway's actions on the **Devices** map. (A [Docker gateway](/tunnels/docker-gateway) and a gateway that has never connected open the older setup page instead.)
+
+The row at the top says:
+
+| Box | What it says |
+|-----|--------------|
+| **Now** | **Online**, or **Offline since** a time and for how long, with the last contact under it |
+| **Networks** | The main network, how many more there are, and the range it has on the VPN |
+| **ProxyLink agent** | **Running**, **Not answering** or **Not installed**. Without the agent a gateway carries one network and has no health or config history |
+| **Services** | How many services are behind the gateway, and how many share links they have |
+| **Last 30 days** | One mark per day, and the number of outages with the longest one in minutes |
+
+Under it are the gateway's actions, the same ones the map's square has, and then:
+
+- **Behind this gateway**: its networks, devices and services, drawn as on the map. Click a service and everything about it, with every action, shows beside it. **+ Add service** is at the top of the page.
+- **What happened here**: outages, sessions and changes of the last 30 days, newest first. **Everything, in the audit log** under the list opens the [audit log](/msp/audit-log) for those who may read it.
+- **Connection and setup**, with each part folded until you open it:
+  - **Networks**: each network and its range on the VPN. This is where a network is added, under **VLAN subnets** (see below).
+  - **Addresses**: the gateway's address on the VPN, and the address and UDP port it connects out to, for a site whose firewall filters outgoing traffic.
+  - **Address translation rules**: only needed for a gateway that was set up by hand.
+  - **Rename**.
+  - **Team and client**: move the gateway to another team or client. Sessions open on it are closed.
+  - **Set up again**: gives the gateway a new key and a new setup file. From the moment the new file is made, the gateway stops answering until that file is run on the router.
+
+Address translation rules, Rename, Team and client and Set up again are shown to those who may change the gateway.
+
+### What the outage list knows
+
+An outage is recorded when the gateway is silent for more than a few minutes. Short interruptions are not listed.
+
+- Outages are recorded from December 2026, and for a gateway added later from the day it was added. A day before that is drawn as not recorded, never as online. Where nothing is recorded yet the page says **Outages are not recorded for this gateway yet**. That means not known, not that there were none.
+- A gateway that moved to another team leaves its earlier outages with the team that had it then.
+- A gateway that was already offline when recording began is shown as offline since **before** that time, for **at least** that long. The page says no more than what was written down.
+
 ## Multi-VLAN support
 
-On a MikroTik or Linux gateway that runs the ProxyLink agent, add extra subnets from the gateway's page under **VLAN subnets**. ProxyLink updates the routing and sends the gateway its rule within about a minute, with no reconnection needed. A gateway without the agent carries its main network only.
+A MikroTik or Linux gateway that runs the ProxyLink agent can carry more networks. On the gateway's page, under **Connection and setup**, open **Networks**, enter the network under **VLAN subnets** and press **Add**. ProxyLink updates the routing and sends the gateway its rule within about a minute, with no reconnection needed. A gateway without the agent carries its main network only, and the page says so in place of the field.
 
 **Example - Hotel Anna setup:**
 
@@ -69,7 +107,7 @@ On a MikroTik or Linux gateway that runs the ProxyLink agent, add extra subnets 
 | PBX VLAN | `192.168.40.0/24` | PBX admin panel, VoIP phones |
 | Camera VLAN | `192.168.20.0/24` | NVR, IP cameras |
 
-One tunnel. All three VLANs accessible through the browser. Additional networks need a gateway that runs the ProxyLink agent (a MikroTik or a Linux gateway), or a [Docker gateway](/tunnels/docker-gateway) started with its agent line: see [Multi-VLAN Support](/tunnels/multi-vlan).
+One gateway. All three networks are opened from the browser. Additional networks need a gateway that runs the ProxyLink agent (a MikroTik or a Linux gateway), or a [Docker gateway](/tunnels/docker-gateway) started with its agent line: see [Multi-VLAN Support](/tunnels/multi-vlan).
 
 ## Overlapping subnets
 
@@ -109,4 +147,4 @@ Wake-on-LAN is **not currently supported when the tunnel terminates directly on 
 
 ## LAN scan
 
-From the tunnel detail page, click **Scan LAN** to discover devices on the network automatically. ProxyLink probes the subnet and fingerprints devices, then lets you create proxy links for all of them in one click.
+On the **Devices** map, select a network of a gateway that is online and press **Scan this network**. The results show in the square on the right: tick what to add and press **Add N services**. The gateway's own page has the same scan under **Scan LAN**. See [LAN Auto-Discovery](/monitoring/lan-discovery).
