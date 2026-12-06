@@ -7,9 +7,9 @@ ProxyLink supports accessing devices across multiple VLANs through a single tunn
 
 ## How to add VLANs
 
-1. Open the tunnel detail page
-2. Under **VLAN subnets**, enter the subnet (e.g. `192.168.40.0/24`) and click **Add**. This is offered on MikroTik and Linux gateways that run the ProxyLink agent, and on a [Docker gateway](/tunnels/docker-gateway#its-networks) started with its agent line (up to eight networks there)
-3. ProxyLink updates the tunnel and the routing at once; there is nothing else to save
+1. Open the gateway's page: **Details** among the gateway's actions on the **Devices** map
+2. Under **Connection and setup** open **Networks**. Under **VLAN subnets**, enter the network (e.g. `192.168.40.0/24`) and press **Add**. Adding a network is offered on MikroTik and Linux gateways that run the ProxyLink agent, and on a [Docker gateway](/tunnels/docker-gateway#its-networks) started with its agent line (up to eight networks there; a Docker gateway keeps its older page, see that link for where the field is)
+3. ProxyLink updates the routing at once; there is nothing else to save
 
 ## Example
 
@@ -21,12 +21,12 @@ A hotel with three VLANs on one MikroTik router:
 | PBX | 192.168.40.0/24 | Matrix PBX, VoIP phones |
 | Cameras | 192.168.20.0/24 | NVR, IP cameras |
 
-Create proxy links for the PBX admin panel (`192.168.40.1:80`), NVR web UI (`192.168.20.1:80`), and any Windows PCs - all through the same tunnel.
+Add a service for the PBX admin panel (`192.168.40.1:80`), one for the NVR web page (`192.168.20.1:80`), and one for each Windows PC, all through the same gateway.
 
 ## Router requirements
 
-The router must route traffic between the WireGuard interface and all VLANs. For MikroTik, add forward chain rules for each VLAN interface to the WireGuard interface.
+The router must route traffic between the ProxyLink interface and every VLAN. On a MikroTik, the two forward rules from ProxyLink's script name only the ProxyLink interface, so they cover every VLAN. A router with its own rules between VLANs must also let the ProxyLink interface through to each.
 
 <Note>
-On gateways running the ProxyLink **management agent** (offered, on by default, on every MikroTik and Linux gateway setup path), each VLAN you add in the dashboard is automatically assigned its own unique range and gets its per-VLAN NETMAP isolation rule pushed to the gateway - no manual NETMAP setup, and overlapping VLANs from different clients stay isolated. A gateway without the agent carries its main network only: the dashboard does not offer adding a VLAN there. If a site with another router (pfSense, OPNsense, OpenWrt, UniFi) has several VLANs, put a MikroTik or a small Linux box beside it as the gateway; see [Router gateway](/tunnels/router-gateway). Additional VLANs added before this rule keep working.
+On gateways running the ProxyLink **management agent** (offered, on by default, on every MikroTik and Linux gateway setup path), each VLAN you add in ProxyLink is automatically assigned its own unique range and gets its per-VLAN NETMAP isolation rule pushed to the gateway - no manual NETMAP setup, and overlapping VLANs from different clients stay isolated. A gateway without the agent carries its main network only: ProxyLink does not offer adding a VLAN there. If a site with another router (pfSense, OPNsense, OpenWrt, UniFi) has several VLANs, put a MikroTik or a small Linux box beside it as the gateway; see [Router gateway](/tunnels/router-gateway). Additional VLANs added before this rule keep working.
 </Note>

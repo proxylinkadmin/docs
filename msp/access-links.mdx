@@ -13,14 +13,18 @@ An access link opens **one service**: one screen, one terminal or one web page. 
 
 ## Create an access link
 
-1. Open the proxy link detail page for the device you want to share
-2. Under **Access Links** click **+ New Access Link**
-3. Optionally set:
-   - **Expiry** - 1 hour, 24 hours, 7 days or never; the link stops working when it runs out
+1. On the **Devices** map select the service you want to share and press **Share** among its actions in the square. For a web link, press **Share** on its row of **Web Links**. A gateway's own page has the same action on each service.
+2. The form **Create access link** opens under the actions. Optionally set:
+   - **Label** - a name for the link, so you can tell it from the others later
+   - **Expiry** - 1 hour, 24 hours, 7 days or never; it starts at 24 hours, and the link stops working when it runs out
    - **Link password** - asked on our own page before the link shows anything. Send it by a different channel than the URL.
    - **Allowed IPs** - addresses or ranges the link may be opened from. From anywhere else it answers as if it did not exist.
    - **Device password and username** (stored credentials) - pre-filled so the recipient connects automatically (RDP/SSH/HTTP). A **VNC** share needs nothing here: it authenticates with the device's own VNC password automatically, and the form does not ask for a VNC username.
-4. Copy the generated URL and send it to the recipient
+3. Press **Create**, copy the URL and send it to the recipient
+
+The access links a service has are listed under its actions, under **Shared access links**, each with its expiry, **Access rule**, and **Delete**.
+
+A web page also has **+ New Access Link** on its **Logs** page.
 
 You can also create one from a client's page (**+ New link** on a device) or the team's page (**+ Access link** on a device). When the device has more than one service the form asks which one the link should open. A device with one service needs no choice. A device with no service cannot be shared yet: add a service first.
 
@@ -73,8 +77,8 @@ An access link that has expired, or is about to, can be renewed instead of repla
 - **One service** - the recipient can open only the service the link was created for. They cannot open other services of that device, navigate to other devices or see anything else in your ProxyLink account. A link made for a whole device before December 2026 opens every service of that one device.
 - **Deleting the service deletes its access links** - they cannot be brought back; create a new link on the new service.
 - **Expiry** - choose 1 hour, 24 hours or 7 days for time-limited access (e.g. for a contractor working on-site for a week). After expiry the link stops working, and any session still open through it is disconnected within a minute.
-- **Revoke at any time** - delete the access link from the proxy link detail page. The URL stops working immediately and sessions already open through that link are disconnected. If one of them cannot be closed straight away you are told so on screen, and it is retried every minute until it is.
-- **Pausing the device link also ends the share** - a paused proxy link is not connectable by anyone, the share page stops offering it, and sessions already open on it are disconnected. The same happens when the proxy link passes its own expiration date.
+- **Revoke at any time** - press **Delete** beside the access link, under **Shared access links** on the service. The URL stops working immediately and sessions already open through that link are disconnected. If one of them cannot be closed straight away you are told so on screen, and it is retried every minute until it is.
+- **Pausing the service also ends the share** - a paused service cannot be opened by anyone, the share page stops offering it, and sessions already open on it are disconnected. The same happens when the service passes its own expiration date.
 - **Audit log** - every session initiated via an access link is logged in the audit log with the access link identifier, timestamp, and source IP.
 
 ## Use cases

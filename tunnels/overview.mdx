@@ -3,33 +3,66 @@ title: Tunnels Overview
 description: WireGuard tunnels are the foundation of ProxyLink - each tunnel is a VPN peer that gives ProxyLink access to a device or an entire network.
 ---
 
-Every device or network in ProxyLink is represented by a **tunnel** - a WireGuard peer that connects back to ProxyLink's server. Proxy links, browser terminals, and monitoring all depend on an active tunnel.
+Everything on a client's network is reached through a gateway or a computer of yours, which connects out to ProxyLink over WireGuard. A [web link](/proxy-links/http-https#the-web-links-page) to a server on the internet needs neither.
 
-## Tunnel types
+## What you can add
 
 <CardGroup cols={2}>
-  <Card title="Router / Gateway" icon="router">
-    One tunnel on a router covers the entire LAN and all VLANs. No software on individual devices. Best for MSPs managing client sites.
+  <Card title="A gateway (a whole network)" icon="router">
+    One gateway reaches every device on its network, and nothing is installed on them. It can be a [MikroTik, a Linux box or Raspberry Pi, or another router](/tunnels/router-gateway), or [Docker on a NAS](/tunnels/docker-gateway).
   </Card>
-  <Card title="Server / Device" icon="server">
-    A single server, VM, laptop, or Linux gateway running WireGuard directly. Best for accessing a specific machine.
-  </Card>
-  <Card title="Windows PC" icon="windows">
-    Deployed via one-liner PowerShell command. Installs WireGuard + UltraVNC for browser RDP/VNC access.
+  <Card title="One computer" icon="desktop">
+    A computer is reached by itself. A [Windows PC](/tunnels/windows-pc) is added with one command in PowerShell, which installs WireGuard, UltraVNC and the ProxyLink agent. A Mac uses the WireGuard app and one file. For a single Linux server see [Linux Server](/tunnels/linux-server).
   </Card>
 </CardGroup>
 
+## Add a device
+
+**+ Add device** is at the top of the **Devices** page.
+
+### On a wide screen
+
+It opens **Add a device** in the square on the right of the map, without leaving the page. The list has three parts:
+
+| Part | Entries |
+|------|---------|
+| **Most used** | **MikroTik (a whole network)**, **Windows PC** |
+| **One computer** | **Mac** |
+| **A whole network, another way** | **MikroTik, set up for me**, **Linux box or Raspberry Pi**, **Docker (a NAS)**, **Another router** |
+
+Each entry says how it is set up and about how long it takes.
+
+- **Which one?**, beside **A whole network, another way**, compares the ways to bring a whole network side by side: what you need there, what it puts there, whether it carries more networks, whether it gives health and configuration history, and how long it takes. Press **Choose** on a line to continue with it.
+- **Windows PC** and **Docker (a NAS)** open their own dialog with the command or the compose file. See [Windows PC](/tunnels/windows-pc) and [Docker gateway](/tunnels/docker-gateway).
+- **MikroTik, set up for me** opens its own page, where ProxyLink signs in to the router over SSH once and sets it up. See [MikroTik Auto-Config](/integrations/mikrotik-autoconfig).
+- The other entries ask in the square for a **Name**, for a gateway the **Network behind it** (the range the devices there use, for example `192.168.88.0/24`), and in a team the **Client**. **New client** beside the list opens a new client; the team's owner and managers see it. Press **Add and get the setup**. The setup page opens with the file or script to run on the router, the Linux machine or the Mac.
+
+Nothing changes on the machine until you run the setup there. Until then the device shows on the map as **waiting to connect**.
+
+Things to know:
+
+- Your email address must be confirmed first. Until then the panel says so and a device cannot be added.
+- In a team, a gateway is added by the owner or a manager. Other members who may add a device see the computers only, with a line that says so. See [Teams & Roles](/msp/teams).
+- A device in no client reaches no other device on the VPN. Devices of one client reach each other.
+- The last line of the panel, **Or add a service that needs no device**, opens the form for a [web link](/proxy-links/http-https#the-web-links-page).
+
+### On a phone
+
+There is no square beside the map, so **+ Add device** opens a menu instead: **Windows PC**, **Docker gateway**, **MikroTik - auto-configure**, **Router / LAN site** and **Public service**. **Router / LAN site** opens a page that asks **What are you connecting?** with **Windows PC - one command**, **Public Server / Device** (one computer) and **Router / Gateway** (a whole network). The [classic list](#the-classic-list) has the same menu on any screen.
+
 ## VPN IP assignment
 
-Each tunnel gets a unique IP in the `10.100.0.0/16` range (up to 65,534 peers). The IP is fixed for the lifetime of the tunnel and shown on the tunnel detail page.
+Each gateway and each computer gets an address of its own on the VPN, in the `10.100.0.0/16` range. It stays the same for as long as the device is in ProxyLink. The map's square shows it when you select the device; on a gateway's page it is under **Connection and setup** → **Addresses**.
 
-## Tunnel status
+## Online or offline
 
-| Status | Meaning |
+| The map says | Meaning |
 |--------|---------|
-| **Online** | WireGuard handshake within the last 3 minutes |
-| **Offline** | No handshake - device unreachable or WireGuard stopped |
-| **Pending activation** | Tunnel created but WireGuard not yet connected |
+| **Online** | The device made contact within the last 3 minutes |
+| **Offline** | No contact. The square adds when it last made contact; a gateway's own page says **Offline since** and for how long |
+| **Waiting to connect** | Added, but its setup has not been run on the device yet, so it has never made contact |
+
+[Since yesterday](/monitoring/since-yesterday) lists a device that was added and has **never connected**. The older setup page still labels this state **Pending activation**.
 
 ## The Devices page
 
@@ -90,4 +123,4 @@ Devices on the VPN cannot reach each other unless they belong together: a team d
 
 ## Adding VLANs
 
-After creating a router tunnel on a MikroTik or Linux gateway that runs the ProxyLink agent, add extra subnets from the gateway's page under **VLAN subnets**. ProxyLink routes traffic to those subnets through the same tunnel. A gateway without the agent carries its main network only.
+A MikroTik or Linux gateway that runs the ProxyLink agent can carry more networks. Open the gateway's page (**Details** among its actions on the map). Under **Connection and setup** open **Networks**, enter the network under **VLAN subnets** and press **Add**. A gateway without the agent carries its main network only. See [Multi-VLAN Support](/tunnels/multi-vlan).

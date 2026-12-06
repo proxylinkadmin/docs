@@ -28,8 +28,8 @@
   "tabs": [],
   "anchors": [
     {
-      "name": "Dashboard",
-      "icon": "gauge",
+      "name": "Open ProxyLink",
+      "icon": "arrow-up-right-from-square",
       "url": "https://app.proxylink.dev"
     }
   ],

@@ -9,32 +9,37 @@ Connect any Linux server or VM directly to ProxyLink. Supported on Ubuntu 20.04+
 ## Setup
 
 <Steps>
-  <Step title="Create a Server / Device tunnel">
-    Go to **Devices** → **+ Add device** → **Router / LAN site** → select **Public Server / Device**. Enter a label for the server.
+  <Step title="Add the server">
+    A single Linux server is added from the form **Public Server / Device**. Where that form is depends on the screen:
+
+    - **On a phone**: **Devices** → **+ Add device** → **Router / LAN site** → **Public Server / Device**.
+    - **On a wide screen**: the **Add a device** panel of the map has no entry for a Linux server. Press **Classic list** beside the page title, and there **+ Add device** → **Router / LAN site** → **Public Server / Device**. **Map view** brings the map back afterwards.
+
+    Enter a **Device name** and press **Continue →**. The setup page opens.
   </Step>
   <Step title="Download and run the install script">
-    Click **Activate & Download** → select **Linux**. Run the script as root on the target machine:
+    On the setup page choose **Linux** and press **Activate & Download Install Script**. Run the downloaded script as root on the server:
     ```bash
     sudo bash proxylink-setup.sh
     ```
     The script detects your distro, installs WireGuard via the appropriate package manager, writes the config to `/etc/wireguard/proxylink.conf`, and enables the service.
   </Step>
-  <Step title="Verify the connection">
-    The tunnel shows **Online** in ProxyLink within a few seconds.
+  <Step title="Check that it is connected">
+    On the **Devices** page the server shows **waiting to connect** until the script has run, and is online within a few seconds after it.
 
     On the server, verify with:
     ```bash
     sudo wg show
     ```
   </Step>
-  <Step title="Create proxy links">
-    Go to your device on the **Devices** page → **+ Add service** to expose services running on the server - SSH (port 22), web apps, database admin panels, anything reachable on the machine.
+  <Step title="Add a service for each thing you open">
+    Select the server on the **Devices** map and press **+ Add service** for each thing on it you want to open: a terminal (port 22), a web app, a database admin page, anything that answers on the machine.
   </Step>
 </Steps>
 
 ## Manual WireGuard config
 
-If you prefer to configure WireGuard manually, download the `.conf` file from the tunnel detail page and place it at `/etc/wireguard/proxylink.conf`:
+If you prefer to configure WireGuard manually, download the `.conf` file from the setup page and place it at `/etc/wireguard/proxylink.conf`:
 
 ```ini
 [Interface]
@@ -58,8 +63,8 @@ sudo systemctl enable wg-quick@proxylink
 
 ## macOS
 
-Download the WireGuard app from the Mac App Store, import the `.conf` file downloaded from ProxyLink, and toggle the tunnel on. The config format is identical to Linux.
+On a wide screen: **+ Add device** → **Mac**, under **One computer**. Enter a **Name** and press **Add and get the setup**. On the setup page, with **macOS** chosen, press **Activate & Download Config**. Download the WireGuard app from the Mac App Store, import the `.conf` file and switch it on. The config format is the same as on Linux. On a phone, use **Public Server / Device** as above and choose **macOS** on the setup page.
 
-## Difference from Router / Gateway
+## Difference from a gateway
 
-A Server / Device tunnel only covers the machine running WireGuard itself. If you need access to other devices on the same LAN - cameras, switches, NVRs - use a **Router / Gateway** tunnel instead and set the LAN subnet.
+A server added this way is one computer: ProxyLink reaches that machine and nothing else. To reach other devices on the same network (cameras, switches, NVRs), add a [gateway](/tunnels/router-gateway) there instead and give it the network.

@@ -93,13 +93,7 @@ Once a domain is **Ready**, its page shows:
 
 ProxyLink issues and renews the HTTPS certificate for every custom-domain link **automatically**, there is nothing to install or manage, and no paid Cloudflare plan is needed on your side.
 
-Issuance is quick but not instant. Right after you create a link, its card shows a certificate status:
-
-| Badge | Meaning |
-|-------|---------|
-| 🟡 **Provisioning…** | The certificate is being issued (usually under a minute once your DNS is live). |
-| 🔒 **Secured** | The certificate is active, the link is fully live over HTTPS. |
-| ⚠️ **Cert error** | Issuance failed, re-check the CNAME/TXT records on your domain. |
+Issuance is quick but not instant: usually within a minute once your DNS records are in place. The app shows no certificate status of its own. If a new address answers with a certificate error after that, press **Check now** on the domain's page and look at the two records.
 
 ## Plan limits
 

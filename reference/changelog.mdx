@@ -5,6 +5,12 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Add a device and the scan, in the map's square** (6 December 2026)
+- These two came with the new Devices map on 5 December and had no entry here. The docs now describe them.
+- On a wide screen **+ Add device** opens **Add a device** in the square of the map: one list with **MikroTik (a whole network)** and **Windows PC** first, **Which one?** to compare the ways to bring a whole network, then **Name**, **Network behind it**, **Client** and **Add and get the setup**. A phone keeps the menu. See [Add a device](/tunnels/overview#add-a-device).
+- **Scan this network** on a network's square lists what answered in the same square. Tick what to add and press **Add N services**. See [LAN Auto-Discovery](/monitoring/lan-discovery).
+- A gateway's networks are added on its own page, under **Connection and setup** → **Networks**. See [The gateway's page](/tunnels/router-gateway#the-gateways-page).
+
 **Web Links has its own page, and the Dashboard is gone** (6 December 2026)
 - **Web Links** is a new row in the menu, under **Devices**. It lists the web pages you publish that have no device or gateway, grouped by the domain their address is on, each with its address, who can open it, and **Open**, **Edit**, **Share** and **More**.
 - **Devices** keeps one line for them, in place of the section **Links with no device**.
@@ -56,7 +62,7 @@ description: Recent updates to ProxyLink.
 - New pages: [Docker gateway](/tunnels/docker-gateway) and [the log and what to do](/tunnels/docker-gateway-troubleshooting).
 
 **The menu is a bar on the left** (5 December 2026)
-- The pages of ProxyLink now open from a bar along the left side, and on a phone from a drawer. The first rows are **Since yesterday**, **Devices**, **New web link** and **Dashboard**; the rest are grouped under **Access**, **Records**, **Network** and **Team**. What was under **More** is in those groups.
+- The pages of ProxyLink now open from a bar along the left side, and on a phone from a drawer. The first rows are **Since yesterday**, **Devices**, **New web link** and **Dashboard**; the rest are grouped under **Access**, **Records**, **Network** and **Team**. What was under **More** is in those groups. (A day later **New web link** became **Add a service**, **Web Links** got its own row and the **Dashboard** row went: see the entries above.)
 - The team you work in is chosen at the top of the bar. **Manage** beside a team opens its page.
 - **Collapse** closes the bar to icons, and it then opens while the pointer is on it. **Keep open** makes it stay.
 - **Docs**, the theme button and the menu under your name are in the row along the top. See [The Menu](/reference/navigation).
@@ -69,7 +75,7 @@ description: Recent updates to ProxyLink.
 **Add a service without leaving the map** (5 December 2026)
 - On a wide screen **+ Add service** opens a short panel in the map's square: what it is, where it is, who may open it, and a name if you want one. **Generate** makes a link password; copy it then, because it is kept only as a hash. **More options** opens the full form, and a phone opens the full form as before. See [Add a service](/tunnels/overview#add-a-service).
 
-**A shorter New link form** (5 December 2026)
+**A shorter New link form** (5 December 2026; the form is now **Add a service**, see above)
 - The form shows the link type, the label, the device, the address and who can open it. The VPN name, the path, your own domain, the expiration, debug capture and recording are folded behind **More options**. See [the fields of the form](/proxy-links/http-https#the-fields-of-the-form).
 
 **Since yesterday is in the menu** (5 December 2026)
@@ -81,8 +87,8 @@ description: Recent updates to ProxyLink.
 **Questions and notices in ProxyLink's own boxes** (5 December 2026)
 - A question to confirm, and a notice that something did not work, now show in a box of ProxyLink's own inside the page, not in a browser pop-up.
 
-**Who gets a team VPN peer** (5 December 2026)
-- A team's VPN peer is issued for the owner, a manager or an engineer. See [Engineer VPN](/msp/engineer-vpn).
+**Who gets a team VPN config** (5 December 2026)
+- A team's VPN config is issued for the owner, a manager or an engineer. See [Engineer VPN](/msp/engineer-vpn).
 
 **Since yesterday**
 - The Devices map has a band that says whether anything needs you, and it opens a new page, [Since yesterday](/monitoring/since-yesterday): what is not as it should be now, what went offline in the last 24 hours (also what came back by itself), and who connected. A device that is offline on purpose can be marked **Expected** and is then left out of the counts until it connects again.
@@ -147,7 +153,7 @@ description: Recent updates to ProxyLink.
 - A VLAN can now be added only on a MikroTik or Linux gateway that runs the ProxyLink agent, where each network gets its own isolated range. A gateway without the agent carries its main network only. Networks added earlier keep working. See [Multiple VLANs](/tunnels/multi-vlan).
 
 **Light theme**
-- You can now choose a light theme from the menu under your name (**Light theme**). It applies to the pages you work in, and the choice follows your account on every device. Dark stays the default. The remote screen, the terminal, and the pages your clients open through an access link stay dark.
+- You can now choose a light theme from the menu under your name (**Light theme**). It applies to the pages you work in, and the choice follows your account on every device. Dark stays the default. The remote screen, the terminal, and the pages your clients open through an access link stay dark. (Since December the button is the sun or moon in the row along the top, and the terminal and remote desktop windows follow the theme: only what the other machine draws stays dark.)
 
 **Access links can be locked**
 - An [access link](/msp/access-links#locking-a-link) can now have its own password and a list of allowed IP addresses. Both are optional, and existing links are unchanged.

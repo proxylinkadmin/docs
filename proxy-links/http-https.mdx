@@ -3,7 +3,7 @@ title: HTTP / HTTPS Proxy Links
 description: Expose any web interface through ProxyLink as a public URL.
 ---
 
-HTTP and HTTPS proxy links create a publicly accessible URL that forwards traffic to any web server on your tunnelled network.
+A web page gets an address of its own that leads to a web server: one behind a gateway or on a computer of yours, or one on the internet, which needs no device (a **web link**).
 
 ## Create an HTTP proxy link
 
@@ -73,7 +73,9 @@ ProxyLink preserves upstream cookies unchanged, including multi-cookie headers. 
 
 ## WebSockets
 
-Web interfaces that update live (dashboards, management consoles, camera viewers) work through HTTP and HTTPS links with nothing to configure. A WebSocket connection is checked against the same access policy as every other request, and it is re-checked while it is open, so it is closed within about a minute if access is withdrawn (the link is paused, or your access to the device ends).
+Web interfaces that update live (status pages, management consoles, camera viewers) work through HTTP and HTTPS links with nothing to configure. A WebSocket connection is checked against the same access policy as every other request, and it is re-checked while it is open, so it is closed within about a minute if access is withdrawn (the link is paused, or your access to the device ends).
+
+A device whose page opens its socket with a plain `ws://` address (a Shelly, for example) works too: the browser is told to ask for `wss://` instead, and nothing in the device's page is changed. This was measured in Chrome; Safari and Firefox were not measured.
 
 ## Apps behind a reverse proxy
 
@@ -110,12 +112,12 @@ A web page with no device or gateway, such as a test site on a public server of 
 
 A web server on the internet often holds several sites at one address and picks the site by its name: shared hosting, Plesk, cPanel. A web agency's test copies of clients' sites are the usual case. A link normally sends the server's address, so the server answers with its default site, or with none.
 
-For this, the form has the field **The site's own name (optional)**, directly under **Server**. It is there on every web page with no device or gateway chosen. The name is sent while the service is opened by signing in to ProxyLink or by its password:
+For this, the form has the field **The site's own name (optional)**, directly under **Server**. It is there on every web page with no device or gateway chosen. The name is sent while the service is opened by signing in to ProxyLink or by its password, or by anyone when its address is on a domain of your own (see Limits below):
 
 1. Open **Add a service** and choose **Web page (https)** or **Web page (http)**. Use https on port 443 if the site redirects to https.
 2. Under **Server**, enter the server's public address and the port.
 3. In **The site's own name (optional)**, enter the site's domain, for example `client-site.example`. Enter it exactly as the site writes it, with or without `www`.
-4. Under **Who can open it**, keep **Signed-in team (recommended)** (with no team chosen: **Only you, signed in (recommended)**) or choose **Password**. While a name is filled in, **Anyone on the internet** cannot be chosen, and the form says why under the list.
+4. Under **Who can open it**, keep **Signed-in team (recommended)** (with no team chosen: **Only you, signed in (recommended)**) or choose **Password**. With a name filled in, **Anyone on the internet** can be chosen only when **Address people get** is on a domain of yours that has its TXT record in place. Otherwise it is greyed out and the form says why under the list.
 5. Add one service per site. Each one points at the same address; only the name differs.
 
 The link then shows that site from that server, whatever the domain's DNS points at.
@@ -167,7 +169,7 @@ A modern web application (built with Django, Rails, FastAPI, Node and the like) 
 
 ## Request logging
 
-Each request through an HTTP/HTTPS proxy link is logged with its timestamp, source IP, method, path, query string, response code and response time, plus a fixed set of ordinary browser headers (for example `User-Agent`, `Accept`, `Content-Type`, `Referer`). Open the log from the proxy link's detail page.
+Each request through an HTTP/HTTPS proxy link is logged with its timestamp, source IP, method, path, query string, response code and response time, plus a fixed set of ordinary browser headers (for example `User-Agent`, `Accept`, `Content-Type`, `Referer`). Open it with **Logs** among the service's actions (on **Web Links**, under **More**).
 
 What the log does **not** keep:
 
@@ -195,4 +197,4 @@ When you are debugging a webhook or an API call you sometimes need the whole req
 
 ### Who can read and clear a log
 
-The request log of a personal link is visible to its owner. On a team link it is visible to the team's owner and managers. The same people can delete it at any time with **Clear log** on the link's page. Clearing cannot be undone and is recorded in the audit log.
+The request log of a personal link is visible to its owner. On a team link it is visible to the team's owner and managers. The same people can delete it at any time with **Clear log** on that **Logs** page. Clearing cannot be undone and is recorded in the audit log.
