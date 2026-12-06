@@ -13,11 +13,11 @@ description: "Answers to common ProxyLink questions: static IPs, software on dev
   </Accordion>
 
   <Accordion title="How is this different from TeamViewer or AnyDesk?">
-    TeamViewer and AnyDesk require software on every device. ProxyLink requires nothing on network devices - cameras, NVRs, PBX systems are unreachable by those tools without an agent. ProxyLink also routes VPN traffic directly through WireGuard to our own EU server - there is no third-party remote-access relay network (the web dashboard and HTTP proxy links are fronted by Cloudflare's edge for TLS and WAF; see "Where is ProxyLink hosted?" below). Both TeamViewer and AnyDesk were breached in 2024.
+    TeamViewer and AnyDesk require software on every device. ProxyLink requires nothing on network devices - cameras, NVRs, PBX systems are unreachable by those tools without an agent. ProxyLink also routes VPN traffic directly through WireGuard to our own EU server - there is no third-party remote-access relay network (the app and HTTP proxy links are fronted by Cloudflare's edge for TLS and WAF; see "Where is ProxyLink hosted?" below). Both TeamViewer and AnyDesk were breached in 2024.
   </Accordion>
 
   <Accordion title="Where is ProxyLink hosted?">
-    Hetzner Germany (Falkenstein). EU infrastructure, EU data protection law applies. Sessions are relayed, and recordings stored, on our own server in Germany - there is no third-party remote-access relay network. Encrypted backups are kept in an EU region of Cloudflare R2, and the other companies that process data for us (some of them in the US) are listed in the [Privacy Policy](https://proxylink.dev/privacy), section 5. Web traffic (dashboard, browser sessions, HTTP proxy links) is fronted by Cloudflare's edge for TLS and WAF; WireGuard tunnels and TCP links connect directly to the EU server.
+    Hetzner Germany (Falkenstein). EU infrastructure, EU data protection law applies. Sessions are relayed, and recordings stored, on our own server in Germany - there is no third-party remote-access relay network. Encrypted backups are kept in an EU region of Cloudflare R2, and the other companies that process data for us (some of them in the US) are listed in the [Privacy Policy](https://proxylink.dev/privacy), section 5. Web traffic (the app, browser sessions, HTTP proxy links) is fronted by Cloudflare's edge for TLS and WAF; WireGuard tunnels and TCP links connect directly to the EU server.
   </Accordion>
 
   <Accordion title="Does ProxyLink store what I type into my devices?">
