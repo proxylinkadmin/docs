@@ -7,11 +7,13 @@ ProxyLink has an MCP connector. You connect it once, and your AI assistant can a
 
 The assistant **only reads**. It cannot open a session, connect to a device, or change, add or delete anything.
 
+It works with Claude (claude.ai, the desktop and mobile apps, and Claude Code). Other AI apps are not accepted yet.
+
 ## What you need
 
 - A ProxyLink account. Signing in on the approval page asks for your two-factor code, the same as any sign-in
-- Claude (claude.ai, the desktop app or the mobile app)
-- For a team's devices: the team's owner or a manager must allow it first (see below)
+- Claude (claude.ai, the desktop app, the mobile app or Claude Code)
+- For a team's devices: the team's owner or a manager must allow it for the team and for you (see below)
 
 ## Connect Claude
 
@@ -28,13 +30,18 @@ Only press Allow if you started this yourself, a moment ago, in your own AI app.
 
 ## Allow it for a team
 
-What a team holds (client names, internal addresses, who connects where) belongs to the company, so each team decides for itself. It is off until somebody switches it on.
+What a team holds (client names, internal addresses, who connects where) belongs to the company, so each team decides for itself, and for each person. It is off until somebody switches it on.
 
 1. Go to **Teams** and open the team
 2. Find the **AI assistants** card
 3. Tick **Members may let their AI assistant read this team** and click **Save**
+4. Under **Who may use it**, tick the people whose own AI assistant may read the team. Each tick is saved at once
 
-Only the team's owner and managers see this card. Switching it off again stops every connected assistant reading the team at its next question.
+The team's owner is always allowed. Everybody else needs their own tick: a new member starts unticked. When the team is switched on and nobody is ticked yet, its managers are ticked with it; otherwise nobody is ticked or unticked unless somebody does it.
+
+Only the team's owner and managers see this card, and they can tick or untick anybody but the owner, themselves included. Switching the team off stops every connected assistant reading it at its next question; unticking a person stops theirs at its next question. Each change is written in the team's audit log.
+
+If your assistant says the team allows AI assistants but not for you, ask the team's owner or a manager to tick you.
 
 Your own devices outside any team need no switch: they are yours.
 
@@ -87,4 +94,4 @@ What the AI app does with what it reads is governed by that app's own terms, not
 
 Go to **Profile** and find **Connected AI apps**. Each connected app has a **Disconnect** button, and it stops at once.
 
-Changing your password disconnects every app. You get an email each time an app is connected, and each connection is written in the audit log of your teams.
+Changing your password, or turning off two-factor, disconnects every app. You get an email each time an app is connected, and each connection is written in the audit log of your teams.
