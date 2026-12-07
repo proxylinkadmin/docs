@@ -8,7 +8,7 @@ ProxyLink supports accessing devices across multiple VLANs through a single tunn
 ## How to add VLANs
 
 1. Open the gateway's page: **Details** among the gateway's actions on the **Devices** map
-2. Under **Connection and setup** open **Networks**. Under **VLAN subnets**, enter the network (e.g. `192.168.40.0/24`) and press **Add**. Adding a network is offered on MikroTik and Linux gateways that run the ProxyLink agent, and on a [Docker gateway](/tunnels/docker-gateway#its-networks) started with its agent line (up to eight networks there; a Docker gateway keeps its older page, see that link for where the field is)
+2. Press **+ Add a network** beside **Behind this gateway**. Enter the network (e.g. `192.168.40.0/24`), optionally a name (e.g. `Cameras`) and its VLAN id, and press **Add network**. Name and VLAN id are labels shown on the map and in scans; they change nothing in the routing, and you can change them later under **Networks** (**Name it**). Adding a network is offered on MikroTik and Linux gateways that run the ProxyLink agent, and on a [Docker gateway](/tunnels/docker-gateway#its-networks) started with its agent line (up to eight networks there; a Docker gateway keeps its older page, see that link for where the field is)
 3. ProxyLink updates the routing at once; there is nothing else to save
 
 ## Example
