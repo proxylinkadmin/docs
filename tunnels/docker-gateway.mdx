@@ -144,7 +144,7 @@ The image is named by its digest, not by a tag, so the file always starts the sa
 **More networks are added on the gateway's page.** This needs the agent line in the Compose file.
 
 1. Open the gateway's page.
-2. Under **VLAN subnets**, enter the network, for example `192.168.40.0/24`, and click **Add**.
+2. Under **More networks**, enter the network, for example `192.168.40.0/24` (a name and its VLAN id are optional), and click **Add network**.
 3. The network appears in the list with **Waiting for the gateway, up to a minute**. The page checks again by itself. When the container has made its rules, the line changes to **On the gateway**.
 
 The container picks a new network up within about a minute. There is no restart, and nothing to do on the host. The other networks keep working meanwhile.
@@ -169,7 +169,7 @@ The Docker host must be able to reach the new network itself, for example throug
 
 ### When ProxyLink refuses a network
 
-These are shown when you click **Add**. Nothing is changed.
+These are shown when you click **Add network**. Nothing is changed.
 
 | The page says | What to do |
 |---|---|
@@ -223,7 +223,7 @@ Then run `docker compose down` (without `-v`, so the volume stays) and `docker c
 
 ### Removing a network
 
-Under **VLAN subnets**, click **Remove** beside the network. ProxyLink stops sending to it, and the container removes its rules the next time it asks. There is no restart.
+Under **More networks**, click **Remove** beside the network. ProxyLink stops sending to it, and the container removes its rules the next time it asks. There is no restart.
 
 Removing is refused while a service points into the network. The page says, for example: "2 services on this gateway point into 192.168.40.0/24 ("NVR", "PBX"). Delete them first, then remove the network." Delete those services, then remove the network.
 
@@ -279,7 +279,7 @@ docker compose down -v
 
 ## Coming from v0.1.0
 
-Release v0.1.0 carried one network and had no agent. A gateway installed with it keeps working as it is. To add more networks, change two lines of its Compose file. The gateway's page shows both under **VLAN subnets**.
+Release v0.1.0 carried one network and had no agent. A gateway installed with it keeps working as it is. To add more networks, change two lines of its Compose file. The gateway's page shows both under **More networks**.
 
 1. **The image line.** Replace your `image:` line with the image line shown on the gateway's page.
 2. **The agent line.** Add this line under `environment:`, at the same depth as `PROXYLINK_LAN`:
