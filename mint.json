@@ -108,7 +108,8 @@
       "pages": [
         "integrations/rmm-deploy",
         "integrations/mikrotik-autoconfig",
-        "integrations/webhooks"
+        "integrations/webhooks",
+        "integrations/ai-assistant"
       ]
     },
     {
