@@ -73,7 +73,7 @@ For the first **14 scanned nights** of each network the page shows "Learning you
 | Device gone | An address that answered three nights in a row has not answered for the next three | Info |
 | Port opened | A port answers that was closed on the last two nights the address answered | Info, or **High** when it is RDP (3389) or VNC (5900) on a device proven to be the same one |
 | Port closed | A port has been closed for two nights | Info |
-| Different device | The SSH host key or TLS certificate at an address changed | Medium |
+| Key or certificate changed | The SSH host key or TLS certificate at an address changed. A changed SSH key means a different device, a reinstall or a reset. A changed certificate is often the same device after a restart, sometimes a different one | Medium |
 
 The page shows the last 30 days, up to the most recent 1,000 changes, with filters for site, gateway, kind and severity.
 
