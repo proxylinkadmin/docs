@@ -5,6 +5,21 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Network map: one decision per VLAN, three login sets, and a place that was not read** (11 December 2026)
+- **Guest or equipment is decided once per VLAN number for a whole gateway.** The list is in **Setup**, under the login sets. One choice counts for every switch of the gateway that has the VLAN, and for a switch or a VLAN that a later read brings. A switch that names the VLAN as a guest network is left out, and you are asked about it by name. **Mark as equipment every VLAN whose name says so** shows the list first. One switch can still be set differently on its card. Nothing is marked for you.
+- If a VLAN marked as equipment is later named as a guest network on a switch, the list and that switch's card say so in red. A read refreshes the names and never changes a mark.
+- A client has up to three login sets: A, B and C. A set can be for one maker (Ruckus ICX, Cisco IOS or MikroTik RouterOS). It is then sent only to a device that answers as that maker before any login. The form says where each set worked.
+- Above the read button, **Setup** says what the next read will do with every ticked address, and what will not be tried and why.
+- The refused sign-ins that a read can cause are bounded: at most two on one device in one read (one on a MikroTik), at most four of one user name in one read of a gateway, a device that refused four since it last signed in (a MikroTik: three) is not tried again until a login set is saved, and after a refusal no later read connects to that device for three minutes.
+- A MikroTik that Discover network just looked at waits its turn inside the read. It is no longer skipped.
+- A device that refuses SSH connections from the gateway is **SSH refused**. It was "Not reachable". An address that only announced itself has no tick box until a search saw it answer on SSH.
+- Two devices that announce each other are drawn as one cable only where the port is point to point. Where a port hears several neighbours, the map draws a dashed box, **NOT READ**, between them. It says how many devices reach each other through it, and names devices heard there as a possibility only.
+- A connection found from MAC tables can say "2 other hardware addresses were seen on both sides of this connection in this read: too few to say that something we did not read sits between".
+- On the map, boxes that were not read stand in the band under the tree and are not dragged. A box dropped on another goes to the nearest free place. The list of devices heard on the network is grouped by where each was heard.
+- On a device's front panel every port that is up has a light, and only an error has a thick outline. A line above it sums the ports up, for example "12 up: 5 in VLAN 1, 7 trunks · 40 down". The card says when no network of the device is marked as equipment.
+- The **Errors** tab counts information beside the errors ("Errors 0 · info 5"), and shows it at once when there is no error.
+- See [Network Map](/monitoring/network-map).
+
 **The Network map** (10 December 2026)
 - **Network map**, under **Network** in the menu, draws how a client's switches and router are connected, from what the devices themselves say. It is in Beta. Until 9 December the page was called Switch map.
 - **Discover network** looks in every network of a gateway for network equipment and signs in to nothing. **Read network** signs in to the devices an owner or manager ticked, and reads them.

@@ -34,12 +34,16 @@ Before any login is sent, ProxyLink looks at how the device answers on SSH. If t
 
 ProxyLink runs show and print commands only. It never changes a device and never reads its configuration.
 
+<Note>
+A device that has only a web page and no SSH, such as a MikroTik switch on SwOS, could only be read over SNMP. Reading over SNMP is not open to every account yet. Where it is not, the page says so: "Reading over SNMP is not switched on for this account yet." The line is under the login sets in **Setup**, and on a device that could only be read that way.
+</Note>
+
 ## Who can do what
 
 | Action | Who |
 |--------|-----|
-| See the map, with the hardware addresses listed on its ports. Press **Read network**, run **Discover network**, set a device's **Location**, move the boxes | Owner and managers. An engineer, for the clients assigned to them or with **Full access** |
-| Tick an address, **Untick** it, save a login set, mark a VLAN, accept a changed SSH key, **Remove** a device from the map | Owner and managers |
+| See the map, with the hardware addresses listed on its ports, and how each VLAN is marked. Press **Read network**, run **Discover network**, set a device's **Location**, move the boxes | Owner and managers. An engineer, for the clients assigned to them or with **Full access** |
+| Tick an address, **Untick** it, save a login set, mark a VLAN (for a gateway or for one switch), accept a changed SSH key, **Remove** a device from the map | Owner and managers |
 | Anything on this page | Not an employee |
 
 Ticking an address is a decision about where a stored login is sent. That is why it stays with the owner and managers. An engineer reads the ticked devices again and does not choose new ones.
@@ -51,7 +55,9 @@ Ticking an address is a decision about where a stored login is sent. That is why
 3. Press **Discover network**. See [Discover network](#discover-network) below.
 4. Under **How we sign in**, fill in a login set. See [Login sets](#login-sets).
 5. Tick the devices to read, in the **Discovered** tab. Before the first read each discovered device also has a tick box on its box on the map.
-6. Press **Read N devices now**. A login set with a password asks you to type that password again for the addresses you just ticked.
+6. Read the list above the read button. It says what the read will do with every ticked address. See [Before you press Read](#before-you-press-read).
+7. Press **Read N devices now**. A login set with a password asks you to type that password again for the addresses you just ticked.
+8. After the first read, mark the VLANs that hold the client's own equipment, in the **Setup** tab. Until you do, every port shows counts only. See [VLANs: equipment or guest](#vlans-equipment-or-guest).
 
 The first read turns the Network map on for that client. The map lights up as each device is read.
 
@@ -66,7 +72,20 @@ The first read turns the Network map on for that client. The map lights up as ea
 
 What it found and nobody ticked is in the **Discovered** tab, as **Discovered devices**. Each address has what it probably is (a switch we can read, a router we can read, a switch that is not readable yet, a router, an access point, a server, a phone, unknown) and one reason. This is a reading of how the device answered the scan, never a fact. Nothing is sent to an address until an owner or manager ticks it.
 
+Switches and routers are listed first. Addresses that answered SSH and do not look like network equipment (computers, phones, access points) are folded behind one line, for example "12 more addresses answered SSH and do not look like network equipment". They keep their tick boxes, because a switch can answer like a computer.
+
 A device you know of that the search did not list can be added under **+ Add addresses by hand**: one address per line, as the address is on the client's own network, up to 50 at a time.
+
+### Which rows have a tick box
+
+A row has a box to tick only where a tick can send a login over SSH. A row with no box says why:
+
+| The row says | What it means | What to do |
+|--------------|---------------|------------|
+| "Announced itself on (a date); no search saw it answer on SSH, telnet or web." | The address is listed only because a device announced it to a device that was read. Anything on that network can announce itself, with any address, so no login is sent there | Switch SSH on at that address and allow it from the gateway. Then press **Discover network** again |
+| "A search saw it answer, not on SSH." | The device announced itself, and a search then found it with SSH closed | The same: switch SSH on, allow it from the gateway, **Discover network** again |
+| "It answers SSH as no maker we read: no login would be sent, so there is no box to tick." | What answers on SSH there is not a Ruckus ICX, a Cisco IOS or a MikroTik RouterOS device | Nothing. It cannot be read yet |
+| A MikroTik switch on SwOS | It has only a web page | Nothing. See the note under [Which devices are read](#which-devices-are-read) |
 
 Limits:
 
@@ -78,7 +97,7 @@ Limits:
 
 ## Login sets
 
-A login set is the user ProxyLink signs in with. A client has up to two: **set A**, and **set B**, which is tried only when a device refuses A. A client with two makers usually needs both.
+A login set is the user ProxyLink signs in with. A client has up to three: **set A**, **set B** and **set C**. Sets B and C are for the devices that refuse the others. A client with two makers usually needs two.
 
 | Kind | What you do | What is stored |
 |------|-------------|----------------|
@@ -87,14 +106,47 @@ A login set is the user ProxyLink signs in with. A client has up to two: **set A
 
 **Use enable** is for Ruckus ICX. In enable mode a switch sends whole outputs at once. Without it every page of output is a round trip, and a read that takes seconds takes minutes. It can use the same password or its own enable password. Only show commands are run there. It is not used on Cisco.
 
-Rules that protect the login:
+### For which maker
+
+Under **For which maker** a login set is for **Any maker**, or for one: **Ruckus ICX only**, **Cisco IOS only** or **MikroTik RouterOS only**.
+
+- A set for **Any maker** is offered to every ticked device it may go to.
+- A set for one maker is sent only to a device that answers as that maker before any login. Your devices see fewer refused logins, and the right set comes first.
+- A device chooses what it answers. One that only looks like a MikroTik is offered the MikroTik set too.
+
+You do not have to choose a maker. ProxyLink remembers which set worked on which maker at this client. A device that no set has worked on yet is offered first the set that last worked on a device of its maker. The form says where each set worked, for example "Worked on 3 devices: 2 Cisco IOS, 1 MikroTik RouterOS".
+
+If you change the maker of a password set and do not type its password in the same step, the set stays only with the devices of the maker it was for. Type the password to offer it to the others. Changing a maker never sends a password anywhere new by itself.
+
+When two sets sign in with the same user name, the form says so: "Refused sign-ins are counted per user name, four in one read, so each set uses up the other's." Say which maker each set is for, and neither is sent to the other's devices.
+
+### How many refused sign-ins a read can cause
+
+A wrong login can lock a user on a device, or on the central sign-in behind it. So the refused sign-ins that a read can cause are bounded:
+
+| What | Bound |
+|------|-------|
+| Refused sign-ins on one device in one read | At most two. On a MikroTik: one |
+| Refused sign-ins of one user name in one read of a gateway | At most four. Capital and small letters count as the same name |
+| A device that refused four sign-ins since it last signed in (a MikroTik: three) | Not tried again until an owner or manager saves a login set |
+| After a device refuses a sign-in | No later read connects to it for three minutes |
+
+What that means on the page:
+
+- At most two login sets go to one device in one read. A MikroTik takes one login per read, and so does a device that takes one password per read. If it refuses, the next set is sent in the next read.
+- A device that closes the connection when the login is sent has refused it. Its line then says "It closed the connection when the login was sent".
+- When a user name has used its four, it is sent to no device for the rest of that read. The switches that sign in with it are read without their MAC tables in that read, and their line says so. Read again and they get them.
+- If you press Read sooner than three minutes after a refusal, the read does the other devices first and waits for that device at its end. You do not have to come back.
+
+Set the lockout rules on your devices and on central sign-in (RADIUS, Active Directory) with these numbers in mind. Other parts of ProxyLink that connect to the same device (the terminal, config backups, scans) open their own connections and are not counted in them.
+
+### Rules that protect the login
 
 - A login is sent only to an address an owner or manager ticked.
 - The first read of a device remembers its SSH key. After that the login is sent only while the device shows the same key.
 - Saving a password set offers it to the devices ticked at that moment. A device you tick later gets it only if you type the password again.
-- Each login set is tried once per device per read.
 - A set that devices refuse twice in one read can be paused. The form then says "Refused twice in one read: not used until you save it again."
-- A device that refuses every set in two reads in a row is not tried again until a login set is saved.
+- While a read of one of the client's gateways is queued or going on, a login set cannot be saved, given a new key or removed. The page says "A read of gateway ... is going on".
 
 Logins are stored encrypted with a key of their own and are never shown again. Only the owner and managers can replace or remove them.
 
@@ -107,7 +159,9 @@ On a MikroTik the device's card says when the login used can do more than read (
 **Read network**, on the bar above the map, signs in to the ticked devices and reads them, one device at a time. When a new tick or an untick still waits for your decision, the button opens **Setup** instead, where the same read is **Read N devices now**.
 
 - The line above the map says how far it is: "Reading 3 of 8, one device at a time", then "Read" with the time and how many devices were read.
-- MikroTik devices are dialled about a minute apart. Many MikroTik firewalls block an address that opens several SSH connections within a minute, and that address is the way in to the site. A client with several MikroTik devices takes a few minutes.
+- MikroTik devices are dialled about a minute apart, after the other devices. Many MikroTik firewalls block an address that opens several SSH connections within a minute, and that address is the way in to the site. A client with several MikroTik devices takes a few minutes.
+- A MikroTik that **Discover network** looked at less than 90 seconds ago waits its turn inside the read. You do not have to wait and press Read again.
+- A device that refused a login less than three minutes ago is dialled last, when the three minutes have passed. The read takes that much longer.
 - After a read by an owner or manager the same gateway can be read again after a minute. An engineer waits ten minutes.
 - At most 60 devices are read in one read.
 - Nothing is read on a schedule. The map shows the last read, with its time. A read older than a day and a half is marked "Not read since" and its time.
@@ -115,6 +169,26 @@ On a MikroTik the device's card says when the login used can do more than read (
 - A read never takes a tick off. Every ticked address is tried at every read until you [untick or remove](#untick-or-remove-a-device) it.
 - While a read is queued or going on, **Untick** and **Remove** wait: the buttons are off, and the page says "A read is going on".
 - A read that is queued and not started within 10 minutes closes by itself, and nothing is sent to any device. The line above the map then says "Not read: The worker never started this read". Press **Read network** again.
+
+### Before you press Read
+
+Above the read button, **Setup** says what the next read will do with every ticked address. The first line sums it up, for example "8 devices will be read." or "5 will be read, 4 will not: see why below." Open it to see each address. When something will not be read, the list is open already, and the same line stands on the bar above the map.
+
+| Group | What is in it |
+|-------|---------------|
+| **Read over SSH** | Each device with the login set that is tried first and why, for example "Read over SSH with set A (it worked here before)", and the set that follows if the first is refused |
+| **Read over SSH, after a wait** | MikroTik devices, which are dialled one a minute, and devices that refused a login less than three minutes ago. Each says about how long it waits |
+| **Not tried in this read** | Each address with the reason. See below |
+
+Reasons an address is not tried:
+
+- It answers SSH as no maker ProxyLink reads. It is dialled, and no login is sent.
+- Its login sets are paused after refusals. Save a login set to try again.
+- Its SSH key changed. The read looks at the key again and sends no login unless the device shows its first key. Accept the new key on the device's card.
+- No login set may go to it: there is no key set and no password was typed again for it, or the login sets are for another maker.
+- More than 60 addresses are ticked. Read again for the rest.
+
+The list is made from the addresses as they are now. A device that turns out to be of another maker, a set refused elsewhere in the read, or the read's time can change what happens. After the read, each device's line says what was tried.
 
 ### When to press which
 
@@ -142,23 +216,55 @@ Each box is one device. The router is on top, and each device hangs under the on
 | Line | Meaning |
 |------|---------|
 | Solid | A cable both ends prove |
-| Dashed | A reading, not a proven cable. For example: the router's address is learned on this port, and something that was not read may sit between |
+| Dashed | A reading, not a proven cable. For example: the router's address is learned on this port, and something that was not read may sit between. Or: the port reaches other devices through a place that was not read |
 | Dotted | The far port is not known, or the line may still move when the rest is read |
 | Thick | A LAG |
 | Red | A link with an error |
 
 **The lights** on a box: green is up, dark is down, red is an error. A red number on a box counts its ports with an error.
 
-**Move the boxes.** Drag a box to move it. It snaps to a grid and stays there for everyone in your team. **Tidy layout** forgets the saved places and draws the tree again. **+**, **−** and **Fit** zoom.
+**Move the boxes.** Drag a box to move it. It snaps to a grid and stays there for everyone in your team. A box you drop on another goes to the nearest free place. **Tidy layout** forgets the saved places and draws the tree again. **+**, **−** and **Fit** zoom.
+
+**The band under the tree** holds the boxes that are not part of the tree. Its label says what stands there:
+
+- "NOT PLACED · we read these and do not know where they hang". These were read, and you can drag them: you may know where they hang.
+- "TICKED, NOT READ · dashed" and "DISCOVERED, NOT READ YET". These were not read. They always stand in the band and are not dragged. A place saved for such a box earlier is used again when the box is part of the map again.
+
+A device that only announced itself is not dragged either.
+
+### A place that was not read
+
+Where the map can prove that something sits between devices and was not read, it draws a dashed box headed **NOT READ**. It is often an unmanaged switch, or a managed one that nobody ticked. The box says what the map knows of it:
+
+- "3 devices reach each other through here": how many devices of the map it joins.
+- "may sit here (seen only):" and one or two names, where devices that only announced themselves were heard on the ports that lead there. This is a possibility, not a finding. Its card lists them under **heard here · not read** and says "One of them may be what sits here. We cannot say which."
+
+The card, **Something here we did not read**, says how the map knows:
+
+| The card says | Why |
+|---------------|-----|
+| "Devices are seen from both sides of this connection, so the two are not plugged straight into each other" | The tables of two switches hold the same devices on the two ports that face each other |
+| "More than one device hangs on this one port" | Several devices of the map are behind one port |
+| "These devices announce each other (LLDP or CDP), but not over one cable between them" | See below |
+
+**Two devices that announce each other are one cable only where the port is point to point.** A device that was not read can pass these announcements on. A MikroTik switch on SwOS passes CDP on, for example. Two switches plugged into such a device then hear each other, and each names the other as its neighbour, although no cable runs between them. So the map draws one cable only when none of these signs is found, and the card names the ones it found:
+
+- "on the same port they also hear other devices": one cable has one neighbour.
+- "both hold the same other device behind these ports", for example the router.
+- "the two ends name different ports".
+
+Otherwise it draws the **NOT READ** box between them, with a dashed line from each device. On the card of each device the line reads "not one cable: this port reaches other devices through something we did not read". No error compares the two ends of such a line, and no place is kept from it for a later read.
+
+The map never says what sits there. To find out, find the device with **Discover network** or add its address by hand, then tick and read it.
 
 ### The panel beside the map
 
 | Tab | What is in it |
 |-----|---------------|
 | **Device** | The card of the device you clicked |
-| **Setup** | Discover network, login sets, and the read |
+| **Setup** | Discover network, login sets, how the gateway's VLANs are marked, what the next read will do, and the read |
 | **Discovered** | The addresses a search found that nobody ticked. Shown when there are any |
-| **Errors** | What the last read found wrong, most serious first, and how many devices are not placed |
+| **Errors** | What the last read found wrong, most serious first, and how many devices are not placed. See [Errors](#errors) |
 
 ### What is drawn and what is listed
 
@@ -168,9 +274,9 @@ Not everything the map knows of is a box. Under the map there are up to three li
 |--------------------|--------------|
 | **not placed** | Devices that were read, where the read does not show where they hang. Each has the reason |
 | **ticked, not read** | Every ticked address that the last read did not read, each with the reason and an **Untick** button. An address that answered and is not a device ProxyLink reads (**Not supported**) is only in this list and is not drawn. The heading says how many those are |
-| **heard on the network, not read** | MikroTik devices that announced themselves to a device that was read, and whose place is not known. They are not drawn |
+| **heard on the network, not read** | MikroTik devices that announced themselves to a device that was read, and whose place is not known. They are not drawn. The list is grouped by where each was heard, for example "heard behind CORE-1 port ether1:", with the devices heard there under it |
 
-A device that only announced itself is drawn on the map only where the port it was heard on is its own: one device heard it, on one port, nothing else of the map is seen behind that port, and the device that heard it has a place on the map itself. Everywhere else it is in the list, with where it was heard, for example "heard behind CORE-1 port ether1". Such an announcement passes through switches, so where it was heard may not be where the device is plugged in. Its card says which case it is:
+A device that only announced itself is drawn on the map only where the port it was heard on is its own: one device heard it, on one port, nothing else of the map is seen behind that port, and the device that heard it has a place on the map itself. Everywhere else it is in the list, with where it was heard. Such an announcement passes through switches, so where it was heard may not be where the device is plugged in. Its card says which case it is:
 
 - "Two devices we read heard it, so we do not know where it hangs."
 - "It was heard on an interface that is not one port, so we do not know where it hangs."
@@ -187,16 +293,27 @@ An address you unticked after it was read stays where the last read placed it, a
 Click a box, or a name in a list under the map. Its card shows:
 
 - Its name, address, model and software, when it was read and how long it has been up.
-- **Its front panel**, with every port in the colour of its VLAN. A trunk (several VLANs) has one dark colour, a port with no link is empty, and a port with an error has a red outline. A VLAN's colour comes from its number and is the same at every client, so two VLANs can share a colour: click the port for its number.
+- **Its front panel**, with every port in the colour of its VLAN. A trunk (several VLANs) has one dark colour, and a port with no link is empty. Every port that is up has a green light, and a port that is down has none. A port with an error has a red light and a thick red outline: only an error has a thick outline. A VLAN's colour comes from its number and is the same at every client, so two VLANs can share a colour: click the port for its number.
+- **A summary above the panel**, for example "12 up: 5 in VLAN 1, 7 trunks · 40 down", and how many ports have an error. At most three VLANs are named. The rest are counted together.
+- **A line when no network of the device is marked as equipment**: "No network of this switch is marked as equipment yet, so ports show counts only." See [VLANs: equipment or guest](#vlans-equipment-or-guest).
 - **A port.** Click one for its details. See [A port](#a-port) below.
 - **All ports as a list**, with the description people typed on the device.
-- Its **uplink**, its **downlinks** and any second link, each with how the link is known (both devices announce it over LLDP or CDP, found from MAC tables, and so on).
+- Its **uplink**, its **downlinks** and any second link, each with how the link is known (both devices announce it over LLDP or CDP, found from MAC tables, and so on). A link found from MAC tables can carry a count. See [Addresses seen on both sides of a connection](#addresses-seen-on-both-sides-of-a-connection).
 - Its **errors**, each in sentences. See [Errors](#errors).
 - **Location**: a building or a floor, typed by you.
-- **VLANs of this device** (owner and managers). See [VLANs: equipment or guest](#vlans-equipment-or-guest).
+- **VLANs of this switch**: how each VLAN is marked on this device, and for the owner and managers the buttons to set this device differently from its gateway. See [One switch differently](#one-switch-differently).
 - For an owner or manager, **Untick** and **Remove**. See [Untick or remove a device](#untick-or-remove-a-device).
 
 A router's bridges and VLAN interfaces are not ports. The card names them in one line under the panel instead of drawing them.
+
+### Addresses seen on both sides of a connection
+
+Where two switches each hold the same other hardware addresses on the two ports of a connection, something that was not read usually sits between them. A few such addresses are not enough to say so. The map then draws the connection as the tables name it, and the card says the count beside it:
+
+- "2 other hardware addresses were seen on both sides of this connection in this read: too few to say that something we did not read sits between".
+- "3 other hardware addresses were seen on both sides of this connection in this read and on another connection too, so they are not between the two".
+
+Only counts are said, never an address. This cuts both ways: a small unmanaged switch with one or two devices behind it can be drawn as a plain connection, with the count beside it. If you know such a switch is there, the count is its trace. A connection with such a count is not kept as a proven place for a later read.
 
 ### A port
 
@@ -222,7 +339,7 @@ Under them are the errors found on that port.
 - "not read: the read ran without enable, one page at a time, and stopped before ...": on a Ruckus ICX read without enable.
 - "the device did not say": the device was asked and gave nothing for this port.
 
-**What is plugged in** depends on how you marked the port's VLAN:
+**What is plugged in** depends on how the port's VLAN is marked:
 
 - On a VLAN marked **equipment**, the panel lists the hardware (MAC) addresses seen on the port. Each line has the address, the maker, and the VLAN.
 - On a **guest** or unmarked VLAN, it shows only the count, for example "3 hardware addresses in the last read", and says why there is no more. To an owner or manager it also says which VLAN to mark as equipment to keep the addresses from the next read on.
@@ -237,22 +354,94 @@ About the list:
 - At most 24 addresses are listed per port. The rest is a count: "and 7 more".
 - On a port of a LAG the addresses are kept on the LAG, and the panel says so. On a Ruckus ICX only the count is kept for the ports of a LAG.
 - A port where a switch or a bridge announces itself keeps only the count.
+- A port that leads to a place that was not read, to the router or to a device that was only heard lists what is plugged in as well, beside **connected to**.
 - After you mark a VLAN as equipment, the addresses appear with the next read.
 
 Everyone who may see the client's map sees these addresses, engineers included.
 
 ## VLANs: equipment or guest
 
-For each VLAN of a device an owner or manager chooses **equipment** or **guest**. This decides what is kept:
+An owner or manager decides for each VLAN whether it is **equipment** or **guest**. This decides what is kept:
 
-- On a VLAN marked **equipment**, ProxyLink keeps the hardware (MAC) addresses of the devices seen on each port, so the map can show what is plugged where.
+- On a VLAN marked **equipment**, ProxyLink keeps the hardware (MAC) addresses of the devices seen on each port, so the map can show what is plugged where. Everyone who may see the client's Network map sees them, and so does an AI assistant your team connected.
 - On a VLAN marked **guest**, and on every VLAN you have not marked, it keeps only how many devices there were, and the address of the network's router, because the map hangs from it.
 
-An unmarked VLAN reads "unmarked, so guest". Marking an equipment VLAN back to guest deletes every device address kept from it on that device, in the same step.
+Nothing is marked for you. An unmarked VLAN reads "unmarked, so guest". Until a VLAN is marked as equipment, the ports show counts only.
 
-A VLAN is marked per device. Mark a VLAN the same way on every switch that carries it. Otherwise the addresses are listed on the ports of one switch and only counted on the next. Addresses are kept from the first read after you marked the VLAN.
+### Once for the whole gateway
 
-Which VLANs you mark as equipment is your decision, and you are responsible for it towards your client. Mark the VLANs that hold the client's own equipment (switches, access points, servers, cameras), not the ones their visitors use.
+After the first read, open **Setup**. Under the login sets is the list **VLANs of (gateway): guest or equipment**. Every VLAN number that the switches of that gateway have is listed once, with:
+
+- the name the switches give it now, for example "CAMERAS", or "CAMERAS +2 other names" when the switches name it differently,
+- how it is marked, for example "equipment on 13 switches, guest on 1" or "unmarked on 2 switches, so guest",
+- how many device addresses are kept from it now,
+- the buttons **guest** and **equipment**, for an owner or manager.
+
+Press **equipment** for a VLAN that carries the client's own equipment (cameras, desk phones, printers, servers, the switches themselves). Press **guest**, or leave it unmarked, where guests or visitors connect their own devices.
+
+One choice per VLAN number counts for:
+
+- every switch of that gateway that has the VLAN,
+- a switch you tick and read later,
+- that VLAN number when it appears later on one of the gateway's switches.
+
+You are not asked again. The row then says "Remembered for switches read later: equipment." The choice is kept while the gateway stays with the client.
+
+Each gateway has its own list. The same VLAN number can be another network at another site.
+
+Before anything is marked, the page asks, for example "Mark VLAN 20 (CAMERAS) as equipment on the 14 switches of HotelGW that have it?", and says what is kept, who sees it, and from when: the addresses are kept from the next read. If some switches have the VLAN marked the other way, the question names them and says that they change too.
+
+**Marking a VLAN as guest deletes the device addresses kept from it at once**, on every switch of the gateway. Only the address of the network's router stays.
+
+### What a name says
+
+A name is only a hint. Beside a row the list may say "its name says equipment", "its name says guest" or "its name says Wi-Fi, often a guest network". Nothing is marked because of a name.
+
+**A switch that names the VLAN as a guest network is left out when you press equipment.** You are then asked about exactly those switches, each by name, for example:
+
+> VLAN 20: 1 switch names it as a guest network. Mark it as equipment there too?
+> LOBBY-SW calls it "Guest-WiFi"
+
+**Leave it unmarked** is the first answer. Choose **Mark it as equipment too** only if you know that the VLAN carries no devices of guests or visitors on that switch. On a guest network the devices are people's own phones and laptops, and their hardware addresses would be kept and shown.
+
+**Mark as equipment every VLAN whose name says so (N)** marks several VLANs in one step. It is under the list when there is at least one such VLAN.
+
+- You are shown the list first, with every name the switches give each VLAN.
+- A VLAN is part of it only when every switch names it as equipment.
+- It never takes a VLAN that a switch names as guest, or that somebody marked as guest.
+- A switch that names one of them as a guest network at the moment you agree is left unmarked, and you are told.
+
+There is no button that marks every VLAN.
+
+### One switch differently
+
+Where one switch uses a VLAN number for another network, set that switch by itself. On the device's card, **VLANs of this switch** shows the marks of that device, with **guest** and **equipment** for an owner or manager. A mark set there counts on this switch only, and stays as it is at every read, also when it differs from the gateway's choice.
+
+The gateway's list then says where it differs: "Remembered for switches read later: equipment. Not so on LOBBY-SW (guest)." Marking the number for the gateway again changes that switch too, after the question named it.
+
+From the card, **Mark VLANs for the whole gateway** opens the gateway's list in place.
+
+### A switch read later, and a VLAN that is renamed
+
+A switch you tick later gets the gateway's choice for each VLAN number at the first read that finishes and finds it. Its ports list what is plugged in from that read. The list says so afterwards:
+
+> The last read marked VLANs as equipment by the choice remembered for this gateway, on SW-9 (2 VLANs: 20, 40). Their device addresses are kept from that read. Each is in the audit log.
+
+A choice of equipment is not applied where the new switch's own name for that VLAN says guest. The VLAN stays unmarked there until you mark it, and the list shows "unmarked on 1 switch".
+
+The names are read again at every read. **A read never changes a mark.** If a VLAN you marked as equipment is later named as a guest network on a switch, the list and that switch's card say so in red:
+
+> Marked equipment, and its name says guest on LOBBY-SW ("Guests"). The hardware addresses of the devices there are kept. If guests use it, mark it as guest.
+
+This warning is on the gateway's list and on the switch's card. It is not an entry under **Errors**.
+
+### Whose decision it is
+
+Which VLANs you mark as equipment or guest is your decision and your responsibility towards your client. That holds for one switch and for every switch behind a gateway, and also for a switch, or a VLAN on a switch, that a later read brings there. Mark a VLAN only with the client's authorisation, and only if it carries the client's own equipment, not the devices of guests or visitors. See the [Terms of Service](https://proxylink.dev/terms).
+
+Only an owner or manager marks a VLAN. Engineers see the marks and the names.
+
+The audit log has a row for each: **VLAN marked guest or equipment on the switches of a gateway** (the VLAN number, on how many switches, how they were marked before, how many kept addresses were deleted), **VLAN of a switch marked guest or equipment**, and **VLANs of a switch marked equipment at a read, by the gateway's remembered choice**. A row never holds an address.
 
 ## What the words on the map mean
 
@@ -261,12 +450,15 @@ Which VLANs you mark as equipment is your decision, and you are responsible for 
 | **Found, not read yet** | A search listed the address. Nobody ticked it | Tick it if it is a device of this client that should be on the map |
 | **Ticked**, then a state | An owner or manager chose it to be read. The state after it says what the last read came to | See [When a device is not read](#when-a-device-is-not-read) |
 | **router · not read** | The router the switches use as their gateway. ProxyLink did not read it. It is drawn only where a switch learned its hardware address on a port | If it is a MikroTik on RouterOS, tick its address and read it |
-| **Something here we did not read** | The tables of the switches prove that something sits between them: an unmanaged switch, or a device that was not read | If it is a managed switch, find it with Discover network or add its address by hand, then tick and read it |
-| **seen only**, **seen, not read**, **seen, cannot be read** | A MikroTik device that was not read announced itself to one that was. The name, model and address are its own word and were not checked. It is drawn only where the port it was heard on is its own | Nothing because of the announcement. If you know the device and it runs RouterOS, you can tick its address under **Discovered**. A switch on SwOS cannot be read |
+| **NOT READ**, on a dashed box between devices. Its card is **Something here we did not read** | The read proves that something sits between these devices and was not read: an unmanaged switch, or a device that was not read. The box says how many devices reach each other through it. See [A place that was not read](#a-place-that-was-not-read) | If it is a managed switch, find it with Discover network or add its address by hand, then tick and read it |
+| **may sit here (seen only)**, **heard here · not read** | Devices that only announced themselves and were heard on the ports that lead to such a place. One of them may be what sits there. The map cannot say which | Nothing because of the announcement. Tick an address only for a device you know |
+| **not one cable: this port reaches other devices through something we did not read** | On a connection of a device's card. The two devices announce each other, but the port is not one cable between them | Read the device between them, if it can be read |
+| **N other hardware addresses were seen on both sides of this connection in this read** | On a connection found from MAC tables. Too few addresses to say that something sits between, or addresses that were also seen on another connection. See [Addresses seen on both sides of a connection](#addresses-seen-on-both-sides-of-a-connection) | Nothing, unless you know an unmanaged switch is there |
+| **seen only**, **seen, not read**, **seen, cannot be read** | A MikroTik device that was not read announced itself to one that was. The name, model and address are its own word and were not checked. It is drawn only where the port it was heard on is its own | Nothing because of the announcement. If you know the device and it runs RouterOS, you can tick its address under **Discovered** once a search saw it answer on SSH. A switch on SwOS cannot be read over SSH |
 | **heard on the network, not read** | The list under the map of the devices that announced themselves and have no place. They are not drawn. See [What is drawn and what is listed](#what-is-drawn-and-what-is-listed) | Nothing. Anything on the network can announce itself, with any name and address |
 | **ticked, not read** | The list under the map of the ticked addresses the last read did not read. On the map the same words stand over the dashed boxes of those that are drawn | See [When a device is not read](#when-a-device-is-not-read), or untick the address |
 | **unticked** | A device that was read and then unticked. It stands where the last read placed it, dashed, until the next read | Nothing, or tick it again on its card |
-| **Not placed** | The device was read, and the read does not show where it hangs. It is listed under the map with the reason, for example "its router was not seen". The words are only for a device that was read | Read the devices around it. A device is placed only where a port proves it |
+| **Not placed** | The device was read, and the read does not show where it hangs. It is listed under the map with the reason, for example "its router was not seen" or "joined to (a device) through something we did not read". The words are only for a device that was read | Read the devices around it. A device is placed only where a port proves it |
 | **a device, not a switch** | A device you ticked and read that is not a switch, for example a server's management card. It is shown on the switch port where its address is seen | Nothing |
 | **Kept where the read of (a date) proved it; this read could not confirm it** | An earlier read proved where this device hangs. The latest read neither confirmed it nor said otherwise, so the place is kept, drawn dashed, with the date of the proof | Read again. A kept place is given up after 3 such reads in a row, or 7 days after the proof. The device is then "not placed" |
 
@@ -275,6 +467,8 @@ The map never guesses a cable. A device whose place is not proven is shown as no
 ## Errors
 
 The **Errors** tab groups what the last read found by kind, most serious first. Open a kind to see its lines. Each line names the device and the port, and says what is wrong in one sentence. Click a line to open the device and the port.
+
+The tab's label counts both: "Errors 2 · info 5" is two errors and five lines of information. Information is what the read noted and did not count as an error, for example an MTU that differs between two makers, or slow edge ports. It is behind **Show info**. When there is no error, the tab says "No errors. 5 things to know:" and shows the information at once. A device's card does the same.
 
 On the device's card and on the port, each error is said in full:
 
@@ -306,12 +500,11 @@ The values as the device gave them are behind **measured values**.
 Things to know when you read an error:
 
 - **An uncertain link.** An error about two ends is certain only when both devices announce the connection to each other. Where the map worked the link out another way, the sentence starts "If these two ports are the two ends of one cable", gives the reason in brackets (for example "the map worked it out from the MAC tables"), and draws no consequence. Something that was not read may sit between the two ports.
+- **Through a place that was not read.** Where two devices reach each other through something that was not read, no error compares their two ends.
 - **MTU between two makers.** Not every maker counts the MTU the same way. Between two devices that were read in different ways, for example a Ruckus ICX and a MikroTik, a difference in MTU is information and is behind **Show info**. The sentence then says "The two ends report different MTUs" and draws no consequence. It is an error only when oversized frames were counted at the end with the smaller MTU.
 - **CRC errors and frames cover the same span.** The errors and the frames they are set against are both counted since the read before this one, or are both the device's totals. A share such as "About 1 frame in 1,429" is said only then.
 - **Since when.** A number is counted "since the read before this one". Where there is no earlier count for the port, the line says "No earlier count for this port, so these are the device's totals." Only the next read can say whether such a counter is still growing.
 - **Port flapping** is counted in the device's log. When the log is full, the sentence says "at least".
-
-Informational lines are behind **Show info**.
 
 ## When a device is not read
 
@@ -319,17 +512,22 @@ The state is on the device's box and card. The list **ticked, not read**, under 
 
 | State | Meaning | What to do |
 |-------|---------|------------|
-| **Login refused** | The device refused the login sets it was offered | Check the user on the device. Save the login set again: that also lets a paused set or a waiting device be tried again |
-| **Not supported** | What answered on SSH is not a device ProxyLink can read. No login was sent. It is not drawn on the map, only listed under it | Untick it. **Untick the N that cannot be read** does that for all of them at once |
-| **Web only** | Only a web page answers there. No SSH | Switch SSH on at the device, if it has it |
-| **Not reachable** | Nothing answered at the address | Is the device on? Does its management network allow SSH from the gateway's network? |
+| **Login refused** | The device refused the login sets it was offered. The line names the sets, for example "Login refused (set A)". A device that closes the connection when the login is sent has refused it too, and the line says so | Check the user on the device. Save the login set again: that also lets a paused set or a waiting device be tried again |
+| **SSH refused** | The device refuses SSH connections from this gateway: the service is off, or it allows other addresses only. No login was sent | Switch SSH on at the device and allow it from the gateway's network. A device that has no SSH could only be read over SNMP, which is not open to every account yet |
 | **No SSH session** | Something accepts the connection on the SSH port and closes it before the key exchange. No login was sent | Check the device's SSH settings: which addresses may connect, and how many sessions it allows at once |
+| **Not reachable** | Nothing answered at the address | Is the device on, and on that network? Does a firewall between the gateway's network and the device let SSH through? |
+| **Not supported** | What answered on SSH is not a device ProxyLink can read. No login was sent. It is not drawn on the map, only listed under it | Untick it. **Untick the N that cannot be read** does that for all of them at once |
+| **Web only** | Only a web page answers there. No SSH | Switch SSH on at the device, if it has it. Where it has none, the row tells an owner or manager "Reading over SNMP is not switched on for this account yet." |
 | **Not routed** | The gateway has no way to that address: it is not in a network the gateway carries, or there is no route to it right now. Nothing was sent | Check that the gateway is online and that the address is in one of its networks. To add a network see [Multi-VLAN](/tunnels/multi-vlan) |
 | **Its SSH key changed** | The device shows another SSH key than at the first read. Nothing is sent to it | If you know why (a new device, a new key made on it), an owner or manager presses **Accept the new key** on its card. If you do not know why, find out first |
 | **Read stopped** | The read began and did not finish | Read again |
-| **Paused** | The device was left out of this read, and the line under it says why. For example it is another address of a device already read, or it refused every login set in two reads in a row | For refusals: save a login set, then read |
-| **Not read** | The device was not tried in the last read. The line under it says why, for example the read was never started | Read again |
+| **Paused** | The device was left out of this read, and the line under it says why. For example it is another address of a device already read, or it refused four sign-ins since it last signed in (a MikroTik: three) | For refusals: save a login set, then read |
+| **Not read** | The device was not tried in the last read. The line under it says why, for example the read was never started, the read did not get to it ("Not reached in this read"), or no login set may go to it | Read again. The list above the read button in **Setup** says beforehand what will not be tried and why |
 | **Waiting**, **Reading…** | The read is on its way | Nothing |
+
+**SSH refused**, **No SSH session** and **Not reachable** are three different things. With the first two, something answered at the address. With the third, nothing did.
+
+A device can be **Read** and still miss something. Its line then says what, for example that its MAC table was not read because its user name was refused four times in that read. See [How many refused sign-ins a read can cause](#how-many-refused-sign-ins-a-read-can-cause).
 
 If the line above the map says "Queued ... and not started: the reader is not running on the server. Nothing was sent to any device", the fault is ours. Write to us. Such a read closes by itself 10 minutes after it was queued, so you can press **Read network** again.
 
@@ -365,10 +563,13 @@ The full text is in the [Privacy Policy](https://proxylink.dev/privacy), under *
 - **Which device is connected to which**, and the problems found.
 - **The router's hardware (MAC) address**, with the switch port and network where it is seen, on every network.
 - **Device addresses (MAC) on the networks you marked as equipment**, with the port they are seen on. On guest and unmarked networks only how many there were. The maker shown beside an address is looked up from the address when the page is drawn. It is not stored.
+- **How you marked each VLAN:** the VLAN number, guest or equipment, who chose and when. A choice made for a gateway is kept while the client exists and that gateway stays with it, and is applied to a switch, or a VLAN on a switch, that a later read brings behind that gateway.
 - **A device that only announced itself:** its name, model, software version and address as it announces them, and the port it was heard on. Its hardware address is not stored.
 - **What your people type and do on the page:** the **Location** typed for a device, where its box was placed on the map, and who started or stopped a search of the client's network.
-- **Never:** a device's configuration, its log lines (they are counted for port changes and not stored), or a MikroTik's user list (it is read only to tell you whether the stored login could change the router).
-- **Logins:** encrypted, never shown.
+- **Logins:** up to three per client, each with the maker it is for when you chose one. Encrypted, never shown.
+- **Per address, about signing in:** which login worked, which logins it refused and in how many reads, how many sign-ins it refused since it last signed in and when it last refused one (numbers and a time, never a password), the identification the device sends before sign-in, and when the Network map last opened a connection to a MikroTik device.
+- **How each map was worked out:** with each finished map ProxyLink keeps a record for its own fault-finding: how each device was read, how long it took, whether its tables came whole, on which port each switch saw or heard a device that is on your list or shown with the map, and which rule placed or did not place each device. It holds no hardware address, and about any device that is not on the list only how many there were. It is shown on no page and is not given to an AI app. ProxyLink's staff read it when they look for a fault in the map. It is kept with the map it belongs to and deleted with it.
+- **Never:** a device's configuration, its log lines (they are counted for port changes and not stored), a device's own table of addresses (it is used while the map is drawn), or a MikroTik's user list (it is read only to tell you whether the stored login could change the router).
 
 Readings are deleted after your team's device history period, at least 30 days. The newest reading of each ticked device and the latest map are kept while the client exists. The readings of an address you unticked are deleted after the same period. A device you remove is deleted with what was read from it. The logins and devices are deleted with the client.
 
@@ -376,4 +577,4 @@ You need your client's authorisation before you turn the Network map on for them
 
 ## Ask your AI assistant
 
-If you [connected your AI assistant](/integrations/ai-assistant), it can read the stored map: how a client's switches are connected, where a switch hangs, what could not be placed, which devices were only heard and have no place, and the problems found. It reads the last map and never starts a read. It never receives a login.
+If you [connected your AI assistant](/integrations/ai-assistant), it can read the stored map: how a client's switches are connected, where a switch hangs, what could not be placed, where devices reach each other through something that was not read, which devices were only heard and have no place, and the problems found. It reads the last map and never starts a read. It never receives a login.
