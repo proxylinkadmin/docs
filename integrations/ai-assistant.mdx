@@ -1,6 +1,6 @@
 ---
 title: Connect your AI assistant
-description: Let your own AI assistant (Claude) read your ProxyLink account and answer questions about your devices, links, sessions, share links, network changes and more.
+description: Let your own AI assistant (Claude) read your ProxyLink account and answer questions about your devices, links, sessions, share links, network changes, the network map and more.
 ---
 
 ProxyLink has an MCP connector. You connect it once, and your AI assistant can answer questions like "which devices are offline?" or "who connected to the hotel's server yesterday?" from your real ProxyLink data.
@@ -41,6 +41,8 @@ The team's owner is always allowed. Everybody else needs their own tick: a new m
 
 Only the team's owner and managers see this card, and they can tick or untick anybody but the owner, themselves included. Switching the team off stops every connected assistant reading it at its next question; unticking a person stops theirs at its next question. Each change is written in the team's audit log.
 
+When a member's role in the team is lowered, their tick is taken off, and the change is written in the audit log. Tick them again if their assistant should still read the team.
+
 If your assistant says the team allows AI assistants but not for you, ask the team's owner or a manager to tick you.
 
 Your own devices outside any team need no switch: they are yours.
@@ -60,6 +62,8 @@ Your own devices outside any team need no switch: they are yours.
 - "Who in the team can reach Seaside Hotel?" (the team's owner and managers)
 - "Who took the password off that share, and when?"
 - "What is at 192.168.1.50 on the hotel's network?"
+- "How are the switches at Seaside Hotel connected, and what is wrong on them?"
+- "Which switch port is this MAC address on?" (on the networks your team marked as equipment)
 - "How do I add a Windows PC?" (it answers from this documentation)
 - "What is offline in my other team?" (name the team; you do not have to switch teams in ProxyLink)
 
@@ -82,6 +86,7 @@ The assistant sees exactly what you see. An engineer assigned to two clients get
 | What the network scans last saw at each address: the name a device reports, a guess at its maker, open ports (owner, managers and engineers; only where device history is kept) | Banners, page titles and device fingerprints |
 | Who in the team reaches which client and device (owner and managers) | Anybody's email address |
 | When a gateway, or a link with an Up/Down monitor, was unreachable and when it came back, from 2 December 2026 | Outages shorter than about six minutes, PCs, links without a monitor, and the times ProxyLink itself could not see (it lists those) |
+| The [Network map](/monitoring/network-map) of a client as the last read drew it: how the switches connect, the router above them, what could not be placed, the problems found, the switches' serial numbers and, on the networks your team marked as equipment, which port a hardware (MAC) address is on (owner, managers, and engineers of that client) | A login, and anything newer than the last read: it never starts a read or a search |
 | This documentation, for how-to questions | Your question is answered on our own server: it is not sent to anybody else |
 
 Devices another company shared with you are not shown to the assistant.

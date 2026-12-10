@@ -100,7 +100,8 @@
         "monitoring/network-automations",
         "monitoring/lan-discovery",
         "monitoring/network-changes",
-        "monitoring/config-history"
+        "monitoring/config-history",
+        "monitoring/network-map"
       ]
     },
     {
