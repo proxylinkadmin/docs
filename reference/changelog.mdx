@@ -11,6 +11,12 @@ description: Recent updates to ProxyLink.
 - Ruckus ICX and Cisco IOS switches and MikroTik devices on RouterOS are read, over SSH, with show and print commands only.
 - A box wears its maker's colour, a cable runs from port to port, and the boxes can be dragged: they stay where you left them for the whole team. A device's card draws its front panel with each port in its VLAN's colour.
 - A place that an earlier read proved is kept, dashed and dated, when one read fails to confirm it. A device you read that is not a switch is shown on the switch port where its address is seen.
+- **Untick** takes a tick off at once, from a device's card or from the list **ticked, not read** under the map. **Untick the N that cannot be read** does it for every address that answered and is not a device ProxyLink reads. What was read is kept for your team's device history period. **Remove** deletes it now.
+- A ticked address that answered and is not a device ProxyLink reads is listed under the map and no longer drawn. A device that only announced itself is drawn only where the port it was heard on is its own. Otherwise it is in the list **heard on the network, not read**.
+- Each error is said in sentences: what is wrong, the measured numbers, what follows where that is certain, and what to check. The values as the device gave them are behind **measured values**.
+- A port lists what is plugged into it on the networks you marked as equipment: the hardware address, its maker, its VLAN and when it was last seen. On guest and unmarked networks it shows the count. A fact that is missing says why.
+- A device that accepts the SSH connection and closes it before the key exchange is **No SSH session**. It was "Not reachable".
+- A read that is queued and not started within 10 minutes closes by itself.
 - Your AI assistant can read the stored map.
 - See [Network Map](/monitoring/network-map).
 
