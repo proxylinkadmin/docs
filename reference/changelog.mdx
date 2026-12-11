@@ -5,6 +5,14 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Network map: find a device, what changed, PoE, and links to Devices** (11 December 2026)
+- **Find a device.** The box above the map finds where a device is plugged. Type a hardware address or 6 characters of one, an IP address or its start, a name, a maker, a port's description, or "vlan 20". A line opens the device at that port. A device on a port is found only on a network marked as equipment. It searches the gateway that is open and asks nothing of any device.
+- **Changes.** A new tab lists what is different from the read before: first what broke, then what changed, then what got better. Ports for computers are counted, not listed. A device is said to have moved only where both reads proved its place. What could not be compared is listed as that, not as unchanged.
+- **PoE.** On a Ruckus ICX and a Cisco IOS switch, a port that powers a device has a small bolt on the front panel. A line above the panel says how many ports power a device, the watts and the budget. The port says "Powering a device: 7.2 W", "PoE is on; nothing draws power." or "PoE is switched off on this port." **PoE fault** is a new error, and **PoE budget nearly used** is new information. PoE on a MikroTik and over SNMP is not read yet.
+- **Devices and the Network map lead to each other.** A gateway on Devices has **Network map**, and a service whose device was read has **On the Network map**. On the map, a device's card lists its services **In Devices**, with **Open SSH** or **Open web page**, and **Add a service for this address**, which opens the usual form filled in.
+- Above a gateway's map, up to three lines say what outage history recorded for that gateway in the last 7 days.
+- See [Network Map](/monitoring/network-map).
+
 **Network map: Setup in four steps** (11 December 2026)
 - The **Setup** tab is four numbered steps, in the order you work: **1 Find the devices**, **2 How we sign in**, **3 Which networks hold equipment**, **4 Read**. Each is folded to one line that says where it stands, for example "Searched 10 Dec: 16 found" or "2 marked equipment, 1 guest, 9 unmarked". The step to do next is always open, and your browser remembers the ones you opened yourself. Nothing a step does has changed.
 - The read button stays at the foot of the tab, with one line about the next read.

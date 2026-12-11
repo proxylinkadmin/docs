@@ -300,6 +300,9 @@ The map never says what sits there. To find out, find the device with **Discover
 | **Setup** | Discover network, login sets, how the gateway's VLANs are marked, what the next read will do, and the read |
 | **Discovered** | The addresses a search found that nobody ticked. Shown when there are any |
 | **Errors** | What the last read found wrong, most serious first, and how many devices are not placed. See [Errors](#errors) |
+| **Changes** | What is different from the read before. See [What changed since the read before](#what-changed-since-the-read-before) |
+
+Above the map, beside the read's own line, a gateway can have one to three lines about its outages. See [Outages of the gateway](#outages-of-the-gateway). The box **Find a device** is in the bar above the map. See [Find a device](#find-a-device).
 
 ### What is drawn and what is listed
 
@@ -330,6 +333,8 @@ Click a box, or a name in a list under the map. Its card shows:
 - Its name, address, model and software, when it was read and how long it has been up.
 - **Its front panel**, with every port in the colour of its VLAN. A trunk (several VLANs) has one dark colour, and a port with no link is empty. Every port that is up has a green light, and a port that is down has none. A port with an error has a red light and a thick red outline: only an error has a thick outline. A VLAN's colour comes from its number and is the same at every client, so two VLANs can share a colour: click the port for its number.
 - **A summary above the panel**, for example "12 up: 5 in VLAN 1, 7 trunks · 40 down", and how many ports have an error. At most three VLANs are named. The rest are counted together.
+- **A PoE line above the panel**, on a Ruckus ICX or Cisco IOS switch that has PoE. See [PoE: what a port powers](#poe-what-a-port-powers).
+- **In Devices**: the services that exist in Devices at this address. See [From the Network map to Devices](#from-the-network-map-to-devices).
 - **A line when no network of the device is marked as equipment**: "No network of this switch is marked as equipment yet, so ports show counts only." See [VLANs: equipment or guest](#vlans-equipment-or-guest).
 - **A port.** Click one for its details. See [A port](#a-port) below.
 - **All ports as a list**, with the description people typed on the device.
@@ -363,7 +368,7 @@ Click a port on the front panel or in the list. The panel shows:
 | **connected to** | On a port that is a link to another device of the map: that device and its port. Click it to open that device |
 | **errors** | CRC errors and giants (oversized frames), as the device's totals since its counters started |
 | **link down** | How many times the port went down, counted in the device's log |
-| **PoE** | The power the port gives, where the device says it |
+| **PoE** | Whether the port powers a device, and how many watts. See [PoE: what a port powers](#poe-what-a-port-powers) |
 
 Under them are the errors found on that port.
 
@@ -405,11 +410,77 @@ About the list:
 
 Everyone who may see the client's map sees these addresses, engineers included.
 
+### PoE: what a port powers
+
+On a Ruckus ICX and on a Cisco IOS switch the map reads what each port says about PoE. It sends no extra command for it.
+
+- **On the front panel**, a port that powers a device has a small lightning bolt. A port that gives no power has no mark. A port in a PoE fault has the bolt in the colour of an error.
+- **Above the panel**, one line sums it up: "PoE · 9 ports power a device, 64.3 W of 370 W (17%) · 123.4 W not set aside for a port". The budget and what is not set aside are shown only where the switch says its budget. The line also counts PoE faults.
+- **On a port**, the row **PoE** says one of:
+
+| The row says | Meaning |
+|--------------|---------|
+| "Powering a device: 7.2 W (class 3, up to 15.4 W allocated)" | The port gives power. The class and the amount set aside are shown where the switch gives them |
+| "PoE is on; nothing draws power." | PoE is switched on and nothing takes power |
+| "PoE is switched off on this port." | The setting on the switch |
+| "PoE fault: ..." | The switch refused to power what is plugged in, the device asked for more than the port gives, or the switch reports a fault |
+| "PoE is switched on. The switch gives a PoE state for this port that the map does not know." | The map guesses nothing |
+| "none: the device lists no PoE for this port" | The switch has PoE and does not list this port |
+
+Where a port gives power and its link is down, the row adds "Power is drawn but the link is down."
+
+**The watts are the switch's own numbers.** The map does not measure anything. What is "not set aside for a port" is the part of the budget the switch has not yet reserved. It can be less than the budget minus what the ports draw, because a switch can reserve more for a port than the device takes.
+
+**The name of a powered device.** A Cisco switch can name the device it powers: it prints what that device announces about itself, for example the model of an access point. The row then adds: The switch calls it "(name)". The name is kept and shown only on a port whose untagged VLAN you marked as equipment. Elsewhere the row says "If the switch names what it powers, the name is shown only on a network marked as equipment." When you mark the VLAN as guest, the names kept for its ports are deleted in the same step.
+
+**Two entries under Errors** come from PoE. See [Errors](#errors).
+
+What is not read:
+
+- PoE on a MikroTik and on a device read over SNMP is not read yet. The row says "not read from RouterOS yet" or "not read over SNMP yet", and such a device has no bolt and no PoE line.
+- A switch without PoE has no PoE line. Its ports say "none: the device answered that part of the read with nothing, as a switch without PoE does".
+- For a stack the line also gives the numbers per unit, and says "Per unit: unproven, no stack has been read yet."
+- The map never switches PoE on or off. It changes nothing on a device.
+
+### Find a device
+
+The box in the bar above the map, **Find a device: address, name or port**, answers where a device is plugged. Press `/` to go to it. Type any of these:
+
+- a hardware (MAC) address in any spelling, or at least 6 characters of one,
+- an IP address, or the start of one, for example `10.0.5.`,
+- a name: a device's name, model, serial number or location, or the description typed on a port. From three letters also a maker, for example `Hikvision`, or the name a scan saw at an address,
+- a VLAN, as `vlan 20`.
+
+The answer is a list in two parts:
+
+- **Devices of the map**: the switches and routers of the map, each with where it hangs, for example `under "CORE" port 1/1/3`. A search for a VLAN lists each device that has it, with its untagged and tagged ports.
+- **Plugged in**: the devices seen on the ports, each with the switch, the port and the VLAN, for example `00:11:32:dd:ee:ff · Synology Incorporated · 10.0.5.23 (at the read of 9 Dec 2026) · on "ACCESS-2" port 1/1/14, VLAN 20`.
+
+Click a line, or use the arrow keys and Enter. The map opens that device at that port and brings its box into view. Escape clears the box.
+
+What Find does and does not search:
+
+- It searches one gateway: the one whose map is open.
+- It reads what the last read stored. It asks nothing of any device.
+- It shows nothing the page does not already show you. Under **Plugged in** a device is found only on a network marked as equipment, because no device address is kept on a guest or unmarked network.
+- An IP address under **Plugged in** is the one the device had at a read, with that read's date. The name a scan saw is shown under the line as what a scan saw on a day. It is not the device's name.
+- A switch's own hardware address is not searched. Type its name or its IP address.
+- A port is found by its description, not by its number alone.
+- An address that was found by Discover network and never ticked is not searched.
+- The list holds at most 20 lines. When there are more it says "and 7 more: type more".
+
+When a hardware address is not found, the answer is one of two sentences:
+
+- "Not found on a port where devices are plugged in. Addresses are kept only on networks marked as equipment. A switch's own address is not searched: type its name or IP address." This is the answer for an address on a guest network, on an unmarked network, or nowhere.
+- "Seen only on ports that connect two devices of the map, so where it is plugged is not known. The device it is plugged into was not read, or its network is not marked as equipment there."
+
+What you type is not kept: it is not stored, not written in the audit log, and not part of the page's address.
+
 ## VLANs: equipment or guest
 
 An owner or manager decides for each VLAN whether it is **equipment** or **guest**. This decides what is kept:
 
-- On a VLAN marked **equipment**, ProxyLink keeps the hardware (MAC) addresses of the devices seen on each port, so the map can show what is plugged where. Everyone who may see the client's Network map sees them, and so does an AI assistant your team connected.
+- On a VLAN marked **equipment**, ProxyLink keeps the hardware (MAC) addresses of the devices seen on each port, so the map can show what is plugged where. Everyone who may see the client's Network map sees them, and so does an AI assistant your team connected. On a Cisco switch it also keeps the name the switch gives a device it powers on a port of that VLAN. That name is not given to an AI assistant.
 - On a VLAN marked **guest**, and on every VLAN you have not marked, it keeps only how many devices there were, and the address of the network's router, because the map hangs from it.
 
 Nothing is marked for you. An unmarked VLAN reads "unmarked, so guest". Until a VLAN is marked as equipment, the ports show counts only.
@@ -437,7 +508,7 @@ Each gateway has its own list. The same VLAN number can be another network at an
 
 Before anything is marked, the page asks, for example "Mark VLAN 20 (CAMERAS) as equipment on the 14 switches of HotelGW that have it?", and says what is kept, who sees it, and from when: the addresses are kept from the next read. If some switches have the VLAN marked the other way, the question names them and says that they change too.
 
-**Marking a VLAN as guest deletes the device addresses kept from it at once**, on every switch of the gateway. Only the address of the network's router stays.
+**Marking a VLAN as guest deletes the device addresses kept from it at once**, on every switch of the gateway, and the names a Cisco switch gave the devices it powers there. Only the address of the network's router stays.
 
 ### What a name says
 
@@ -471,13 +542,13 @@ From the card, **Mark VLANs for the whole gateway** opens the gateway's list in 
 
 A switch you tick later gets the gateway's choice for each VLAN number at the first read that finishes and finds it. Its ports list what is plugged in from that read. The list says so afterwards:
 
-> The last read marked VLANs as equipment by the choice remembered for this gateway, on SW-9 (2 VLANs: 20, 40). Their device addresses are kept from that read. Each is in the audit log.
+> The last read marked VLANs as equipment by the choice remembered for this gateway, on SW-9 (2 VLANs: 20, 40). Their device addresses are kept from that read, and on a Cisco switch the name it gives a device it powers. Each is in the audit log.
 
 A choice of equipment is not applied where the new switch's own name for that VLAN says guest. The VLAN stays unmarked there until you mark it, and the list shows "unmarked on 1 switch".
 
 The names are read again at every read. **A read never changes a mark.** If a VLAN you marked as equipment is later named as a guest network on a switch, the list and that switch's card say so in red:
 
-> Marked equipment, and its name says guest on LOBBY-SW ("Guests"). The hardware addresses of the devices there are kept. If guests use it, mark it as guest.
+> Marked equipment, and its name says guest on LOBBY-SW ("Guests"). The hardware addresses of the devices there are kept, and on a Cisco switch the name it gives a device it powers. If guests use it, mark it as guest.
 
 This warning is on the gateway's list and on the switch's card. It is not an entry under **Errors**.
 
@@ -541,6 +612,8 @@ The values as the device gave them are behind **measured values**.
 | **BPDU guard off** | BPDU guard is off on edge ports that are up |
 | **Restarted** | The device restarted, with the time worked out from its uptime |
 | **Restarted from power off together** | Several switches restarted from power off at about the same time |
+| **PoE fault** | The switch says a port is in a PoE fault state: it refused to power what is plugged in, the device asked for more than the port gives, or the switch reports a fault. Ruckus ICX and Cisco IOS only |
+| **PoE budget nearly used** | Less than 10% of a unit's PoE budget is free, or less than the largest amount set aside for one of its ports, while a port with PoE switched on still powers nothing. One more device of that size could be refused. This is information, behind **Show info** |
 | **Not read** | A ticked device was not read in the last read |
 
 Things to know when you read an error:
@@ -551,6 +624,88 @@ Things to know when you read an error:
 - **CRC errors and frames cover the same span.** The errors and the frames they are set against are both counted since the read before this one, or are both the device's totals. A share such as "About 1 frame in 1,429" is said only then.
 - **Since when.** A number is counted "since the read before this one". Where there is no earlier count for the port, the line says "No earlier count for this port, so these are the device's totals." Only the next read can say whether such a counter is still growing.
 - **Port flapping** is counted in the device's log. When the log is full, the sentence says "at least".
+- **PoE.** An entry in a switch's PoE fault column that the map does not know is information, "PoE fault column: an entry the map does not know", and the port is not drawn as an error.
+
+## What changed since the read before
+
+Every time a read of a gateway finishes, ProxyLink compares it with the read before it and lists what is different. Open the tab **Changes** in the panel beside the map. The first line names the two reads: "The read of 11 Dec 2026, 07:06, compared with the read of 10 Dec 2026, 19:40." The number on the tab counts the changes of the network. Click a line to open that device at that port.
+
+The list is in this order:
+
+| Group | What is in it |
+|-------|---------------|
+| **What broke** | A device that was read before and could not be read now, with the reason. A connection between two devices of the map that was up and is down, or that fell to a lower speed or to half duplex. Ports a device no longer lists: "A module or a unit of a stack may be gone." A new error. Error counters that grew and that the **Errors** tab counts as an error, with the numbers: "counted 3 new CRC errors (from 4 to 7)" |
+| **What changed** | A device that is new on the map, or no longer read. A device that moved, with both places. A port on a network marked as equipment that went down or came up. A port somebody switched off or on. A port that joined or left a VLAN, a VLAN added or removed on a device. Another software version, or another serial number at the same address. A device that seems to have restarted. Counters that grew a little. Another device behind a network's gateway address |
+| **What got better** | A device that is read again. A connection between devices that came back up. An error that is no longer found |
+
+Below these, in lighter ink and not counted on the tab:
+
+| Group | What is in it |
+|-------|---------------|
+| **Ports for computers, and quiet devices** | Ports that are neither a connection of the map nor on a network marked as equipment go up and down all day. For each device the list says only how many: "12 ports that were up are down, 9 ports that were down are up". The same line counts ports that changed speed or duplex |
+| **How sure the map is** | Where the map itself is less sure, or more sure, than in the read before: a device shown where an earlier read proved it, a device that is no longer placed, a place that is drawn differently without proof of a move. These are not changes of the network |
+| **Not compared** | What the two reads do not let ProxyLink compare. Not compared is not the same as unchanged |
+
+**Devices on the ports.** On networks you marked as equipment the list also says when a device is new on a port, or moved from one port to another. The device is named by its hardware address, with its maker and IP address where the port's own panel shows them to you. A device that was there before and was not seen in this read has its own line only when its port is down. When its port is up, it most likely sent nothing for a while, as a printer or a door controller does. Those are one count per switch, in the quiet part. "Not seen in this read" does not mean the device is gone.
+
+**What the list does not claim.** It compares only what both reads stored.
+
+- A device that could not be read in one of the two reads, or was read in another way than before, has one line that says so. Its ports are not compared.
+- A read that ran out of time, was stopped or read nothing has one line for the whole read. The devices it did not get to are not said as "could not be read". A later read is compared with the newest earlier read that ran to its end.
+- A device is said to have **moved** only where both reads proved where it hangs, by what both ends of the connection announced (LLDP, CDP or LACP). Any other difference in where a device is drawn is under **How sure the map is**.
+- "Seems to have restarted" means the device has been up for less time than lies between the two reads. For a device read over SNMP the line says that only its SNMP service may have restarted. Its counters are then not compared.
+- Small counter changes on ports for computers are left out: fewer than 10 new CRC errors, fewer than 3 lost links.
+- What the **Errors** tab lists as information is not said as a new error.
+- Each group holds at most 20 lines of a kind. The rest is counted: "the list holds the first of each kind".
+
+Not in the list: changes of devices that only announced themselves, of what sits between devices and was not read, and per-device lines on guest or unmarked networks. The list compares one read with the read before it. It keeps no history over several reads, you cannot pick the two reads, and no email or alert is sent about a change.
+
+The sentence above the list says how to read an empty list:
+
+| The tab says | Meaning |
+|--------------|---------|
+| "Nothing changed since the read of ..." | The two reads were compared and are the same |
+| "Nothing that could be compared changed since the read of ... What could not be compared is below." | A part could not be compared. It is under **Not compared** |
+| "This is the first read: nothing to compare yet." | There is no earlier read |
+| "What changed was not worked out for the read of ... That is not "nothing changed": the next read is compared with it." | The list was not made for this read |
+
+While a read is going on, the tab still shows the list of the last finished read, and says so.
+
+## Devices and the Network map
+
+Devices and the Network map lead to each other. No link shows you anything you could not already open.
+
+### From Devices to the Network map
+
+- **Network map**, among the actions of a gateway on Devices, on the gateway's own page and on the client's page, opens that client's map on that gateway.
+- **On the Network map**, under a service, opens the map on that service's device, with its ports and what is plugged into them. It is there when the service's address is a device that was read on the map. An address that was ticked and never read, or only found, has no such line.
+
+You see these links when you may open that client's Network map. A gateway that is in no client has no map, so it has no link. A computer that brings no network has none either.
+
+### From the Network map to Devices
+
+The card of a device on the map has a block **In Devices**. It lists the services that exist in Devices at that address behind that gateway, each with what it is (SSH, Web page, RDP, VNC, TCP or UDP). Click one and Devices opens on that service. You see the services you would see on Devices, and no others. Where there is none it says "No service at this address that you can open."
+
+**Open SSH, Open web page.** Beside a service that is SSH on port 22 or a web page, the card has **Open SSH** or **Open web page**, when you may open that service. It is the same as opening it on Devices: the terminal opens over the map and you sign in to the device yourself, and a web page opens in a new tab. A paused or expired service has no button. RDP, VNC and other services are opened from Devices. The login sets of the Network map are never used for this, and nothing is filled in for you.
+
+**Add a service.** If you may add services for that gateway, the block offers:
+
+- **Add a service for this address**, where you see no service at that address yet.
+- **Add another service**, where there is one and the last search saw another port answer there: SSH on 22, or a web page on 443 or 80.
+
+Either opens the usual form for a new service, with the gateway and the address filled in, the device's name as the name ("The name the device gives itself. Change it if you like."), and that type and port where a search saw one. Change anything you like. Nothing is added until you save the form. The form checks the address as it does when you type it yourself. After saving you are back on the map at that device.
+
+### Outages of the gateway
+
+Above a gateway's map, up to three lines say what outage history recorded for that gateway in the last 7 days, newest first, for example "This gateway was offline 02:10 to 02:40 on 10 Dec." When there were more, a last line counts them: "and 2 more in the last 7 days".
+
+The lines say only what was recorded:
+
+- "(at least 30 min)" where the end is only the latest contact ProxyLink knows of.
+- "already offline when recording began" where the start is not known.
+- "probably on our side" where many accounts went quiet together.
+
+No line does not mean the gateway was online the whole week. An outage is recorded when the gateway is silent for more than a few minutes, and only while ProxyLink's recorder is running. You see the lines when you may open that gateway's own page.
 
 ## When a device is not read
 
@@ -606,7 +761,10 @@ The full text is in the [Privacy Policy](https://proxylink.dev/privacy), under *
 
 - **Per device read:** its name, model, software version, serial number, when it last started and its management address. For a router also its own addresses on the client's networks.
 - **Per port:** its state, speed, VLANs, error counts and the port name people typed.
+- **PoE, per port of a Ruckus ICX or Cisco IOS switch:** whether PoE is switched on, whether the port powers a device, the watts it gives and has set aside, the power class of the device, and whether the switch reports a PoE fault (in ProxyLink's own word, never the switch's text). For the switch, its PoE budget. These are kept for every port, also on a guest network, like its link state.
+- **The name a Cisco switch gives a device it powers:** stored and shown only for a port whose untagged VLAN you marked as equipment. It is deleted from every stored read in the same step when that VLAN is marked guest, and is otherwise kept as long as the read it belongs to.
 - **Which device is connected to which**, and the problems found.
+- **What changed between two reads:** with every finished read, a list of what is different from the newest earlier read that ran to its end: which device, port and VLAN number, where a device hangs, whether a port is up and its speed, the counters, the errors found, how many hardware addresses a port held, the software and model words a switch gave, when a device restarted, and the sentence about a read that failed. For a device on a network you marked as equipment the list holds only a reference to its kept address, never the address itself: when that address is deleted, the line can no longer be shown. Where the device behind a network's gateway address changed, the list holds that gateway address. No device is asked anything for it, and it is deleted with the read it belongs to.
 - **The router's hardware (MAC) address**, with the switch port and network where it is seen, on every network.
 - **Device addresses (MAC) on the networks you marked as equipment**, with the port they are seen on. On guest and unmarked networks only how many there were. The maker shown beside an address is looked up from the address when the page is drawn. It is not stored.
 - **The IP address a kept device had at a read**, with the time of that read: only for a device whose hardware address is kept on a network you marked as equipment, only inside the networks of the client's gateway, and only the last one. It is deleted with the kept hardware address, after your team's device history period, and when a later read finds that address on another device, finds two addresses for the device, or finds the device on a network that is not marked as equipment. The name a scan saw at that address is not stored again for the map: it is read from your team's device history when the page is drawn.
@@ -625,3 +783,5 @@ You need your client's authorisation before you turn the Network map on for them
 ## Ask your AI assistant
 
 If you [connected your AI assistant](/integrations/ai-assistant), it can read the stored map: how a client's switches are connected, where a switch hangs, what could not be placed, where devices reach each other through something that was not read, which devices were only heard and have no place, and the problems found. It reads the last map and never starts a read. It never receives a login.
+
+It can also read what changed since the read before. It gets that list without any hardware or IP address of a plugged-in device: a kept device is named by its maker only, and how many hardware addresses a port held is not given. The gateway address of a network whose router changed is given. About PoE it gets three numbers per switch: how many ports power a device, the watts, and the budget. It never gets the name a switch gives a device it powers.
