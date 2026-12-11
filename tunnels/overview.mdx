@@ -91,7 +91,11 @@ A service's box is named by what it is: **Web page**, **Terminal**, **Remote des
 
 **By network** and **By tag**, on a gateway's line, choose how the map is drawn. By network, a gateway heads its networks. By tag, it heads the tags its services carry, with **Untagged** for the rest. A tag's box selects like any other: its square says how many devices and services are under it.
 
-The tags in the row above the map filter instead: click one and only the services with that tag stay on the map.
+The tags in the row above the map filter instead: click one and only the services with that tag stay on the map. On a wide screen the row wraps to up to three rows. When the tags still do not fit, the third row ends with **+N more**, which opens the rest. On a phone the tags stay one row that you swipe.
+
+### The order on the map
+
+Devices under a network, and under a tag, are in address order, by number: 10.0.0.9 comes before 10.0.0.10. An address that is not an IPv4 address comes after them. The services of one device are in port order. The order stays the same each time the page refreshes.
 
 ### Add a service
 

@@ -83,6 +83,8 @@ What it found and nobody ticked is in the **Discovered** tab, as **Discovered de
 
 Switches and routers are listed first. Addresses that answered SSH and do not look like network equipment (computers, phones, access points) are folded behind one line, for example "12 more addresses answered SSH and do not look like network equipment". They keep their tick boxes, because a switch can answer like a computer.
 
+Click a Discovered address to open its card: what the search saw there, the tick, and how it is read. Where reading over SNMP is switched on for your account, an owner or manager also finds **Read over SNMP…** at the end of every Discovered row that may be read that way, also on an address added by hand. It is not offered on an address that only announced itself and that no search saw. Where the client has no SNMP login yet, it leads to making one first.
+
 A device you know of that the search did not list can be added under **+ Add addresses by hand**: one address per line, as the address is on the client's own network, up to 50 at a time.
 
 ### Which rows have a tick box
@@ -240,7 +242,9 @@ Discover network never changes the map by itself. It only adds rows under **Disc
 
 Each box is one device. The router is on top, and each device hangs under the one its uplink goes to.
 
-**The band of a box** is its maker's colour, with the maker on the left and the model on the right. The colours are fixed and the same for every client: MikroTik, Ruckus, Cisco and Dell each have their own, and every other maker shares one. The colour says who made the device. It does not say that ProxyLink can read it.
+**The band of a box** is its maker's colour, with the maker on the left and the model on the right. The colours are fixed and the same for every client. Seventeen makers have their own: MikroTik, Ruckus, Cisco, Dell, Fortinet, HPE Aruba, Ubiquiti, Juniper, TP-Link, Netgear, D-Link, Zyxel, Huawei, Extreme, Palo Alto, Sophos and Synology. Every other maker shares one neutral colour. Some makers share a family of colours and differ in lightness, so the band always says the maker's name in words too. The legend lists only the makers that are on this map, with "Any other maker" last when a box wears the neutral band.
+
+The colour says who made the device. It does not say that ProxyLink can read it. The maker is worked out from how the device was read, from what it says about itself (its SNMP identity, its model and software words), or from what a search saw. What a device says about itself is not proof of what it is.
 
 **A dashed box** was not read. Its card says what is known about it and why.
 
@@ -257,6 +261,15 @@ Each box is one device. The router is on top, and each device hangs under the on
 | Red | A link with an error |
 
 **The lights** on a box: green is up, dark is down, red is an error. A red number on a box counts its ports with an error.
+
+<Note>
+Where reading over SNMP is switched on for your account, two more cases are drawn:
+
+- **A router or firewall read over SNMP version 3 at the switches' gateway address is the top of the map**, for example a FortiGate. Being reached at an address does not prove the device holds it, so this is done only when all of these hold: the device was read over SNMP version 3, not version 2c; a device read with proof names that address as its gateway; no read device says the address is its own; the device itself listed no address of its own; it holds no MAC table, so it is a router and not a switch; and where a switch's table resolves the address, it resolves it to this device's own hardware address. The switches then hang under it only where their tables show on which port they reach it.
+- **A switch read over SNMP version 2c is placed by the switch above it** where its own table does not show its way up. That happens only where one switch read with proof holds the address the version 2c switch says is its own, on one port, on a network marked as equipment on that switch. The line is dashed and reads "the device above holds its address on this port; only that switch's word places it here, and something we did not read may sit between". It is never a proven cable, and nothing is hung under the version 2c switch because of it.
+
+Of a device's addresses and routes, SNMP asks only for the device's own addresses, with the interface and network of each, and for where it sends what it does not know. Some firewalls answer that only in the newer tables (IP-MIB and IP-FORWARD-MIB). ProxyLink asks those only when the older tables gave nothing. From the route table it looks at sixteen rows at most and reads only the default route; the other rows are not stored, and no address from it outside the networks of the client's gateway is stored. The newer tables have not yet been seen answering on a real device.
+</Note>
 
 **Move the boxes.** Drag a box to move it. It snaps to a grid and stays there for everyone in your team. A box you drop on another goes to the nearest free place. **Tidy layout** forgets the saved places and draws the tree again. **+**, **−** and **Fit** zoom.
 
@@ -399,12 +412,31 @@ About the list:
 
 **An IP address under a hardware address.** The panel can show the IP address a listed device had, with the day of the read that gave it: "10.0.5.23 (at the read of 9 Dec 2026)". It is the address the device had at that read, not a promise about today. When later reads saw the device and could not say its address again, the older address stays, in lighter ink, with its date.
 
-- ProxyLink asks no device for it. It comes from the address table of a device that routes the network and that the map reads: a Layer 3 switch, or a MikroTik router on RouterOS. A switch that only forwards (Layer 2) does not know the addresses of what is plugged into it.
-- If no device that was read routes, the panel says "No IP address: no device that was read routes this network."
-- If the VLAN is not marked as equipment on one of the devices that were read, the panel names that as a possible reason: "No IP address. VLAN 20 is not marked as equipment on "core-1"; if that device sees this one, that is why." If it does, mark the VLAN there and read again.
-- An address is shown only for a device on a network you marked as equipment, on every read device that sees it, and only where it is inside the networks of the client's gateway. It is not shown when the read found two addresses for one device or one address for two devices, or when the device is also seen on a network that is not marked as equipment.
+- ProxyLink asks no device for it. It comes from the address table of a device that routes the network and that the map reads with proof: a Layer 3 switch, a MikroTik router on RouterOS, or a router read over SNMP version 3. A switch that only forwards (Layer 2) does not know the addresses of what is plugged into it.
+- An address is shown only for a device on a network you marked as equipment, on every read device that sees it. It is not shown when the read found two addresses for one device or one address for two devices, or when the device is also seen on a network that is not marked as equipment.
+- The address must be inside the networks of the client's gateway, or inside a private network that the client's router says is connected to it on its local side. See below.
 - Only the last address is kept, with its date. A later read that finds another address for the device replaces it.
 - Where reading over SNMP is switched on for your account: nothing is taken from the address table of a device read over SNMP version 2c.
+
+**An address outside the gateway's networks.** A client's router often has local networks that the gateway does not bring, for example a camera network. A device there can still show its address, marked "outside the networks this gateway brings". That is done only when all of these hold:
+
+- The router is the router at the top of the map, read with proof, and the address comes from that router's own table. Today only a router read over SNMP version 3 tells ProxyLink its routes in this way, so only such a router gives these addresses. A router read over SSH does not, yet.
+- The router says the network is directly connected to it, and it is a private network.
+- At that read the router said by which of its connections each of its routes to the internet leaves. A network that one of those routes leaves by, or that holds its next hop, is never used. A connection to a second provider that the router does not list as a route at that read is not recognised by this rule.
+
+No scan name is shown beside such an address, and it is never given to an AI assistant.
+
+**When a port shows no IP address, it says why**, most certain reason first, and what to do. For example:
+
+| The panel says | What it means |
+|----------------|---------------|
+| "No IP address: nothing we read routes this network. The router this device uses is 192.168.237.1, which is not read. Tick it under Discovered and read again: it may then give them." | The router was not read. The words name it and the step that may help: tick it, add it under **Setup**, or read it over SNMP |
+| "... was read over SNMP v2c, and we do not take addresses from a device read that way. Over SNMP v3 we can." | The device that routes the network was read over SNMP version 2c |
+| "No IP address: "core-1" routes this network, and its address table was not read at the last read." | The router was read, and its table did not come |
+| "No IP address at the last read: "core-1" routes this network, and its address table gave none that could be kept for this device. A table holds only what the device talked to lately." | The table came and did not hold this device in a way that may be kept |
+| "No IP address. VLAN 20 is not marked as equipment on "core-1"; if that device sees this one, that is why." | A possible reason. If it does, mark the VLAN there and read again |
+
+The words never promise that a read will give an address. Where the router can only be read over SNMP and the client has no SNMP version 3 login, they say that one is needed. Where the router holds addresses of devices of this switch that are outside the gateway's networks and may not be kept, the panel counts them. A device that routes nothing itself and whose router nobody read says this once on its card, above the ports.
 
 **The name a scan saw.** If your team keeps [device history](/monitoring/network-changes), the panel can add what a scan saw: `a scan on 9 Dec 2026 saw "NVR-LOBBY" at that address`. That is the name a scan of this gateway saw at that address within a day of the read. When the scans of that day saw two different names or two different devices there, nothing is shown. With DHCP another device may have had the address that day, so read it as a hint. The map never names a device from it, and it is shown only to the people who may see that gateway's scans.
 
@@ -767,9 +799,10 @@ The full text is in the [Privacy Policy](https://proxylink.dev/privacy), under *
 - **What changed between two reads:** with every finished read, a list of what is different from the newest earlier read that ran to its end: which device, port and VLAN number, where a device hangs, whether a port is up and its speed, the counters, the errors found, how many hardware addresses a port held, the software and model words a switch gave, when a device restarted, and the sentence about a read that failed. For a device on a network you marked as equipment the list holds only a reference to its kept address, never the address itself: when that address is deleted, the line can no longer be shown. Where the device behind a network's gateway address changed, the list holds that gateway address. No device is asked anything for it, and it is deleted with the read it belongs to.
 - **The router's hardware (MAC) address**, with the switch port and network where it is seen, on every network.
 - **Device addresses (MAC) on the networks you marked as equipment**, with the port they are seen on. On guest and unmarked networks only how many there were. The maker shown beside an address is looked up from the address when the page is drawn. It is not stored.
-- **The IP address a kept device had at a read**, with the time of that read: only for a device whose hardware address is kept on a network you marked as equipment, only inside the networks of the client's gateway, and only the last one. It is deleted with the kept hardware address, after your team's device history period, and when a later read finds that address on another device, finds two addresses for the device, or finds the device on a network that is not marked as equipment. The name a scan saw at that address is not stored again for the map: it is read from your team's device history when the page is drawn.
+- **The IP address a kept device had at a read**, with the time of that read: only for a device whose hardware address is kept on a network you marked as equipment, only inside the networks of the client's gateway or inside a private network the client's router says is connected to it on its local side, and only the last one. It is deleted with the kept hardware address, after your team's device history period, and when a later read finds that address on another device, finds two addresses for the device, finds the device on a network that is not marked as equipment, or finds the address in a network where it may no longer be kept. ProxyLink also keeps numbers about those tables, such as how many kept devices had an address outside the gateway's networks at the last read. No device and no address is in those numbers. The name a scan saw at that address is not stored again for the map: it is read from your team's device history when the page is drawn.
 - **How you marked each VLAN:** the VLAN number, guest or equipment, who chose and when. A choice made for a gateway is kept while the client exists and that gateway stays with it, and is applied to a switch, or a VLAN on a switch, that a later read brings behind that gateway.
-- **A device that only announced itself:** its name, model, software version and address as it announces them, and the port it was heard on. Its hardware address is not stored.
+- **A device that only announced itself:** its name, model, software version and address as it announces them, and the port it was heard on, for a MikroTik that announced itself to a device that was read. Its hardware address is not stored.
+- **Names devices announce:** the name a switch or the router announces on the port that connects it to a switch that was read, and only where that device was read in the same read. Other names that devices announce on the switches' other ports are not stored.
 - **What your people type and do on the page:** the **Location** typed for a device, where its box was placed on the map, and who started or stopped a search of the client's network.
 - **Logins:** up to three per client, each with the maker it is for when you chose one. Encrypted, never shown. Where reading over SNMP is switched on for your account, also up to three SNMP logins per client.
 - **Per address, about signing in:** which login worked, which logins it refused and in how many reads, how many sign-ins it refused since it last signed in and when it last refused one (numbers and a time, never a password), the identification the device sends before sign-in, and when the Network map last opened a connection to a MikroTik device.
@@ -783,5 +816,9 @@ You need your client's authorisation before you turn the Network map on for them
 ## Ask your AI assistant
 
 If you [connected your AI assistant](/integrations/ai-assistant), it can read the stored map: how a client's switches are connected, where a switch hangs, what could not be placed, where devices reach each other through something that was not read, which devices were only heard and have no place, and the problems found. It reads the last map and never starts a read. It never receives a login.
+
+It can also ask about one device and its ports, as the card and the port panel show them: state, speed, duplex, MTU, LAG, VLANs, error counts, PoE numbers with class and fault, the description people typed, what is at the other end of a connection, and, on the networks your team marked as equipment, the hardware addresses plugged in with their maker and why the page shows them without an IP address. It can search the map like **Find a device**: by hardware address, a device's name, model, serial or location, a port's description, "vlan 20" or a maker. It cannot search by the IP address of a plugged-in device or by a name a scan saw. And it can read the **Setup** state: what the next read will do with each address and why, naming a login set only by its letter, how each VLAN is marked, the Discovered addresses nobody ticked with what each probably is, and the last search in numbers.
+
+It never gets a sign-in, a user name or anything else in a login set, the IP address a read gave a plugged-in device, the name a scan saw at an address, a hardware address on a network not marked as equipment, the name a switch gives a device it powers, any other name a device announces on a port for computers, or how many hardware addresses a port held on networks not marked as equipment.
 
 It can also read what changed since the read before. It gets that list without any hardware or IP address of a plugged-in device: a kept device is named by its maker only, and how many hardware addresses a port held is not given. The gateway address of a network whose router changed is given. About PoE it gets three numbers per switch: how many ports power a device, the watts, and the budget. It never gets the name a switch gives a device it powers.
