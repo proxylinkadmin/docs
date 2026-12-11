@@ -95,6 +95,32 @@ Limits:
 - A search that has waited 10 minutes for its turn is not started, and says so.
 - The search finds what answers on SSH, telnet or web. A device that answers on none of them is not listed. Add it by hand.
 
+### Read what was found
+
+After a search, the **Setup** tab says how many found devices look like network equipment and are not read yet, for example "2 found devices look like network equipment and are not read yet." **Read what was found** opens one list of every found address of the gateway. You tick, type each password once, and press one button. Only an owner or manager sees it.
+
+The list is in groups:
+
+| Group | What is in it | Ticked for you |
+|-------|---------------|----------------|
+| **We can read these over SSH** | A search, or an earlier read, saw SSH answer at each address | Only the ones that answered the search on SSH as a maker ProxyLink reads (Ruckus ICX, Cisco IOS, MikroTik RouterOS), before any sign-in. The others say what they rest on, for example a maker named only by the device's web page |
+| **These say they are network equipment; we did not see it ourselves** | A search saw SSH answer there. What says "switch" or "router" is only what the device or a neighbour says | None. Tick the ones you know |
+| **Not read** | Computers, devices ProxyLink has no reader for, and addresses that only announced themselves. Each says why | Nothing can be ticked here, and nothing is sent to these |
+
+For each maker you choose which login set with a password goes to its newly ticked devices, and type that password once. Key login sets go to them with nothing typed. A newly ticked address gets at most one login with a password from this list.
+
+Before anything is sent, the box **What is sent, and to which addresses** names every address and what goes to it. Then one button, for example **Tick and read 5 devices**, ticks the addresses and starts the read.
+
+- It is all or nothing. If a password is wrong, an address is no longer what the list showed, a login changed meanwhile, a read or a search of the gateway is going on, or a read of it ended less than a minute ago, nothing is ticked and nothing is read.
+- A password typed in this list goes only to the addresses ticked in it.
+- One step ticks at most 30 addresses. Read the rest afterwards.
+- A device chooses what it answers. An address that answers as something it is not receives the login offered to it, so untick what you do not know.
+- An address that answers like a computer and is a switch can still be ticked under **Discovered**.
+
+<Note>
+Where reading over SNMP is switched on for your account, the list has a fourth group, **Read over SNMP**: devices with no SSH that ProxyLink can read, such as a MikroTik switch on SwOS. One is ticked for you only when it answered the search's own SNMP question as network equipment. You choose the SNMP login and type its community (SNMP v3: its authentication passphrase) once for the addresses ticked there, at most 20 in one step. Over SNMP v2c the community travels unencrypted, and nothing proves who answers. An address that only says it is a switch (it announced itself, and no search saw what it is) can be ticked there only when the community is "public". An address where another device answered at the last read is not in the list's groups: accept it on its own row. Such a client can have up to three SNMP logins (A, B and C), for example "public" on small switches and an SNMP v3 user on the core. Saving another community or passphrase for a login takes that login off the addresses read with it, until it is typed for them again.
+</Note>
+
 ## Login sets
 
 A login set is the user ProxyLink signs in with. A client has up to three: **set A**, **set B** and **set C**. Sets B and C are for the devices that refuse the others. A client with two makers usually needs two.
@@ -357,6 +383,17 @@ About the list:
 - A port that leads to a place that was not read, to the router or to a device that was only heard lists what is plugged in as well, beside **connected to**.
 - After you mark a VLAN as equipment, the addresses appear with the next read.
 
+**An IP address under a hardware address.** The panel can show the IP address a listed device had, with the day of the read that gave it: "10.0.5.23 (at the read of 9 Dec 2026)". It is the address the device had at that read, not a promise about today. When later reads saw the device and could not say its address again, the older address stays, in lighter ink, with its date.
+
+- ProxyLink asks no device for it. It comes from the address table of a device that routes the network and that the map reads: a Layer 3 switch, or a MikroTik router on RouterOS. A switch that only forwards (Layer 2) does not know the addresses of what is plugged into it.
+- If no device that was read routes, the panel says "No IP address: no device that was read routes this network."
+- If the VLAN is not marked as equipment on one of the devices that were read, the panel names that as a possible reason: "No IP address. VLAN 20 is not marked as equipment on "core-1"; if that device sees this one, that is why." If it does, mark the VLAN there and read again.
+- An address is shown only for a device on a network you marked as equipment, on every read device that sees it, and only where it is inside the networks of the client's gateway. It is not shown when the read found two addresses for one device or one address for two devices, or when the device is also seen on a network that is not marked as equipment.
+- Only the last address is kept, with its date. A later read that finds another address for the device replaces it.
+- Where reading over SNMP is switched on for your account: nothing is taken from the address table of a device read over SNMP version 2c.
+
+**The name a scan saw.** If your team keeps [device history](/monitoring/network-changes), the panel can add what a scan saw: `a scan on 9 Dec 2026 saw "NVR-LOBBY" at that address`. That is the name a scan of this gateway saw at that address within a day of the read. When the scans of that day saw two different names or two different devices there, nothing is shown. With DHCP another device may have had the address that day, so read it as a hint. The map never names a device from it, and it is shown only to the people who may see that gateway's scans.
+
 Everyone who may see the client's map sees these addresses, engineers included.
 
 ## VLANs: equipment or guest
@@ -563,13 +600,14 @@ The full text is in the [Privacy Policy](https://proxylink.dev/privacy), under *
 - **Which device is connected to which**, and the problems found.
 - **The router's hardware (MAC) address**, with the switch port and network where it is seen, on every network.
 - **Device addresses (MAC) on the networks you marked as equipment**, with the port they are seen on. On guest and unmarked networks only how many there were. The maker shown beside an address is looked up from the address when the page is drawn. It is not stored.
+- **The IP address a kept device had at a read**, with the time of that read: only for a device whose hardware address is kept on a network you marked as equipment, only inside the networks of the client's gateway, and only the last one. It is deleted with the kept hardware address, after your team's device history period, and when a later read finds that address on another device, finds two addresses for the device, or finds the device on a network that is not marked as equipment. The name a scan saw at that address is not stored again for the map: it is read from your team's device history when the page is drawn.
 - **How you marked each VLAN:** the VLAN number, guest or equipment, who chose and when. A choice made for a gateway is kept while the client exists and that gateway stays with it, and is applied to a switch, or a VLAN on a switch, that a later read brings behind that gateway.
 - **A device that only announced itself:** its name, model, software version and address as it announces them, and the port it was heard on. Its hardware address is not stored.
 - **What your people type and do on the page:** the **Location** typed for a device, where its box was placed on the map, and who started or stopped a search of the client's network.
-- **Logins:** up to three per client, each with the maker it is for when you chose one. Encrypted, never shown.
+- **Logins:** up to three per client, each with the maker it is for when you chose one. Encrypted, never shown. Where reading over SNMP is switched on for your account, also up to three SNMP logins per client.
 - **Per address, about signing in:** which login worked, which logins it refused and in how many reads, how many sign-ins it refused since it last signed in and when it last refused one (numbers and a time, never a password), the identification the device sends before sign-in, and when the Network map last opened a connection to a MikroTik device.
 - **How each map was worked out:** with each finished map ProxyLink keeps a record for its own fault-finding: how each device was read, how long it took, whether its tables came whole, on which port each switch saw or heard a device that is on your list or shown with the map, and which rule placed or did not place each device. It holds no hardware address, and about any device that is not on the list only how many there were. It is shown on no page and is not given to an AI app. ProxyLink's staff read it when they look for a fault in the map. It is kept with the map it belongs to and deleted with it.
-- **Never:** a device's configuration, its log lines (they are counted for port changes and not stored), a device's own table of addresses (it is used while the map is drawn), or a MikroTik's user list (it is read only to tell you whether the stored login could change the router).
+- **Never:** a device's configuration, its log lines (they are counted for port changes and not stored), the rest of a device's own table of addresses (it is used while the map is drawn, and only the IP address described above is kept from it), or a MikroTik's user list (it is read only to tell you whether the stored login could change the router).
 
 Readings are deleted after your team's device history period, at least 30 days. The newest reading of each ticked device and the latest map are kept while the client exists. The readings of an address you unticked are deleted after the same period. A device you remove is deleted with what was read from it. The logins and devices are deleted with the client.
 

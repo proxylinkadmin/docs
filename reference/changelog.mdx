@@ -5,6 +5,12 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Network map: read what was found in one step, and the IP address on a port** (11 December 2026)
+- **Read what was found.** After **Discover network**, the **Setup** tab says how many found devices look like network equipment and are not read yet. One list shows every found address of the gateway in groups: the ones a search saw answer on SSH as a maker ProxyLink reads are ticked for you, the ones that only say they are network equipment are listed and not ticked, and the rest says why it is not read. You type each password once, the list names every address and what is sent to it, and one button ticks them and starts the read. If anything is no longer as the list showed it, nothing is ticked and nothing is read. For an owner or manager.
+- A port's panel can show, under a hardware address, **the IP address the device had at a read**, with that read's day: "10.0.5.23 (at the read of 9 Dec 2026)". It comes from the address table of a device that routes the network and that the map reads. It is kept only for a device on a network you marked as equipment, and only the last one. When there is none, the panel says why.
+- Where your team keeps device history, the panel can add the name a scan saw at that address within a day of the read, with the scan's date. It is a hint about the address, not the device's name.
+- See [Network Map](/monitoring/network-map).
+
 **Network map: one decision per VLAN, three login sets, and a place that was not read** (11 December 2026)
 - **Guest or equipment is decided once per VLAN number for a whole gateway.** The list is in **Setup**, under the login sets. One choice counts for every switch of the gateway that has the VLAN, and for a switch or a VLAN that a later read brings. A switch that names the VLAN as a guest network is left out, and you are asked about it by name. **Mark as equipment every VLAN whose name says so** shows the list first. One switch can still be set differently on its card. Nothing is marked for you.
 - If a VLAN marked as equipment is later named as a guest network on a switch, the list and that switch's card say so in red. A read refreshes the names and never changes a mark.
