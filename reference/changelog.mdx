@@ -5,6 +5,14 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Network map: Setup in four steps** (11 December 2026)
+- The **Setup** tab is four numbered steps, in the order you work: **1 Find the devices**, **2 How we sign in**, **3 Which networks hold equipment**, **4 Read**. Each is folded to one line that says where it stands, for example "Searched 10 Dec: 16 found" or "2 marked equipment, 1 guest, 9 unmarked". The step to do next is open, and your browser remembers the ones you open and fold yourself. Nothing a step does has changed.
+- The read button stays at the foot of the tab, with one line about the next read.
+- Each login set is folded behind one line: how it signs in, which maker it is for, and on how many devices it worked.
+- A port's panel no longer names a command where a value is missing. It says "not read: the device refused that part of the read", and **which part** under it names the command.
+- Where reading over SNMP is switched on for your account: the card of a device that reads well over SSH no longer has a line about SNMP.
+- See [Network Map](/monitoring/network-map).
+
 **Network map: read what was found in one step, and the IP address on a port** (11 December 2026)
 - **Read what was found.** After **Discover network**, the **Setup** tab says how many found devices look like network equipment and are not read yet. One list shows every found address of the gateway in groups: the ones a search saw answer on SSH as a maker ProxyLink reads are ticked for you, the ones that only say they are network equipment are listed and not ticked, and the rest says why it is not read. You type each password once, the list names every address and what is sent to it, and one button ticks them and starts the read. If anything is no longer as the list showed it, nothing is ticked and nothing is read. For an owner or manager.
 - A port's panel can show, under a hardware address, **the IP address the device had at a read**, with that read's day: "10.0.5.23 (at the read of 9 Dec 2026)". It comes from the address table of a device that routes the network and that the map reads. It is kept only for a device on a network you marked as equipment, and only the last one. When there is none, the panel says why.

@@ -35,7 +35,7 @@ Before any login is sent, ProxyLink looks at how the device answers on SSH. If t
 ProxyLink runs show and print commands only. It never changes a device and never reads its configuration.
 
 <Note>
-A device that has only a web page and no SSH, such as a MikroTik switch on SwOS, could only be read over SNMP. Reading over SNMP is not open to every account yet. Where it is not, the page says so: "Reading over SNMP is not switched on for this account yet." The line is under the login sets in **Setup**, and on a device that could only be read that way.
+A device that has only a web page and no SSH, such as a MikroTik switch on SwOS, could only be read over SNMP. Reading over SNMP is not open to every account yet. Where it is not, the page says so: "Reading over SNMP is not switched on for this account yet." The line is in step 2 of **Setup**, under the login sets, and on a device that could only be read that way.
 </Note>
 
 ## Who can do what
@@ -51,13 +51,22 @@ Ticking an address is a decision about where a stored login is sent. That is why
 ## Set it up
 
 1. Open **Network map** and choose the **Client**. If the client has more than one gateway, choose the gateway.
-2. Open the **Setup** tab of the panel beside the map.
-3. Press **Discover network**. See [Discover network](#discover-network) below.
-4. Under **How we sign in**, fill in a login set. See [Login sets](#login-sets).
-5. Tick the devices to read, in the **Discovered** tab. Before the first read each discovered device also has a tick box on its box on the map.
-6. Read the list above the read button. It says what the read will do with every ticked address. See [Before you press Read](#before-you-press-read).
-7. Press **Read N devices now**. A login set with a password asks you to type that password again for the addresses you just ticked.
-8. After the first read, mark the VLANs that hold the client's own equipment, in the **Setup** tab. Until you do, every port shows counts only. See [VLANs: equipment or guest](#vlans-equipment-or-guest).
+2. Open the **Setup** tab of the panel beside the map. It has four numbered steps, in the order you work:
+
+| Step | What you do there |
+|------|-------------------|
+| **1 Find the devices** | Press **Discover network**, then **Read what was found**. Or add addresses by hand. See [Discover network](#discover-network) |
+| **2 How we sign in** | Fill in a login set. See [Login sets](#login-sets) |
+| **3 Which networks hold equipment** | After the first read, mark the VLANs that hold the client's own equipment. Until you do, every port shows counts only. See [VLANs: equipment or guest](#vlans-equipment-or-guest) |
+| **4 Read** | See what the next read will do with every ticked address, and which ticked addresses the last read did not read. See [Before you press Read](#before-you-press-read) |
+
+3. Press **Read N devices now**, at the foot of the tab. A login set with a password asks you there to type that password again for addresses you ticked by hand.
+
+A step is folded to one line that says where it stands, for example "Searched 10 Dec: 16 found", "Set A: password, any maker, worked on 3 · SNMP login A", "2 marked equipment, 1 guest, 9 unmarked" or "7 will be read". Click a step to open or fold it. The step to do next is open when you come to the tab: step 1 until a search was made and while found devices wait to be read, step 2 while the client has no login, step 3 after the first read while no VLAN is marked, and step 4 otherwise. Your browser remembers which steps you opened and folded yourself.
+
+The read button and one line about the next read ("5 will be read, 2 will not") stay at the foot of the tab, whichever step is open.
+
+You can also tick devices one by one, in the **Discovered** tab. Before the first read each discovered device also has a tick box on its box on the map.
 
 The first read turns the Network map on for that client. The map lights up as each device is read.
 
@@ -123,7 +132,7 @@ Where reading over SNMP is switched on for your account, the list has a fourth g
 
 ## Login sets
 
-A login set is the user ProxyLink signs in with. A client has up to three: **set A**, **set B** and **set C**. Sets B and C are for the devices that refuse the others. A client with two makers usually needs two.
+A login set is the user ProxyLink signs in with. A client has up to three: **set A**, **set B** and **set C**. Sets B and C are for the devices that refuse the others. A client with two makers usually needs two. They are in step **2 How we sign in** of **Setup**. Each set is folded behind one line that says how it signs in, which maker it is for and on how many devices it worked: click the line to open its form.
 
 | Kind | What you do | What is stored |
 |------|-------------|----------------|
@@ -182,7 +191,7 @@ On a MikroTik the device's card says when the login used can do more than read (
 
 ## Read network
 
-**Read network**, on the bar above the map, signs in to the ticked devices and reads them, one device at a time. When a new tick or an untick still waits for your decision, the button opens **Setup** instead, where the same read is **Read N devices now**.
+**Read network**, on the bar above the map, signs in to the ticked devices and reads them, one device at a time. When a new tick or an untick still waits for your decision, the button opens **Setup** instead, where the same read is **Read N devices now**, at the foot of the tab.
 
 - The line above the map says how far it is: "Reading 3 of 8, one device at a time", then "Read" with the time and how many devices were read.
 - MikroTik devices are dialled about a minute apart, after the other devices. Many MikroTik firewalls block an address that opens several SSH connections within a minute, and that address is the way in to the site. A client with several MikroTik devices takes a few minutes.
@@ -198,7 +207,7 @@ On a MikroTik the device's card says when the login used can do more than read (
 
 ### Before you press Read
 
-Above the read button, **Setup** says what the next read will do with every ticked address. The first line sums it up, for example "8 devices will be read." or "5 will be read, 4 will not: see why below." Open it to see each address. When something will not be read, the list is open already, and the same line stands on the bar above the map.
+Step **4 Read** of **Setup** says what the next read will do with every ticked address. The first line sums it up, for example "8 devices will be read." or "5 will be read, 4 will not: see why below." Open it to see each address. When something will not be read, the list is open already, and the same line stands on the bar above the map.
 
 | Group | What is in it |
 |-------|---------------|
@@ -222,7 +231,7 @@ The list is made from the addresses as they are now. A device that turns out to 
 |-------------|-------|
 | Find devices on a network you have not looked at, or after equipment was added | **Discover network** |
 | See the state of ports, cables and errors as they are now | **Read network** |
-| Read a device that was just ticked | **Read N devices now** in **Setup** |
+| Read a device that was just ticked | **Read N devices now**, at the foot of **Setup** |
 | Read again after you fixed a login or a cable | **Read network** |
 
 Discover network never changes the map by itself. It only adds rows under **Discovered**. The map changes when a read finishes.
@@ -361,8 +370,8 @@ Under them are the errors found on that port.
 **When a fact is missing, the panel says why** and never just "unknown". For example:
 
 - "not read from RouterOS yet": on a MikroTik, speed, error counts and link-down counts are not read yet.
-- "not read: the device refused "show logging"": the user on the device may not run that command.
-- "not read: the read ran without enable, one page at a time, and stopped before ...": on a Ruckus ICX read without enable.
+- "not read: the device refused that part of the read": the user on the device may not run one of the commands. **which part**, under the sentence, names the command.
+- "not read: the read ran without enable, one page at a time, and stopped before that part": on a Ruckus ICX read without enable.
 - "the device did not say": the device was asked and gave nothing for this port.
 
 **What is plugged in** depends on how the port's VLAN is marked:
@@ -407,7 +416,7 @@ Nothing is marked for you. An unmarked VLAN reads "unmarked, so guest". Until a 
 
 ### Once for the whole gateway
 
-After the first read, open **Setup**. Under the login sets is the list **VLANs of (gateway): guest or equipment**. Every VLAN number that the switches of that gateway have is listed once, with:
+After the first read, open **Setup** and its step **3 Which networks hold equipment**. It holds the list **VLANs of (gateway): guest or equipment**. Every VLAN number that the switches of that gateway have is listed once, with:
 
 - the name the switches give it now, for example "CAMERAS", or "CAMERAS +2 other names" when the switches name it differently,
 - how it is marked, for example "equipment on 13 switches, guest on 1" or "unmarked on 2 switches, so guest",
@@ -545,7 +554,7 @@ Things to know when you read an error:
 
 ## When a device is not read
 
-The state is on the device's box and card. The list **ticked, not read**, under the map and in the **Setup** tab, has every ticked device that was not read, each with the reason and an **Untick** button.
+The state is on the device's box and card. The list **ticked, not read**, under the map and in step 4 of the **Setup** tab, has every ticked device that was not read, each with the reason and an **Untick** button.
 
 | State | Meaning | What to do |
 |-------|---------|------------|
@@ -559,7 +568,7 @@ The state is on the device's box and card. The list **ticked, not read**, under 
 | **Its SSH key changed** | The device shows another SSH key than at the first read. Nothing is sent to it | If you know why (a new device, a new key made on it), an owner or manager presses **Accept the new key** on its card. If you do not know why, find out first |
 | **Read stopped** | The read began and did not finish | Read again |
 | **Paused** | The device was left out of this read, and the line under it says why. For example it is another address of a device already read, or it refused four sign-ins since it last signed in (a MikroTik: three) | For refusals: save a login set, then read |
-| **Not read** | The device was not tried in the last read. The line under it says why, for example the read was never started, the read did not get to it ("Not reached in this read"), or no login set may go to it | Read again. The list above the read button in **Setup** says beforehand what will not be tried and why |
+| **Not read** | The device was not tried in the last read. The line under it says why, for example the read was never started, the read did not get to it ("Not reached in this read"), or no login set may go to it | Read again. Step 4 of **Setup** says beforehand what will not be tried and why |
 | **Waiting**, **Reading…** | The read is on its way | Nothing |
 
 **SSH refused**, **No SSH session** and **Not reachable** are three different things. With the first two, something answered at the address. With the third, nothing did.
@@ -584,7 +593,7 @@ An owner or manager takes a device off the reads in two ways. Both are on the de
 **Untick** is in three places:
 
 - On the card of a ticked device, read or not.
-- Beside each address in the list **ticked, not read**, under the map and in **Setup**.
+- Beside each address in the list **ticked, not read**, under the map and in step 4 of **Setup**.
 - As **Untick the N that cannot be read**, at the top of that list. It unticks every address that answered and is not a device ProxyLink reads. It leaves the addresses that did not answer: those may be switches that were down.
 
 Before it acts, Untick says what is kept and what is forgotten, and asks you to confirm. Everyone in your team sees the change. It is written in the audit log as "address unticked on the network map".
