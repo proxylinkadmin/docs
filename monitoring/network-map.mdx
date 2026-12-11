@@ -62,7 +62,7 @@ Ticking an address is a decision about where a stored login is sent. That is why
 
 3. Press **Read N devices now**, at the foot of the tab. A login set with a password asks you there to type that password again for addresses you ticked by hand.
 
-A step is folded to one line that says where it stands, for example "Searched 10 Dec: 16 found", "Set A: password, any maker, worked on 3 · SNMP login A", "2 marked equipment, 1 guest, 9 unmarked" or "7 will be read". Click a step to open or fold it. The step to do next is open when you come to the tab: step 1 until a search was made and while found devices wait to be read, step 2 while the client has no login, step 3 after the first read while no VLAN is marked, and step 4 otherwise. Your browser remembers which steps you opened and folded yourself.
+A step is folded to one line that says where it stands, for example "Searched 10 Dec: 16 found", "Set A: password, any maker, worked on 3 · SNMP login A", "2 marked equipment, 1 guest, 9 unmarked" or "7 will be read". Click a step to open or fold it. The step to do next is open when you come to the tab: step 1 until a search was made and while found devices wait to be read, step 2 while the client has no login, step 3 after the first read while no VLAN is marked, and step 4 otherwise. Your browser remembers the steps you opened yourself. A step you fold stays folded only while you look at the tab, so the step to do next is always open when you come back.
 
 The read button and one line about the next read ("5 will be read, 2 will not") stay at the foot of the tab, whichever step is open.
 
@@ -127,7 +127,7 @@ Before anything is sent, the box **What is sent, and to which addresses** names 
 - An address that answers like a computer and is a switch can still be ticked under **Discovered**.
 
 <Note>
-Where reading over SNMP is switched on for your account, the list has a fourth group, **Read over SNMP**: devices with no SSH that ProxyLink can read, such as a MikroTik switch on SwOS. One is ticked for you only when it answered the search's own SNMP question as network equipment. You choose the SNMP login and type its community (SNMP v3: its authentication passphrase) once for the addresses ticked there, at most 20 in one step. Over SNMP v2c the community travels unencrypted, and nothing proves who answers. An address that only says it is a switch (it announced itself, and no search saw what it is) can be ticked there only when the community is "public". An address where another device answered at the last read is not in the list's groups: accept it on its own row. Such a client can have up to three SNMP logins (A, B and C), for example "public" on small switches and an SNMP v3 user on the core. Saving another community or passphrase for a login takes that login off the addresses read with it, until it is typed for them again.
+Where reading over SNMP is switched on for your account, the list has a fourth group, **Read over SNMP**: devices with no SSH that ProxyLink can read, such as a MikroTik switch on SwOS. One is ticked for you only when it answered the search's own SNMP question as network equipment. You choose the SNMP login and type its community (SNMP v3: its authentication passphrase) once for the addresses ticked there, at most 20 in one step. Over SNMP v2c the community travels unencrypted, and nothing proves who answers. An address that only says it is a switch (it announced itself, and no search saw what it is) can be ticked there only when the community is "public". An address where another device answered at an earlier read is not in the list's groups: accept it on its own row. Such a client can have up to three SNMP logins (A, B and C), for example "public" on small switches and an SNMP v3 user on the core. Saving another community or passphrase for a login takes that login off the addresses read with it, until it is typed for them again.
 </Note>
 
 ## Login sets
@@ -370,7 +370,7 @@ Under them are the errors found on that port.
 **When a fact is missing, the panel says why** and never just "unknown". For example:
 
 - "not read from RouterOS yet": on a MikroTik, speed, error counts and link-down counts are not read yet.
-- "not read: the device refused that part of the read": the user on the device may not run one of the commands. **which part**, under the sentence, names the command.
+- "not read: the device refused that part of the read": the user on the device may not run one of the commands. **the command**, folded under the sentence, names it.
 - "not read: the read ran without enable, one page at a time, and stopped before that part": on a Ruckus ICX read without enable.
 - "the device did not say": the device was asked and gave nothing for this port.
 
