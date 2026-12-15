@@ -222,6 +222,16 @@ description: Recent updates to ProxyLink.
 **Renew an access link**
 - An [access link](/msp/access-links#renewing-a-link) that expired, or is about to, can be renewed: the same address works again for 1 hour, 24 hours, 7 days or without limit.
 
+**Gateway offline alerts**
+- ProxyLink now watches every gateway without you switching anything on. When a gateway has made no contact for 15 minutes the people responsible for it get one alert, and one more when it is back. While it is offline, the alerts of the devices behind it are held: one message about the site. See [Gateway offline alerts](/monitoring/alerts#gateway-offline-alerts).
+
+**A VNC server you set up yourself**
+- A Screen service can store the sign-in of a VNC server ProxyLink did not install (a Raspberry Pi, a Mac, an appliance): a password, and a username if the server asks for one. The browser session and every share link of that service then open without typing anything. See [A VNC server you set up yourself](/terminals/vnc#a-vnc-server-you-set-up-yourself).
+- The **Files** button of a VNC session now follows what a Files session found: it is shown on UltraVNC, also one you installed yourself, unless the service stores a VNC username, and hidden for 30 days on another VNC server, with a way to show it again. See [File manager](/terminals/vnc#file-manager).
+
+**VPN-only services show the address that works**
+- A VPN-only service now shows, and copies, the address that works on the VPN (its internal name or VPN address) instead of a public address that never opens for it.
+
 **My VPN**
 - A person working alone gets a VPN configuration of their own, for their own devices, without opening a team: see [Engineer VPN](/msp/engineer-vpn#my-vpn-for-your-own-devices).
 
@@ -242,7 +252,7 @@ description: Recent updates to ProxyLink.
 - An [access link](/msp/access-links) to an SSH device now has a **Files** button: a file browser over SFTP for the person you shared it with, using the link's stored credentials or their own SSH sign-in.
 
 **File uploads through web links**
-- Uploading a file through an HTTP or HTTPS link now works. Until now a form upload reached the device without the file. Up to 50 MB per request; see [File uploads and size limits](/proxy-links/http-https#file-uploads-and-size-limits).
+- Uploading a file through an HTTP or HTTPS link now works. Until now a form upload reached the device without the file. Up to 50 MB per request, as the service forms now say; see [File uploads and size limits](/proxy-links/http-https#file-uploads-and-size-limits).
 - The upload bar of the browser file manager now shows what has actually been sent, instead of jumping to 99% at once.
 
 **VPN-only links are per client site**
@@ -301,7 +311,7 @@ description: Recent updates to ProxyLink.
 - New **Re-key this device** action for issuing a fresh key when you need one, and **Fix WireGuard** to repair a device that is offline but still checking in - it re-keys only once the Agent picks the job up, so it never strands a device.
 
 **VNC access links use the device password**
-- A shared VNC access link now authenticates with the device's own VNC password. Rotating a device's password heals existing shares instead of breaking them, and the share form no longer asks for a VNC username.
+- A shared VNC access link now authenticates with the device's own VNC password. Rotating a device's password heals existing shares instead of breaking them, and the share form no longer asks for a VNC username. (Since November a VNC server you set up yourself can store its own sign-in, username included, on its Screen service, and its shares use that.)
 
 **In-session file transfer for RDP and VNC**
 - Upload, download, and browse files during an RDP session with the **📁 Files** button in the toolbar - no drive mapping or separate share needed.

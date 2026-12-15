@@ -9,14 +9,14 @@ ProxyLink is built for European MSPs operating under NIS2 (EU Directive 2022/255
 
 Every SSH, RDP, and VNC session is logged with:
 
-- Who connected (the user's name, or their email when no name is set)
+- Who connected: the team's owner and managers see the person's email address; everyone else sees their name ("Another person" when the account has no name), and their own sessions by their own address. A session opened through a share link shows the share link's name. See [Audit log](/msp/audit-log).
 - When (timestamp in local time)
 - From where (source IP)
 - To which device
 - Session duration
 - Link to session recording (if enabled)
 
-The audit log is **immutable** - entries cannot be edited or deleted. Export as CSV for client reports or regulatory submissions.
+No user can edit or delete an entry of the audit log. Export as CSV for client reports or regulatory submissions.
 
 Access: **Audit log**, under **Records** in [the menu](/reference/navigation)
 

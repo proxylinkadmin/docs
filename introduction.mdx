@@ -9,7 +9,7 @@ ProxyLink gives you browser-based access to every device on a client's network -
 
 <Steps>
   <Step title="Install one tunnel on the router">
-    Put a WireGuard peer on a MikroTik, pfSense, OpenWRT router, or any Linux gateway. That one tunnel covers the entire LAN and all VLANs - no software on individual devices.
+    Put a WireGuard peer on a MikroTik, pfSense, OpenWRT router, or any Linux gateway. That one tunnel covers the entire LAN, and with the ProxyLink agent on the gateway its other networks too (without the agent the gateway carries its main network only) - no software on individual devices.
   </Step>
   <Step title="Add a service for each thing you open">
     A service is one thing on a device: a web page, a terminal, a remote desktop, a screen or another port. Add one for each.
@@ -26,7 +26,7 @@ ProxyLink gives you browser-based access to every device on a client's network -
     Cameras, NVRs, PBX systems, switches - anything reachable on the LAN is accessible with zero software on the device itself.
   </Card>
   <Card title="One tunnel, entire network" icon="network-wired">
-    A single WireGuard peer on a router gives access to every device across all VLANs - no per-device limit on a tunnel. The MSP plan includes 300 tunnels.
+    A single WireGuard peer on a router gives access to every device on the LAN, and on its other networks when the gateway runs the ProxyLink agent - no per-device limit on a tunnel. The MSP plan includes 300 tunnels.
   </Card>
   <Card title="Browser RDP, VNC, SSH" icon="display">
     Full terminals in the browser - no client software needed on the engineer's machine either.
