@@ -8,7 +8,7 @@ Access links let you share one service of a device with anyone - no ProxyLink ac
 An access link opens **one service**: one screen, one terminal or one web page. It never opens a whole device.
 
 <Tip>
-**Video tutorial:** [Share Device Access Without Accounts](https://proxylink.dev/tutorials/share-device-access-without-accounts) - 70 seconds from Share click to the client's one-click live session.
+**Video tutorial:** [Share Device Access Without Accounts](https://proxylink.dev/tutorials/share-one-device-no-account) - 70 seconds from Share click to the client's one-click live session.
 </Tip>
 
 ## Create an access link
@@ -19,7 +19,7 @@ An access link opens **one service**: one screen, one terminal or one web page. 
    - **Expiry** - 1 hour, 24 hours, 7 days or never; it starts at 24 hours, and the link stops working when it runs out
    - **Link password** - asked on our own page before the link shows anything. Send it by a different channel than the URL.
    - **Allowed IPs** - addresses or ranges the link may be opened from. From anywhere else it answers as if it did not exist.
-   - **Device password and username** (stored credentials) - pre-filled so the recipient connects automatically (RDP/SSH/HTTP). A **VNC** share needs nothing here: it authenticates with the device's own VNC password automatically, and the form does not ask for a VNC username.
+   - **Device password and username** (stored credentials) - pre-filled so the recipient connects automatically (RDP/SSH/HTTP). A **VNC** share usually needs nothing here: it signs in with the VNC sign-in stored on the service itself. On a Windows PC deployed with the ProxyLink one-liner that is the password the deploy set; on a VNC server you set up yourself it is the sign-in you [stored on the link](/terminals/vnc#a-vnc-server-you-set-up-yourself). What the service does not store (a username, or a sign-in at all), the share's own password and username fill in.
 3. Press **Create**, copy the URL and send it to the recipient
 
 The access links a service has are listed under its actions, under **Shared access links**, each with its expiry, **Access rule**, and **Delete**.
@@ -34,7 +34,7 @@ Until December 2026 the client's page could make an access link for a whole devi
 
 ## How it works
 
-The recipient opens the URL in a browser. If stored credentials are configured, the session opens immediately with no login prompt. If not, they see a connection dialog to enter credentials. A VNC share always connects with the device's VNC password - so rotating that password heals every existing share instead of breaking it.
+The recipient opens the URL in a browser. If stored credentials are configured, the session opens immediately with no login prompt. If not, they see a connection dialog to enter credentials. A VNC share connects with the VNC sign-in stored on the service (the password the one-liner set on a Windows PC, or the sign-in stored on the link for any other VNC server), so changing it there heals every existing share instead of breaking it.
 
 The link works for SSH, RDP, VNC, and HTTP/HTTPS proxy links - any type of proxy link can be shared.
 
