@@ -19,7 +19,7 @@ Choose a [router gateway](/tunnels/router-gateway) (a MikroTik, or a small Linux
 - **No gateway console.** The preset checks that a MikroTik or Linux gateway offers are not offered here.
 - **No updates by itself.** You replace one line in the Compose file. See [Updating](#updating-the-image).
 
-It runs on TrueNAS SCALE, or on any machine with Docker and Docker Compose. The host needs a Linux kernel with WireGuard (Linux 5.6 or later). TrueNAS CORE has no Docker: use a router gateway there.
+It runs on TrueNAS 24.10 or later (TrueNAS Community Edition, formerly SCALE), or on any machine with Docker and Docker Compose. The host needs a Linux kernel with WireGuard (Linux 5.6 or later). TrueNAS SCALE before 24.10 ran its apps on Kubernetes and cannot install a Docker Compose app, and TrueNAS CORE has no Docker: upgrade, or use a router gateway there.
 
 ### What the container can and cannot do on the host
 
@@ -56,7 +56,7 @@ In a team, only the owner or a manager can add a gateway.
   <Step title="Run it on the Docker host">
     The form now shows **Run this on the Docker host** and the Compose file. Click **Copy the Compose file**.
 
-    - **TrueNAS SCALE:** Apps, Discover Apps, the menu at the top right, **Install via YAML**. Paste the text.
+    - **TrueNAS 24.10 or later (Community Edition, formerly SCALE):** Apps, Discover Apps, the menu at the top right, **Install via YAML**. Paste the text.
     - **Anywhere else:** save it as `compose.yaml` and run:
 
     ```bash
@@ -311,4 +311,4 @@ The container says what it is doing, and what stopped it, in its own log: `docke
 - The link in the Compose file works once, for 30 minutes.
 - The container must run in its own Docker network, never in the host's.
 - Over the VPN, engineers reach the gateway's networks. Other devices of the same client do not.
-- TrueNAS CORE is not supported: it has no Docker.
+- TrueNAS CORE is not supported: it has no Docker. Neither is TrueNAS SCALE before 24.10: its apps ran on Kubernetes, with no Docker Compose install.
