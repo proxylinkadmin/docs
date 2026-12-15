@@ -32,6 +32,8 @@ Automations support Cisco enable mode. Set an `enable_password` on the device co
 
 Automation output is stored and can be read on the **Automations** page. To be told about a result, fill in **Alert if output contains** on the rule: when the output contains that text, an alert goes to your account's email and webhook (**Profile** → **Webhook Alerts**). A run whose output does not contain it sends nothing.
 
+Output is stored as the device prints it, with nothing removed. To keep a device's whole configuration and see what changed in it, use [Config history](/monitoring/config-history) instead: it replaces passwords, keys and other secrets before anything is stored.
+
 ## Running several rules at once
 
 On the **Automations** page, tick the rules to run (or **Select all**) and press **Run All** (**Run Now** for one rule) in the bar that appears. Up to 50 rules at a time. A **Bulk Run** page then shows each device's result as it finishes. Only the rules you may change can be ticked: your own, and in a team every rule of the team for its owner and managers.
