@@ -10,13 +10,13 @@ ProxyLink teams allow MSPs to give engineers access to specific client groups an
 | Role | Access |
 |------|--------|
 | **Owner** | Full admin access - manage team members, all clients, all devices. Only the owner can delete the team |
-| **Manager** | Full access: create, edit and delete devices and links, manage clients and assign members to them. Inviting or removing members and changing roles stays with the owner |
+| **Manager** | Full access: create, edit and delete devices and links, manage clients and assign members to them. Invites engineers and employees, cancels their invitations, changes a member between engineer and employee, ticks Full access for an engineer or an employee, and removes an engineer or an employee. Making a manager, changing or removing a manager, and anything about the owner stay with the owner, as does deleting the team |
 | **Engineer** | Connect to devices in assigned client groups, or to every device with **Full access** ticked. Can add a device and add a service to a device they reach, and make an access link to it for somebody outside the team. Changes, pauses and removes the services they added themselves, and nothing else that exists. The request log, Debug capture and moving a service stay with the owner and managers. Cannot push commands to a gateway, back it up, uninstall its agent or view its config history |
 | **Employee** | Connect to individually assigned devices only. Cannot add a device or a service to the team, and cannot make an access link. Can still share the screen of a session they have open, for somebody who is helping them |
 
 ## Inviting team members
 
-1. Open **People and clients**, under **Team** in [the menu](/reference/navigation) → your team → **Invite** (the team's owner sees this button)
+1. Open **People and clients**, under **Team** in [the menu](/reference/navigation) → your team → **Invite** (the team's owner and its managers see this button; a manager invites engineers and employees, only the owner invites a manager)
 2. Enter their email address and select a role
 3. They receive an invitation email - no ProxyLink account required, they create one during acceptance
 
@@ -43,7 +43,7 @@ A device can be placed in a client group by the owner, a manager, an engineer wi
 
 ## Leaving a team
 
-To leave a team, open the team's page and press **Leave** on your own row. The team's owner cannot leave it, and is the only one who removes another member (**Remove** on that member's row).
+To leave a team, open the team's page and press **Leave** on your own row. The team's owner cannot leave it. The owner removes any other member, and a manager removes an engineer or an employee (**Remove** on that member's row). Only the owner removes a manager, and nobody can remove the owner. A removed member loses every device of the team at once: their VPN configurations for the team end, their open sessions close, and the automation webhook links they could see are replaced.
 
 ## Deleting a team
 
