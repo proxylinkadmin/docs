@@ -168,6 +168,19 @@ ProxyLink tells the device that a request comes from the device's own address. N
 
 A modern web application (built with Django, Rails, FastAPI, Node and the like) often expects the public address instead, and answers its own sign-in or API calls with an error when it sees anything else. If an app loads through its link but signing in or saving fails, edit the link and switch on **Preserve original domain (for web apps)**. Leave it off for network devices.
 
+Also switch it on when a page on another site calls this service from the browser (CORS). The service then sees that site's real address and can allow it.
+
+### Calls from a page on another site (CORS)
+
+ProxyLink does not answer CORS for your service. The browser's preflight request (`OPTIONS`) goes to the service, and the service's own `Access-Control-Allow-Origin` reaches the browser as the service sent it. Until 22 December 2026 ProxyLink answered a preflight to a path under `/api/` itself and replaced that header with `*`, so the service's own rules were never asked.
+
+Two things follow:
+
+- The service has to answer the preflight itself, as it does when it is opened directly.
+- A link opened by a password or by ProxyLink sign-in does not answer a preflight. A preflight carries no password and no sign-in, so it gets the sign-in answer and the browser stops the call. A page on another site cannot call such a link from the browser.
+
+An app built with Inertia now also works through a web link as it does directly: ProxyLink no longer answers its page visits itself, and no longer replaces the `Vary` header of any answer.
+
 ## Request logging
 
 Each request through an HTTP/HTTPS proxy link is logged with its timestamp, source IP, method, path, query string, response code and response time, plus a fixed set of ordinary browser headers (for example `User-Agent`, `Accept`, `Content-Type`, `Referer`). Open it with **Logs** among the service's actions (on **Web Links**, under **More**).

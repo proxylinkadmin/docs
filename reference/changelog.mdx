@@ -5,6 +5,11 @@ description: Recent updates to ProxyLink.
 
 ## December 2026
 
+**Web links: the service's own CORS answer and `Vary` header reach the browser** (22 December 2026)
+- ProxyLink no longer answers a browser's CORS preflight (`OPTIONS` to a path under `/api/`) in place of your service, and no longer replaces the service's `Access-Control-Allow-Origin` with `*`. The service's own answer reaches the browser. If a page on another site calls a service through a web link, switch on **Preserve original domain** for that link, and note that a link opened by a password or by ProxyLink sign-in does not answer a preflight. See [Calls from a page on another site](/proxy-links/http-https#calls-from-a-page-on-another-site-cors).
+- An app built with Inertia works through a web link: its page visits and redirects are no longer answered by ProxyLink.
+- The `Vary` header of a service's answer is no longer replaced.
+
 **Web Links: a search box** (21 December 2026)
 - With two web links or more, **Web Links** has a search box. It narrows the list by name, address, domain and server as you type. See [The Web Links page](/proxy-links/http-https#the-web-links-page).
 
